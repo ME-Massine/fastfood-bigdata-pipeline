@@ -1,0 +1,81 @@
+{
+  "timings_s": {
+    "rdd_count_events": 2.204,
+    "rdd_count_delivered": 0.287,
+    "rdd_ca_by_city": 0.302,
+    "rdd_city_stats": 0.445,
+    "rdd_top5_restaurants": 0.286
+  },
+  "ca_by_city": {
+    "Rabat": 692537.96,
+    "Tanger": 631791.22,
+    "Casablanca": 1165375.64,
+    "Marrakech": 578735.9
+  },
+  "city_stats": [
+    {
+      "ville": "Casablanca",
+      "ca_mad": 1165375.64,
+      "nb_commandes": 5935,
+      "panier_moyen_mad": 196.36
+    },
+    {
+      "ville": "Rabat",
+      "ca_mad": 692537.96,
+      "nb_commandes": 3599,
+      "panier_moyen_mad": 192.43
+    },
+    {
+      "ville": "Tanger",
+      "ca_mad": 631791.22,
+      "nb_commandes": 3231,
+      "panier_moyen_mad": 195.54
+    },
+    {
+      "ville": "Marrakech",
+      "ca_mad": 578735.9,
+      "nb_commandes": 2746,
+      "panier_moyen_mad": 210.76
+    }
+  ],
+  "top5": [
+    {
+      "restaurant_id": "R-020",
+      "nom": "Tanjia Bladi Ain Sebaa",
+      "ville": "Casablanca",
+      "categorie": "marocain",
+      "commandes_livrees": 725
+    },
+    {
+      "restaurant_id": "R-106",
+      "nom": "Smash Burger Yacoub El Mansour",
+      "ville": "Rabat",
+      "categorie": "burger",
+      "commandes_livrees": 530
+    },
+    {
+      "restaurant_id": "R-013",
+      "nom": "Poulet Braise Oulfa",
+      "ville": "Casablanca",
+      "categorie": "poulet",
+      "commandes_livrees": 499
+    },
+    {
+      "restaurant_id": "R-126",
+      "nom": "Chez Lalla Medina",
+      "ville": "Marrakech",
+      "categorie": "marocain",
+      "commandes_livrees": 448
+    },
+    {
+      "restaurant_id": "R-048",
+      "nom": "Burger Lab Maarif",
+      "ville": "Casablanca",
+      "categorie": "burger",
+      "commandes_livrees": 424
+    }
+  ],
+  "n_events": 50000,
+  "n_delivered_events": 15808,
+  "n_delivered_orders": 15511
+}

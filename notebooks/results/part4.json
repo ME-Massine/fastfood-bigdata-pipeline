@@ -1,0 +1,160 @@
+{
+  "n_vertices": 3713,
+  "n_edges": 10540,
+  "n_components": 4,
+  "largest_component": 1464,
+  "top10_pagerank": [
+    {
+      "id": "R-020",
+      "name": "Tanjia Bladi Ain Sebaa",
+      "city": "Casablanca",
+      "category": "marocain",
+      "pagerank": 75.047
+    },
+    {
+      "id": "R-106",
+      "name": "Smash Burger Yacoub El Mansour",
+      "city": "Rabat",
+      "category": "burger",
+      "pagerank": 61.076
+    },
+    {
+      "id": "R-013",
+      "name": "Poulet Braise Oulfa",
+      "city": "Casablanca",
+      "category": "poulet",
+      "pagerank": 47.853
+    },
+    {
+      "id": "R-048",
+      "name": "Burger Lab Maarif",
+      "city": "Casablanca",
+      "category": "burger",
+      "pagerank": 42.715
+    },
+    {
+      "id": "R-126",
+      "name": "Chez Lalla Medina",
+      "city": "Marrakech",
+      "category": "marocain",
+      "pagerank": 42.177
+    },
+    {
+      "id": "R-193",
+      "name": "O'Tacos Malabata",
+      "city": "Tanger",
+      "category": "tacos",
+      "pagerank": 36.167
+    },
+    {
+      "id": "R-089",
+      "name": "Poulet Braise Agdal",
+      "city": "Rabat",
+      "category": "poulet",
+      "pagerank": 34.396
+    },
+    {
+      "id": "R-044",
+      "name": "O'Tacos Derb Sultan",
+      "city": "Casablanca",
+      "category": "tacos",
+      "pagerank": 30.939
+    },
+    {
+      "id": "R-031",
+      "name": "French Tacos Oulfa",
+      "city": "Casablanca",
+      "category": "tacos",
+      "pagerank": 26.298
+    },
+    {
+      "id": "R-082",
+      "name": "Pizza Fiorentina Yacoub El Mansour",
+      "city": "Rabat",
+      "category": "pizza",
+      "pagerank": 25.766
+    }
+  ],
+  "top10_indegree": [
+    {
+      "id": "R-020",
+      "name": "Tanjia Bladi Ain Sebaa",
+      "city": "Casablanca",
+      "category": "marocain",
+      "inDegree": 406
+    },
+    {
+      "id": "R-106",
+      "name": "Smash Burger Yacoub El Mansour",
+      "city": "Rabat",
+      "category": "burger",
+      "inDegree": 290
+    },
+    {
+      "id": "R-013",
+      "name": "Poulet Braise Oulfa",
+      "city": "Casablanca",
+      "category": "poulet",
+      "inDegree": 288
+    },
+    {
+      "id": "R-048",
+      "name": "Burger Lab Maarif",
+      "city": "Casablanca",
+      "category": "burger",
+      "inDegree": 252
+    },
+    {
+      "id": "R-126",
+      "name": "Chez Lalla Medina",
+      "city": "Marrakech",
+      "category": "marocain",
+      "inDegree": 217
+    },
+    {
+      "id": "R-089",
+      "name": "Poulet Braise Agdal",
+      "city": "Rabat",
+      "category": "poulet",
+      "inDegree": 181
+    },
+    {
+      "id": "R-044",
+      "name": "O'Tacos Derb Sultan",
+      "city": "Casablanca",
+      "category": "tacos",
+      "inDegree": 180
+    },
+    {
+      "id": "R-193",
+      "name": "O'Tacos Malabata",
+      "city": "Tanger",
+      "category": "tacos",
+      "inDegree": 178
+    },
+    {
+      "id": "R-031",
+      "name": "French Tacos Oulfa",
+      "city": "Casablanca",
+      "category": "tacos",
+      "inDegree": 166
+    },
+    {
+      "id": "R-082",
+      "name": "Pizza Fiorentina Yacoub El Mansour",
+      "city": "Rabat",
+      "category": "pizza",
+      "inDegree": 155
+    }
+  ],
+  "n_motifs": 6520,
+  "reco_client": "C-01289",
+  "reco_category": "pizza",
+  "reco_restaurant": {
+    "id": "R-002",
+    "name": "Pizza Napoli Oulfa",
+    "city": "Casablanca",
+    "category": "pizza",
+    "pagerank": 11.806
+  }
+}

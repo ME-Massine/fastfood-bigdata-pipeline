@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data (generated)
+data/orders_history.jsonl
+data/*.jsonl
+!data/restaurants.json
+spark-warehouse/
+metastore_db/
+derby.log
+
+# LaTeX build files (docs/rapport.tex)
+docs/*.aux
+docs/*.fdb_latexmk
+docs/*.fls
+docs/*.out
+docs/*.toc
+docs/*.synctex.gz

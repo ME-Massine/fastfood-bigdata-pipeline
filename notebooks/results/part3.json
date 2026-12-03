@@ -1,0 +1,79 @@
+{
+  "timings_s": {
+    "df_count_events": 6.437,
+    "df_ca_by_city": 5.834,
+    "sql_ca_by_city": 3.103,
+    "df_ca_by_category_city": 3.383,
+    "udf_distance_band": 1.279,
+    "native_distance_band": 0.14,
+    "df_write_silver": 4.913
+  },
+  "benchmark_best_of_3_s": [
+    {
+      "traitement": "CA par ville — 50 000 lignes",
+      "implementation": "RDD",
+      "temps_s": 0.658
+    },
+    {
+      "traitement": "CA par ville — 50 000 lignes",
+      "implementation": "DataFrame",
+      "temps_s": 0.383
+    },
+    {
+      "traitement": "CA par ville — 50 000 lignes",
+      "implementation": "SQL",
+      "temps_s": 0.767
+    },
+    {
+      "traitement": "Jointure CA par catégorie — 50 000 lignes",
+      "implementation": "BroadcastHashJoin",
+      "temps_s": 0.608
+    },
+    {
+      "traitement": "Jointure CA par catégorie — 50 000 lignes",
+      "implementation": "SortMergeJoin",
+      "temps_s": 0.439
+    },
+    {
+      "traitement": "CA par ville — 500 000 lignes",
+      "implementation": "RDD",
+      "temps_s": 6.595
+    },
+    {
+      "traitement": "CA par ville — 500 000 lignes",
+      "implementation": "DataFrame",
+      "temps_s": 1.45
+    },
+    {
+      "traitement": "CA par ville — 500 000 lignes",
+      "implementation": "SQL",
+      "temps_s": 1.481
+    },
+    {
+      "traitement": "Jointure CA par catégorie — 500 000 lignes",
+      "implementation": "BroadcastHashJoin",
+      "temps_s": 1.721
+    },
+    {
+      "traitement": "Jointure CA par catégorie — 500 000 lignes",
+      "implementation": "SortMergeJoin",
+      "temps_s": 1.703
+    },
+    {
+      "traitement": "Bandes de distance — 2 000 000 lignes",
+      "implementation": "UDF Python",
+      "temps_s": 1.279
+    },
+    {
+      "traitement": "Bandes de distance — 2 000 000 lignes",
+      "implementation": "when/otherwise",
+      "temps_s": 0.14
+    }
+  ],
+  "ca_by_city": {
+    "Casablanca": 1165375.64,
+    "Rabat": 692537.96,
+    "Tanger": 631791.22,
+    "Marrakech": 578735.9
+  }
+}

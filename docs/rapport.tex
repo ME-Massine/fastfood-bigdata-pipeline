@@ -1,0 +1,574 @@
+% =============================================================================
+%  Projet Ecosysteme Big Data 2 - FastFood.ma
+%  Rapport - Jalon 1 (Parties 1 a 4)
+%
+%  Compilation (depuis le dossier docs/) :
+%     latexmk -pdf rapport.tex        (ou : pdflatex rapport.tex, deux fois)
+%  Les captures sont lues dans docs/screenshots/. Une capture absente est
+%  remplacee par un cadre "Capture a ajouter", le document compile toujours.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[a4paper,margin=2cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% --- Couleurs et mise en forme -------------------------------------------------
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{codebg}{HTML}{F5F5F5}
+\definecolor{codeframe}{HTML}{D0D0D0}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.4em}
+
+\setlist{itemsep=0.15em, topsep=0.3em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\captionsetup{font=small, labelfont={bf,color=accent}}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Écosystème Big Data 2 --- FastFood.ma}
+\rhead{\small Jalon 1 : Parties 1 à 4}
+\cfoot{\small \thepage}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{codeframe},
+  breaklines=true, breakatwhitespace=false,
+  columns=fullflexible, keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=2pt, xrightmargin=2pt,
+}
+
+% Code en ligne (gère les _ et les caractères spéciaux)
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+% Capture d'écran : image si le fichier existe, sinon un cadre à remplacer
+% \capture{fichier}{largeur}{légende}{label}
+\newcommand{\capture}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{screenshots/#1}{%
+      \includegraphics[width=#2\linewidth,height=0.45\textheight,keepaspectratio]{screenshots/#1}%
+    }{%
+      \fbox{\parbox[c][2.5cm][c]{#2\linewidth}{\centering\small\color{red!70!black}
+        Capture à ajouter : \texttt{docs/screenshots/\detokenize{#1}}}}%
+    }
+    \caption{#3}\label{#4}
+  \end{figure}
+}
+
+% =============================================================================
+\begin{document}
+
+% --- Page de titre compacte ---------------------------------------------------
+\begin{center}
+  {\small École Marocaine des Sciences de l'Ingénieur (EMSI) --- 5\textsuperscript{e} année}\\[0.6em]
+  {\LARGE\bfseries\color{accent} Pipeline temps réel avec Spark et Kafka :\\[0.2em]
+   analyse des commandes FastFood.ma}\\[0.6em]
+  {\large Projet Écosystème Big Data 2 --- Rapport du Jalon 1 (Parties 1 à 4)}\\[0.8em]
+  {\normalsize \textbf{Binôme :} Massine AMAKHTARI \quad et \quad Amine MOUSSAID}\\[0.3em]
+  {\small Année universitaire 2026-2027}\\[0.3em]
+  {\small Dépôt Git : \url{https://github.com/ME-Massine/fastfood-bigdata-pipeline}
+   --- instructions de lancement dans \code{README.md}}
+\end{center}
+\vspace{0.3em}
+\noindent\rule{\linewidth}{0.4pt}
+
+% =============================================================================
+\section{Partie 1 --- Mise en place du cluster et positionnement}
+
+\subsection{Déploiement}
+
+L'environnement est décrit dans \code{docker-compose.yml} :
+\begin{itemize}
+  \item \textbf{Kafka 3.8} en mode KRaft, sans ZooKeeper. Le topic \code{orders}
+        (3 partitions) est créé au démarrage par le service \code{kafka-init} ;
+  \item \textbf{Spark 3.5.3} en mode standalone : un Master (\code{spark://spark-master:7077})
+        et deux Workers de 2 cœurs et 2~Go chacun ;
+  \item \textbf{MinIO}, qui sert de Data Lake compatible S3. Le bucket \code{lake} est créé
+        par le service \code{minio-init} ;
+  \item \textbf{JupyterLab}, qui exécute le code PySpark.
+\end{itemize}
+
+Le Master, les Workers et Jupyter utilisent \textbf{la même image Docker}
+(\code{docker/spark/Dockerfile}) : le driver et les executors ont ainsi exactement les mêmes
+versions de Java, Python et Spark. L'image contient aussi les jars
+\code{hadoop-aws}/\code{aws-java-sdk-bundle} (connecteur S3A vers MinIO) et
+\code{graphframes}. Sortie de la cellule de vérification (\code{01_cluster_setup.ipynb}) :
+
+\begin{lstlisting}
+Spark version        : 3.5.3
+Master               : spark://spark-master:7077
+App name             : FastFood-P1-Cluster
+defaultParallelism   : 4          # 2 workers x 2 coeurs
+Taches par machine   : {'spark-worker-2': 8, 'spark-worker-1': 8}   (driver : jupyter)
+Topic 'orders'       : 3 partitions
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.56\linewidth}
+    \centering
+    \IfFileExists{screenshots/p1_spark_master_2_workers.png}{%
+      \includegraphics[width=\linewidth]{screenshots/p1_spark_master_2_workers.png}}{%
+      \fbox{\parbox[c][3cm][c]{\linewidth}{\centering\small Capture à ajouter}}}
+    \caption{Spark Master UI : 2 workers actifs, 4 cœurs.}\label{fig:master}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.41\linewidth}
+    \centering
+    \IfFileExists{screenshots/p1_minio_bucket_lake.png}{%
+      \includegraphics[width=\linewidth]{screenshots/p1_minio_bucket_lake.png}}{%
+      \fbox{\parbox[c][3cm][c]{\linewidth}{\centering\small Capture à ajouter}}}
+    \caption{Console MinIO : bucket \code{lake}.}\label{fig:minio}
+  \end{minipage}
+\end{figure}
+
+\subsection{Rôle des composants dans notre déploiement}
+
+\begin{description}[style=unboxed, leftmargin=0pt]
+  \item[Driver.] C'est le processus Python du noyau Jupyter (conteneur \code{jupyter}).
+    Il exécute le programme principal et crée la \code{SparkSession}. Il transforme les
+    opérations en DAG, découpe ce DAG en \emph{stages} puis en \emph{tasks}, et planifie les
+    tasks sur les executors. Il récupère enfin les résultats des actions (\code{collect},
+    \code{count}\dots). Son interface web est sur le port 4040. Les executors doivent pouvoir
+    le rappeler, d'où le paramètre \code{spark.driver.host=jupyter}.
+  \item[Cluster Manager.] C'est le \textbf{Spark Master} standalone (conteneur
+    \code{spark-master}). Il connaît les ressources déclarées par les Workers
+    ($2 \times 2$ cœurs) et les attribue aux applications : à la connexion du driver,
+    il demande à chaque Worker de lancer un executor.
+  \item[Workers et Executors.] Chaque Worker lance pour notre application un
+    \textbf{executor}, une JVM de 1,5~Go avec 2 cœurs. Les executors exécutent les tasks,
+    gardent en mémoire les partitions mises en cache et lisent ou écrivent directement dans
+    MinIO, en parallèle. Pour le code Python (lambdas RDD, UDF), chaque executor démarre des
+    processus \code{python3} auxiliaires. Nous l'avons vérifié : les tâches d'un petit job
+    renvoient les noms d'hôte \code{spark-worker-1} et \code{spark-worker-2}, et non \code{jupyter}.
+  \item[SparkContext.] C'est le point d'entrée vers le cluster, contenu dans la
+    \code{SparkSession} (\code{spark.sparkContext}). Il porte la configuration (master,
+    appName, S3A\dots), crée les RDD et les variables broadcast, et soumet les jobs.
+    Il n'y en a qu'un par application ; \code{spark.stop()} libère les executors.
+\end{description}
+
+\subsection{Deux limites de MapReduce/Hadoop corrigées par Spark}
+
+\begin{enumerate}
+  \item \textbf{Écriture sur disque entre chaque étape.} Un job MapReduce écrit ses résultats
+    intermédiaires sur HDFS, et un traitement en plusieurs étapes enchaîne plusieurs jobs,
+    avec autant d'allers-retours disque. Spark garde les données intermédiaires en mémoire et
+    enchaîne les transformations dans un même DAG. Dans ce projet, \textbf{PageRank}
+    (10 itérations) et les \textbf{composantes connexes} de la Partie~4 sont itératifs :
+    avec MapReduce, chaque itération serait un job complet relisant tout le graphe sur disque.
+  \item \textbf{Traitement batch uniquement, avec une forte latence.} MapReduce ne traite
+    que des fichiers déjà stockés. Or la direction de FastFood.ma veut suivre \textbf{en
+    continu} les retards par ville pour réaffecter les livreurs. Spark propose, avec le même
+    moteur et la même API DataFrame, \textbf{Structured Streaming} connecté directement à Kafka
+    (Parties 5--6) : le même code d'agrégation sert à l'historique et au flux.
+\end{enumerate}
+On peut aussi citer la verbosité de l'API MapReduce (Java) : Spark offre des API de haut niveau
+(RDD, DataFrame, SQL) en Python, que nous utilisons dans tout le projet.
+
+% =============================================================================
+\section{Partie 2 --- Traitement batch avec SparkCore (RDD)}
+
+L'historique est produit par le générateur \code{producer.py} (mode \code{file}, option
+\code{--n 50000}) puis copié dans \code{lake/bronze/history/}. Il contient 50\,000 événements, dont 15\,808 événements
+\code{DELIVERED}. Parmi eux, \textbf{297 sont des doublons} (même \code{order_id} et même
+\code{status}) : on les écarte avant de calculer le chiffre d'affaires, avec un
+\code{reduceByKey} sur \code{order_id}. Il reste \textbf{15\,511 commandes livrées}.
+
+Le panier moyen est calculé \textbf{en un seul passage} avec
+\code{aggregateByKey((0.0, 0), seqOp, combOp)} : l'accumulateur (somme, nombre) est combiné
+localement dans chaque partition (\code{seqOp}), puis les accumulateurs des partitions sont
+fusionnés après le shuffle (\code{combOp}). Le top 5 est obtenu avec
+\code{takeOrdered(5, key=lambda kv: -kv[1])}.
+
+\begin{table}[H]
+  \centering\footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{minipage}[t]{0.40\linewidth}
+    \centering
+    \begin{tabular}{lrrr}
+      \toprule
+      Ville & CA (MAD) & Cmd. & Panier moy. \\
+      \midrule
+      Casablanca & 1\,165\,375,64 & 5\,935 & 196,36 \\
+      Rabat      &   692\,537,96 & 3\,599 & 192,43 \\
+      Tanger     &   631\,791,22 & 3\,231 & 195,54 \\
+      Marrakech  &   578\,735,90 & 2\,746 & 210,76 \\
+      \bottomrule
+    \end{tabular}
+    \caption{CA et panier moyen par ville.}\label{tab:ca-ville}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.57\linewidth}
+    \centering
+    \begin{tabular}{clllr}
+      \toprule
+      \# & Restaurant & Ville & Catégorie & Cmd. \\
+      \midrule
+      1 & R-020 Tanjia Bladi Ain Sebaa      & Casablanca & marocain & 725 \\
+      2 & R-106 Smash Burger Y.\,E.\,M.     & Rabat      & burger   & 530 \\
+      3 & R-013 Poulet Braise Oulfa         & Casablanca & poulet   & 499 \\
+      4 & R-126 Chez Lalla Medina           & Marrakech  & marocain & 448 \\
+      5 & R-048 Burger Lab Maarif           & Casablanca & burger   & 424 \\
+      \bottomrule
+    \end{tabular}
+    \caption{Top 5 des restaurants (commandes livrées).}\label{tab:top5}
+  \end{minipage}
+\end{table}
+
+\subsection{Transformations, actions, DAG et shuffle}
+
+\begin{itemize}
+  \item \textbf{Transformations (\emph{lazy})} : \code{textFile}, \code{map}, \code{filter},
+    \code{values}, \code{mapValues} (étroites), \code{reduceByKey}, \code{aggregateByKey}
+    (larges, avec shuffle). Elles ne font que construire le lineage.
+  \item \textbf{Actions} : \code{count}, \code{collect}, \code{take}, \code{takeOrdered},
+    \code{collectAsMap}. Chacune déclenche un \emph{job}, découpé en stages aux frontières de shuffle.
+\end{itemize}
+
+Lineage du RDD \og panier moyen par ville\fg{} (\code{toDebugString()}) ; chaque niveau
+d'indentation \code{+-} correspond à un shuffle, donc à un nouveau stage :
+\begin{lstlisting}
+(4) PythonRDD[19] at collect
+ |  MapPartitionsRDD[18] at mapPartitions
+ |  ShuffledRDD[17] at partitionBy
+ +-(4) PairwiseRDD[16] at aggregateByKey
+    |  PythonRDD[15] at aggregateByKey
+    |  MapPartitionsRDD[7] at mapPartitions
+    |  ShuffledRDD[6] at partitionBy
+    +-(4) PairwiseRDD[5] at reduceByKey
+       |  PythonRDD[4] at reduceByKey
+       |  s3a://lake/bronze/history/orders_history.jsonl MapPartitionsRDD[1] at textFile
+       |  s3a://lake/bronze/history/orders_history.jsonl HadoopRDD[0] at textFile
+\end{lstlisting}
+
+\capture{p2_dag_ca_par_ville.png}{0.62}{DAG du job \og CA par ville\fg{} (job 4) dans Spark UI :
+  3 stages, dont le stage 5 \emph{skipped}.}{fig:dag-p2}
+
+Le job \og CA par ville\fg{} comporte \textbf{3 stages} (figure~\ref{fig:dag-p2}) :
+\begin{enumerate}
+  \item \textbf{Stage 5} : \code{textFile}, \code{json.loads}, \code{filter},
+    \code{map(order_id, e)}, puis écriture du shuffle du dédoublonnage. Il apparaît
+    \textbf{\emph{skipped}} : une action précédente (\code{delivered_unique.count()}) avait déjà
+    produit ce shuffle, et Spark réutilise ses fichiers au lieu de recalculer le stage ;
+  \item \textbf{Stage 6} : lecture du shuffle (dédoublonnage), \code{values},
+    \code{map(city, amount)}, puis pré-agrégation et écriture du shuffle du second \code{reduceByKey} ;
+  \item \textbf{Stage 7} : lecture du shuffle, somme finale par ville et \code{collect} vers le driver.
+\end{enumerate}
+Dans la visualisation, PySpark regroupe les fonctions Python consécutives d'un stage en un seul
+nœud \code{mapPartitions} (\emph{pipelining}).
+
+\textbf{Le shuffle provoqué par \code{reduceByKey}.} Les montants d'une même ville sont répartis
+dans toutes les partitions d'entrée. Pour les additionner, Spark redistribue les paires
+\code{(ville, montant)} sur le réseau, de sorte que toutes les paires d'une même clé arrivent dans
+la même partition (partitionnement par hachage de la clé). C'est une \textbf{dépendance large}
+qui sépare deux stages : le stage amont écrit des fichiers de shuffle sur le disque local des
+executors (\emph{Shuffle Write}), le stage aval les lit (\emph{Shuffle Read}).
+\code{reduceByKey} limite ce coût grâce à une \textbf{pré-agrégation locale}
+(\emph{map-side combine}). La figure~\ref{fig:dag-p2} le montre bien : le stage 6 lit
+847,8~Kio de commandes mais n'écrit que \textbf{872~octets}, une somme partielle par ville et
+par partition.
+
+\textbf{Lineage et tolérance aux pannes.} \code{toDebugString()} montre la chaîne de
+dépendances de chaque RDD jusqu'à la source (\code{textFile} sur MinIO). Un RDD n'est pas
+répliqué : si un executor tombe, Spark recalcule \emph{uniquement les partitions perdues} en
+rejouant les transformations de leur lineage depuis la source, qui est fiable. Une dépendance
+étroite se recalcule partition par partition ; pour une dépendance large, si les sorties de shuffle
+ont été perdues, le stage parent est relancé. Pour les lineages très longs (algorithmes
+itératifs), un \emph{checkpoint} coupe la chaîne, comme pour \code{connectedComponents} en Partie~4.
+
+% =============================================================================
+\section{Partie 3 --- Spark SQL et DataFrames}
+
+Les deux sources sont lues avec un \textbf{schéma explicite} (\code{StructType},
+\code{notebooks/common/schemas.py}), sans inférence : pas de passe de lecture supplémentaire, et
+des types fixés (\code{event_time} en \code{TimestampType}, montants en \code{DoubleType}).
+Le CA par ville est recalculé avec l'API DataFrame, puis en SQL (\code{createOrReplaceTempView}
++ \code{spark.sql}) : les \textbf{trois résultats sont identiques} à ceux de la Partie 2, ce que
+vérifie un contrôle automatique du notebook.
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Catégorie & Casablanca & Marrakech & Rabat & Tanger \\
+    \midrule
+    marocain & \textbf{313\,456} & \textbf{148\,825} & 105\,306 & 60\,708 \\
+    pizza    & 178\,793 & 84\,728  & 134\,625 & \textbf{233\,543} \\
+    poulet   & 133\,965 & 70\,683  & \textbf{136\,174} & 76\,877 \\
+    sushi    & 140\,970 & 130\,798 & 97\,031  & 85\,389 \\
+    burger   & 144\,325 & 56\,718  & 110\,985 & 60\,424 \\
+    tacos    & 132\,996 & 39\,581  & 66\,016  & 87\,501 \\
+    healthy  & 120\,870 & 47\,402  & 42\,402  & 27\,349 \\
+    \bottomrule
+  \end{tabular}
+  \caption{CA (MAD) par catégorie et par ville, après jointure avec \code{restaurants}. La cuisine
+  marocaine domine à Casablanca et Marrakech, la pizza à Tanger, le poulet à Rabat.}\label{tab:cat}
+\end{table}
+
+\subsection{UDF ou \code{when/otherwise}}
+
+\code{distance_band} renvoie \code{court} ($<2$~km), \code{moyen} (2 à 5~km) ou \code{long}
+($>5$~km). Les deux versions donnent les mêmes effectifs sur les commandes livrées
+(4\,110 courtes, 8\,698 moyennes, 2\,703 longues). Sur 2 millions de lignes (meilleur temps sur 3
+exécutions), l'UDF Python prend \textbf{0,787~s} et \code{when/otherwise} \textbf{0,149~s},
+soit environ \textbf{5 fois moins}. La version native est plus performante car :
+\begin{enumerate}
+  \item \textbf{elle ne sort pas de la JVM} : avec l'UDF, le plan physique contient un nœud
+    \code{BatchEvalPython} ; les lignes sont sérialisées, envoyées à un processus Python de
+    l'executor, évaluées une par une, puis renvoyées à la JVM ;
+  \item \textbf{Catalyst peut l'optimiser} : l'UDF est une boîte noire (pas de simplification,
+    pas de \emph{predicate pushdown} à travers elle), alors que \code{CASE WHEN} est une
+    expression qu'il comprend ;
+  \item \textbf{Tungsten la compile} : l'expression est générée en bytecode avec le reste du
+    stage (\emph{whole-stage codegen}, opérateurs préfixés par \code{*} dans le plan) et
+    travaille sur le format binaire interne, sans créer d'objets.
+\end{enumerate}
+
+\subsection{Couche Silver}
+
+Le résultat nettoyé est écrit en Parquet dans \code{lake/silver/orders_history/},
+\textbf{partitionné par \code{city}} (\code{city=Casablanca/}, \code{city=Rabat/}\dots). Il est
+dédoublonné, les lignes invalides sont filtrées, et il est enrichi du nom et de la catégorie du
+restaurant, de \code{distance_band} et de \code{event_date}. Une requête filtrée sur une ville ne
+lit que son dossier (\emph{partition pruning}).
+
+\capture{mc_ls_lake.png}{0.85}{\code{mc ls --recursive local/lake/} : couches bronze et silver,
+  et checkpoints GraphFrames (la couche gold sera produite au Jalon 2).}{fig:mc}
+
+\subsection{Plan d'exécution de la jointure (\code{explain(True)})}
+
+Requête analysée : CA par catégorie et par ville (filtre, dédoublonnage, jointure, agrégation, tri).
+Extrait du plan physique (simplifié) :
+\begin{lstlisting}
+*(6) Sort [city ASC, ca_mad DESC]
++- Exchange rangepartitioning(city, ca_mad)
+   +- *(5) HashAggregate(keys=[city, category], functions=[sum(amount_mad), count(1)])
+      +- Exchange hashpartitioning(city, category)
+         +- *(4) HashAggregate(keys=[city, category], functions=[partial_sum(amount_mad), partial_count(1)])
+            +- *(4) Project [city, amount_mad, category]
+               +- *(4) BroadcastHashJoin [restaurant_id], [restaurant_id], Inner, BuildRight
+                  :- *(4) Filter isnotnull(restaurant_id)
+                  :  +- SortAggregate(key=[order_id, status], functions=[first(restaurant_id), first(city), first(amount_mad)])
+                  :     +- Exchange hashpartitioning(order_id, status)
+                  :        +- SortAggregate(key=[order_id, status], functions=[partial_first(...)])
+                  :           +- *(1) Filter (isnotnull(status) AND (status = DELIVERED))
+                  :              +- FileScan json [order_id,restaurant_id,city,status,amount_mad]
+                  :                   PushedFilters: [IsNotNull(status), EqualTo(status,DELIVERED)]
+                  +- BroadcastExchange HashedRelationBroadcastMode
+                     +- *(2) Filter isnotnull(restaurant_id)
+                        +- FileScan json [restaurant_id,category] PushedFilters: [IsNotNull(restaurant_id)]
+\end{lstlisting}
+
+\begin{itemize}
+  \item \textbf{Plan logique analysé} : l'arbre de la requête avec colonnes et types résolus :
+    \code{Sort} $\leftarrow$ \code{Aggregate(city, category)} $\leftarrow$ \code{Join(restaurant_id)}
+    $\leftarrow$ \code{Deduplicate} $\leftarrow$ \code{Filter(status = DELIVERED)} $\leftarrow$
+    \code{Relation json}.
+  \item \textbf{Plan logique optimisé (Catalyst)} : les filtres sont poussés vers la source, avec
+    ajout de \code{isnotnull(status)} et \code{isnotnull(restaurant_id)} (condition de jointure) ;
+    seules les colonnes utiles sont conservées (\emph{projection pruning} : côté restaurants, seules
+    \code{restaurant_id} et \code{category} sont lues) ; \code{Deduplicate} est réécrit en
+    \code{Aggregate(first(...))}.
+  \item \textbf{Plan physique} : \code{FileScan json} avec \code{PushedFilters} et un
+    \code{ReadSchema} réduit ; \code{SortAggregate} partiel/final pour le dédoublonnage
+    (\code{first()} sur des chaînes), \code{HashAggregate} partiel/final pour le CA, chacun séparé
+    par un \code{Exchange} (shuffle). La stratégie de jointure est un \textbf{\code{BroadcastHashJoin}} :
+    la table \code{restaurants} (200 lignes) est sous le seuil
+    \code{spark.sql.autoBroadcastJoinThreshold} (10~Mo), elle est envoyée entière à chaque executor
+    (\code{BroadcastExchange}) et la grande table n'est pas shufflée pour la jointure. Le plan final
+    contient aussi des nœuds \code{AQEShuffleRead coalesced} : l'\emph{Adaptive Query Execution} a
+    fusionné les petites partitions de shuffle à l'exécution.
+  \item \textbf{Sans broadcast} (\code{autoBroadcastJoinThreshold = -1}), Spark choisit un
+    \textbf{\code{SortMergeJoin}} : les deux côtés sont shufflés sur \code{restaurant_id} puis triés.
+    Il est plus lent : 0,70~s contre 0,54~s en broadcast sur 50\,000 lignes (meilleur de 3).
+\end{itemize}
+
+\capture{p3_explain_true.png}{0.9}{Sortie de \code{explain(True)} sur la jointure.}{fig:explain}
+% Capture très haute (972 x 3505 px) : on ne garde que la partie jointure (trim du haut, en bp)
+\begin{figure}[H]
+  \centering
+  \IfFileExists{screenshots/p3_dag_jointure.png}{%
+    \includegraphics[trim={0 0 0 1790},clip,height=0.42\textheight,keepaspectratio]{screenshots/p3_dag_jointure.png}%
+  }{%
+    \fbox{\parbox[c][2.5cm][c]{0.6\linewidth}{\centering\small Capture à ajouter}}%
+  }
+  \caption{Plan de la requête 72 dans Spark UI (onglet SQL / DataFrame), partie jointure :
+    la table \code{restaurants} (200 lignes) passe par un \code{BroadcastExchange} vers le
+    \code{BroadcastHashJoin} (15\,511 lignes en sortie), puis le \code{HashAggregate} produit les
+    28 couples (ville, catégorie).}\label{fig:dag-p3}
+\end{figure}
+
+\subsection{RDD, DataFrame et Dataset}
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabularx}{\linewidth}{>{\bfseries}l L L L}
+    \toprule
+    & RDD & DataFrame & Dataset \\
+    \midrule
+    Données & objets quelconques (dict Python) & lignes avec un schéma (colonnes typées) & objets typés (classes Scala/Java) \\
+    Typage & aucun contrôle de schéma & schéma vérifié à l'analyse (exécution) & vérifié \textbf{à la compilation} \\
+    Optimisation & aucune : exécution telle qu'écrite & \textbf{Catalyst} (plans) + \textbf{Tungsten} (mémoire binaire, codegen) & Catalyst + Tungsten, via des encodeurs \\
+    Python & oui, chaque lambda s'exécute en Python & oui, exécution dans la JVM & non (Scala/Java uniquement) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Comparaison des trois API.}\label{tab:api}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabular}{lrrr}
+    \toprule
+    CA par ville & RDD (s) & DataFrame (s) & SQL (s) \\
+    \midrule
+    50\,000 lignes & 0,47 & 0,30 & 0,46 \\
+    500\,000 lignes (10 copies) & 3,45 & \textbf{1,02} & 1,59 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Temps mesurés sur le cluster (requête reconstruite à chaque exécution, meilleur de 3).}\label{tab:temps}
+\end{table}
+
+Sur 50\,000 lignes, les trois API sont proches : les coûts fixes (planification, lancement des
+tâches) dominent. Sur 500\,000 lignes, le DataFrame est environ \textbf{3,4 fois plus rapide} que
+le RDD. Avec le RDD, chaque ligne est désérialisée en dict Python par \code{json.loads}, les
+données passent par le pickle entre la JVM et Python, et aucun filtre n'est poussé à la lecture.
+Le DataFrame lit le JSON dans la JVM avec le schéma, ne garde que les colonnes utiles et exécute
+du code compilé. DataFrame et SQL passent par le même optimiseur ; notre requête SQL est un peu
+plus lente car elle dédoublonne avec \code{SELECT DISTINCT *} (toutes les colonnes) au lieu de
+\code{(order_id, status)}. Le Dataset n'existe pas en PySpark : en Python, le DataFrame en est
+l'équivalent (\code{Dataset[Row]}).
+
+% =============================================================================
+\section{Partie 4 --- Analyse de graphes avec GraphFrames}
+
+Le graphe est construit à partir de la couche Silver (commandes \code{DELIVERED} uniquement) :
+\textbf{3\,713 sommets} (3\,513 clients et 200 restaurants) et \textbf{10\,540 arêtes}
+\code{client} $\rightarrow$ \code{restaurant}, portant \code{nb_orders} et \code{total_amount}.
+
+\textbf{Degrés.} Top 10 des restaurants par \code{inDegree} (clients distincts) : R-020 (406),
+R-106 (290), R-013 (288), R-048 (252), R-126 (217), R-089 (181), R-044 (180), R-193 (178),
+R-031 (166), R-082 (155). Par \code{outDegree}, les clients les plus \og explorateurs\fg{} sont
+C-01816 (Casablanca, 52 restaurants), C-00885 (Tanger, 35) et C-00595 (Rabat, 32).
+
+\capture{p4_pagerank_top10.png}{0.48}{Top 10 PageRank (\code{resetProbability=0.15}, \code{maxIter=10}).}{fig:pr}
+
+\begin{table}[H]
+  \centering\footnotesize\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Restaurant & Rang PR & PageRank & Rang cmd. & Commandes & Clients dist. \\
+    \midrule
+    R-020 Tanjia Bladi Ain Sebaa          & 1  & 75,0 & 1  & 725 & 406 \\
+    R-106 Smash Burger Yacoub El Mansour  & 2  & 61,1 & 2  & 530 & 290 \\
+    R-013 Poulet Braise Oulfa             & 3  & 47,9 & 3  & 499 & 288 \\
+    R-048 Burger Lab Maarif               & 4  & 42,7 & \textbf{5}  & 424 & 252 \\
+    R-126 Chez Lalla Medina               & 5  & 42,2 & \textbf{4}  & 448 & 217 \\
+    R-193 O'Tacos Malabata                & 6  & 36,2 & 6  & 398 & 178 \\
+    R-089 Poulet Braise Agdal             & 7  & 34,4 & 10 & 265 & 181 \\
+    R-044 O'Tacos Derb Sultan             & 8  & 30,9 & \textbf{14} & 243 & 180 \\
+    R-031 French Tacos Oulfa              & 9  & 26,3 & \textbf{17} & 197 & 166 \\
+    R-082 Pizza Fiorentina Y. El Mansour  & 10 & 25,8 & 9  & 268 & 155 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Classement PageRank comparé au classement par commandes livrées (Partie 2).}\label{tab:pr}
+\end{table}
+
+\textbf{PageRank et top 5 de la Partie 2.} Les mêmes 5 restaurants occupent le haut des deux
+classements, mais R-048 et R-126 sont inversés : R-048 a moins de commandes mais plus de clients
+distincts. Plus bas, R-044 (14\textsuperscript{e} en commandes) et R-031 (17\textsuperscript{e})
+entrent dans le top 10 grâce à une clientèle large qui commande peu à chaque fois. Les deux
+mesures diffèrent par nature. Les clients n'ont aucune arête entrante : leur score est minimal et
+identique. Celui d'un restaurant est proportionnel à
+$0{,}15 + 0{,}85 \times \sum_{c} PR(c) / \mathrm{outDegree}(c)$ sur ses clients $c$ (GraphFrames
+normalise les scores pour que leur somme vaille le nombre de sommets, d'où des valeurs comme 75).
+\begin{itemize}
+  \item PageRank compte des \textbf{clients distincts}, pas des commandes : les arêtes ne sont pas
+    pondérées, un client fidèle qui a commandé 30 fois compte autant qu'un client de passage ;
+  \item un client qui fréquente peu de restaurants transmet une plus grande part de son score :
+    PageRank valorise l'\textbf{audience} (clientèle large et exclusive), le top de la Partie 2
+    mesure le \textbf{volume}.
+\end{itemize}
+
+\textbf{Composantes connexes.} \code{connectedComponents()} (répertoire de checkpoint
+\path{s3a://lake/checkpoints/graphframes}) donne \textbf{4 composantes}. La plus grande compte
+\textbf{1\,464 sommets} (70 restaurants et 1\,394 clients : Casablanca), puis Rabat (946),
+Marrakech (741) et Tanger (562). Les clients ne commandent que dans leur ville : aucune arête ne
+relie deux villes, et à l'intérieur d'une ville les clients communs relient tous les restaurants.
+On obtient donc exactement une composante par ville.
+
+\capture{p4_composantes_connexes.png}{0.6}{Nombre et taille des composantes connexes.}{fig:cc}
+
+\textbf{Motifs et recommandation.} Le motif \code{(c)-[e1]->(r1); (c)-[e2]->(r2)}, filtré sur
+\code{r1.category = r2.category AND r1.id < r2.id}, donne \textbf{6\,520 couples} : des clients
+qui ont essayé deux restaurants différents de la même catégorie (C-00885, à Tanger, a par exemple
+commandé dans 9 pizzerias). Recommandation simple : le client C-01289 (Casablanca) a passé 8 de
+ses 10 commandes dans 7 pizzerias différentes ; on lui propose la pizzeria de sa ville où il n'a
+jamais commandé et qui a le meilleur PageRank : \textbf{R-002 Pizza Napoli Oulfa} (PageRank 11,8),
+puis R-055 et R-030.
+
+\textbf{\code{aggregateMessages}.} Chaque arête envoie son \code{total_amount} vers sa
+destination (\code{sendToDst}), et les messages reçus sont additionnés par restaurant
+(\code{F.sum(AM.msg)}). Le résultat est identique à celui d'un simple \code{groupBy} sur
+\code{dst} : l'écart maximal mesuré sur les 200 restaurants est \textbf{0,000000}.
+
+\subsection{GraphX et GraphFrames, modèle Pregel}
+
+\begin{table}[H]
+  \centering\small
+  \begin{tabularx}{\linewidth}{>{\bfseries}l L L}
+    \toprule
+    & GraphX & GraphFrames \\
+    \midrule
+    API & RDD : \code{Graph[VD, ED]} (\code{VertexRDD} + \code{EdgeRDD}, attributs typés) & DataFrames : \code{vertices} (colonne \code{id}), \code{edges} (\code{src}, \code{dst}) \\
+    Langages & Scala/Java uniquement & Scala, Java, \textbf{Python}, SQL \\
+    Requêtes & opérateurs de graphe + API \textbf{Pregel} & mêmes algorithmes + \textbf{recherche de motifs} (\code{find}) + filtres SQL \\
+    Optimisation & aucune (exécution RDD) & \textbf{Catalyst} sur les motifs et les jointures \\
+    \bottomrule
+  \end{tabularx}
+  \caption{GraphX et GraphFrames.}\label{tab:graphx}
+\end{table}
+
+GraphX n'a pas d'API Python : en PySpark on utilise donc \textbf{GraphFrames}, dont les sommets et
+les arêtes sont des DataFrames manipulables avec Spark SQL. Pour ses algorithmes itératifs,
+GraphFrames convertit le graphe en GraphX ou utilise ses propres implémentations à base de
+jointures de DataFrames.
+
+\textbf{Le modèle Pregel} (\og penser comme un sommet\fg{}) découpe le calcul en
+\textbf{super-étapes} synchronisées. À chaque super-étape : (1) chaque sommet \textbf{envoie des
+messages} le long de ses arêtes (\code{sendMsg}) ; (2) les messages destinés à un même sommet sont
+\textbf{combinés} (\code{mergeMsg}, par exemple une somme) ; (3) chaque sommet \textbf{met à jour
+son état} avec le message reçu (\code{vprog}). L'algorithme s'arrête quand plus aucun message n'est
+envoyé, ou après un nombre maximal d'itérations.
+\begin{itemize}
+  \item \textbf{PageRank} suit ce schéma : chaque sommet envoie $PR/\mathrm{outDegree}$ à ses voisins,
+    les messages sont sommés, puis le sommet calcule $0{,}15 + 0{,}85 \times \text{somme}$, pendant 10 itérations ;
+  \item \textbf{\code{aggregateMessages}} correspond à \textbf{une seule super-étape} : un message
+    par arête (\code{sendToDst}), puis une agrégation (\code{sum}) par sommet. Dans GraphFrames,
+    elle s'exécute comme une jointure suivie d'un \code{groupBy} sur des DataFrames.
+\end{itemize}
+
+\end{document}
