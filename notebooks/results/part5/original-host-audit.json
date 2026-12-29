@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "evidence": {
+    "native_console_counts_match_batch": true,
+    "console_total": 480,
+    "recorded_run_id": "97191e604f2848b5804eab8ca17bf38d"
+  },
+  "integrity": {
+    "baseline_revision": "f9bf562842713aed9715bef28968a1230d175280",
+    "protected_file_count": 25,
+    "protected_content_unchanged": true,
+    "files": [
+      {
+        "path": "data/restaurants.json",
+        "baseline_blob": "33d7746aae76587f667b042198c8cf22b066d045",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "docs/rapport.pdf",
+        "baseline_blob": "43b2ebdcb731c8b238037efcb6ebb30972848af5",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/rapport.tex",
+        "baseline_blob": "8d796197567adbbb0b6a76775771b99f364b9342",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "docs/screenshots/.gitkeep",
+        "baseline_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "docs/screenshots/mc_ls_lake.png",
+        "baseline_blob": "61584546cfafa944a18fe97c1f6d4690a24e5283",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/screenshots/p1_minio_bucket_lake.png",
+        "baseline_blob": "a1fa54cc6f20de5d120e1d690120b109cbc9c130",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/screenshots/p1_spark_master_2_workers.png",
+        "baseline_blob": "4a693f16a7168a31e483945a746406140d4d9216",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/screenshots/p2_dag_ca_par_ville.png",
+        "baseline_blob": "48794399e2ba8aacd7c3323d593febc4b9e7b9ca",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/screenshots/p3_dag_jointure.png",
+        "baseline_blob": "5eaa1afef600d8bc0bec828c509c84054b35765e",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/screenshots/p3_explain_true.png",
+        "baseline_blob": "f740c0c816a731cd567fbb01c89a1b8695aa18c7",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/screenshots/p4_composantes_connexes.png",
+        "baseline_blob": "26caf5b64e3d4390d188165911138423c025edbb",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/screenshots/p4_pagerank_top10.png",
+        "baseline_blob": "c4d21699e5d28af22f7e2dd9e119b6264cdcee0c",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "docs/screenshots/p4_pagerank_vs_commandes.png",
+        "baseline_blob": "1fa81280e7a000532e90b9f158981ad254966f6e",
+        "comparison": "binary-exact"
+      },
+      {
+        "path": "notebooks/01_cluster_setup.ipynb",
+        "baseline_blob": "c2a12fa4aa854a02854f2af7274d9d15821d013f",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/02_rdd_batch.ipynb",
+        "baseline_blob": "4154d89c45787bc1286ce1a648b59c2addafcfa7",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/03_sparksql_dataframes.ipynb",
+        "baseline_blob": "2fc9bb09ddbb1d9ceb2056f2dc9c9cbbdf3040f6",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/04_graphframes.ipynb",
+        "baseline_blob": "aa0f7b3695b16bf08fc65e14037057a0af397bb3",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/common/__init__.py",
+        "baseline_blob": "d6c80a27e6e40dafdfb1df8f9a27cd1e66e07849",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/common/schemas.py",
+        "baseline_blob": "ffea78ab61524863aa057689d5ea8172b58b5c17",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/common/spark_session.py",
+        "baseline_blob": "3973255caacd5097e6ba0f9adf633da64ba95843",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/results/part2.json",
+        "baseline_blob": "4153bf033e80fb0b1e166e92d26bda15e62e233e",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/results/part3.json",
+        "baseline_blob": "60947bc70744175b0546f41de931bafd9a130b2a",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "notebooks/results/part4.json",
+        "baseline_blob": "8f4cbe243430da79f0eaceb5c5164624aaa69c87",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "producer/generate_restaurants.py",
+        "baseline_blob": "2e3a4b2374263aa4f362ad07164d31dad05cda36",
+        "comparison": "git-text-crlf-normalized"
+      },
+      {
+        "path": "producer/producer.py",
+        "baseline_blob": "d32124bc62bda8c284b524b4af53ce32b0b35c85",
+        "comparison": "git-text-crlf-normalized"
+      }
+    ]
+  },
+  "project_volumes": {
+    "status": "NOT_REQUESTED"
+  },
+  "original_host_audit": {
+    "status": "PASS",
+    "original_hashes_unchanged": true,
+    "initial_volumes_retained": 18,
+    "scope": "original host only; not a portable project requirement"
+  },
+  "historical_jalon1_regression": "NOT_RUN_DATA_ABSENT"
+}

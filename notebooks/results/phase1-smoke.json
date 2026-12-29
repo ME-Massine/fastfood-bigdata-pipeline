@@ -1,0 +1,13 @@
+{
+  "run_id": "d1d23c3e080346f08b8553b6941449da",
+  "topic": "phase1-smoke-d1d23c3e080346f08b8553b6941449da",
+  "root": "s3a://lake/smoke/phase1/d1d23c3e080346f08b8553b6941449da",
+  "spark": "3.5.3",
+  "hadoop": "3.3.4",
+  "workers": [
+    "spark-worker-1",
+    "spark-worker-2"
+  ],
+  "rows": 9,
+  "container_recreation_verified": true
+}

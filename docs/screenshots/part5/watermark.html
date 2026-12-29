@@ -1,0 +1,63 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><style>body{font-family:Arial;margin:28px;color:#18212c}h1{font-size:23px}h2{font-size:18px}pre{font:12px Consolas,monospace;background:#f1f4f7;padding:16px;white-space:pre;line-height:1.4}p,li{line-height:1.5}img{max-width:100%}@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8px}body{margin:10px;font-size:10px}h1{font-size:18px}h2{font-size:13px}}</style><h1>Watermark 10 minutes : rejet observé et conservation Bronze</h1><p>Source : watermark-stages.json / validation.json. Vue de résultats réellement enregistrés ; aucun résultat simulé.</p><h2>seed</h2><pre>{
+  &quot;watermark&quot;: &quot;2026-12-29T11:50:00.000Z&quot;,
+  &quot;dropped_total&quot;: 0,
+  &quot;finalized_rows&quot;: []
+}</pre><h2>advance_and_cleanup</h2><pre>{
+  &quot;watermark&quot;: &quot;2026-12-29T12:10:00.000Z&quot;,
+  &quot;dropped_total&quot;: 0,
+  &quot;finalized_rows&quot;: [
+    {
+      &quot;event_time&quot;: &quot;2026-12-29 12:00:00&quot;,
+      &quot;count&quot;: 1
+    }
+  ]
+}</pre><h2>late_15_minutes</h2><pre>{
+  &quot;watermark&quot;: &quot;2026-12-29T12:10:00.000Z&quot;,
+  &quot;dropped_total&quot;: 1,
+  &quot;finalized_rows&quot;: [
+    {
+      &quot;event_time&quot;: &quot;2026-12-29 12:00:00&quot;,
+      &quot;count&quot;: 1
+    }
+  ]
+}</pre><h2>within_5_minutes</h2><pre>{
+  &quot;watermark&quot;: &quot;2026-12-29T12:10:00.000Z&quot;,
+  &quot;dropped_total&quot;: 1,
+  &quot;finalized_rows&quot;: [
+    {
+      &quot;event_time&quot;: &quot;2026-12-29 12:00:00&quot;,
+      &quot;count&quot;: 1
+    }
+  ]
+}</pre><h2>finalize</h2><pre>{
+  &quot;watermark&quot;: &quot;2026-12-29T12:30:00.000Z&quot;,
+  &quot;dropped_total&quot;: 1,
+  &quot;finalized_rows&quot;: [
+    {
+      &quot;event_time&quot;: &quot;2026-12-29 12:00:00&quot;,
+      &quot;count&quot;: 1
+    },
+    {
+      &quot;event_time&quot;: &quot;2026-12-29 12:15:00&quot;,
+      &quot;count&quot;: 1
+    },
+    {
+      &quot;event_time&quot;: &quot;2026-12-29 12:20:00&quot;,
+      &quot;count&quot;: 1
+    }
+  ]
+}</pre><pre>{
+  &quot;topic&quot;: &quot;part5-watermark-97191e604f2848b5804eab8ca17bf38d&quot;,
+  &quot;root&quot;: &quot;s3a://lake/validation/part5/97191e604f2848b5804eab8ca17bf38d&quot;,
+  &quot;watermark_delay&quot;: &quot;10 minutes&quot;,
+  &quot;late_event_dropped_from_state&quot;: true,
+  &quot;late_event_preserved_in_bronze&quot;: true,
+  &quot;within_5_minutes_finalized&quot;: true,
+  &quot;raw_rows&quot;: 5,
+  &quot;finalized_times&quot;: [
+    &quot;12:00&quot;,
+    &quot;12:15&quot;,
+    &quot;12:20&quot;
+  ],
+  &quot;dropped_total&quot;: 1
+}</pre></html>

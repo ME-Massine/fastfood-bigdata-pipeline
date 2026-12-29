@@ -1,0 +1,70 @@
+{
+  "run_id": "871da08736474ad3a33fd7debd5f0b63",
+  "started_utc": "2026-12-29T22:21:14.830551+00:00",
+  "status": "FAIL",
+  "spark": "3.5.3",
+  "live": {
+    "producer_command": [
+      "/usr/bin/python",
+      "/workspace/producer/producer.py",
+      "--mode",
+      "kafka",
+      "--rate",
+      "20",
+      "--n",
+      "240"
+    ],
+    "producer_events": 240,
+    "rate": 20,
+    "source_rows": 240,
+    "bronze_rows": 240,
+    "offset_payload_multisets_equal": true,
+    "counts": [
+      {
+        "city": "Casablanca",
+        "status": "CREATED",
+        "count": 84
+      },
+      {
+        "city": "Marrakech",
+        "status": "CREATED",
+        "count": 49
+      },
+      {
+        "city": "Rabat",
+        "status": "CREATED",
+        "count": 60
+      },
+      {
+        "city": "Tanger",
+        "status": "CREATED",
+        "count": 47
+      }
+    ],
+    "data_batches": {
+      "part5_raw_console": [
+        1,
+        2,
+        3
+      ],
+      "part5_bronze_json": [
+        1,
+        2,
+        3
+      ],
+      "part5_city_status": [
+        1,
+        2,
+        3
+      ]
+    },
+    "bronze": "s3a://lake/bronze/orders_raw",
+    "checkpoints": [
+      "s3a://lake/checkpoints/jalon2/part5_raw_console",
+      "s3a://lake/checkpoints/jalon2/part5_bronze_json",
+      "s3a://lake/checkpoints/jalon2/part5_city_status"
+    ]
+  },
+  "error": "KafkaException(KafkaError{code=_DESTROY,val=-197,str=\"Handle is terminating: Local: Broker handle destroyed\"})",
+  "finished_utc": "2026-12-29T22:22:09.810895+00:00"
+}

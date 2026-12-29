@@ -1,0 +1,293 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><style>body{font-family:Arial;margin:28px;color:#18212c}h1{font-size:23px}h2{font-size:18px}pre{font:12px Consolas,monospace;background:#f1f4f7;padding:16px;white-space:pre;line-height:1.4}p,li{line-height:1.5}img{max-width:100%}@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8px}body{margin:10px;font-size:10px}h1{font-size:18px}h2{font-size:13px}}</style><h1>Rapport Partie 5</h1><p>Source : rapport Markdown et preuves du run 97191e604f2848b5804eab8ca17bf38d. Vue de résultats réellement enregistrés ; aucun résultat simulé.</p><h1>Partie 5 — Structured Streaming depuis Kafka</h1>
+<p>Périmètre : §3.5 du sujet <code>Projet_EcosystemeBigData2.pdf</code>, pages PDF 7–8
+(pages imprimées 6–7). La Partie 6 n'est pas réalisée ici.</p>
+<h2>Implémentation</h2>
+<p><code>notebooks/part5_streaming.py</code> réutilise <code>ORDER_SCHEMA</code> de la Partie 3,
+<code>read_orders</code> et <code>parse_orders</code> des phases approuvées. La source est
+<code>spark.readStream.format(&quot;kafka&quot;)</code>, topic <code>orders</code>, trois partitions.
+<code>value</code> devient une chaîne <code>raw_json</code>, puis <code>from_json(raw_json, ORDER_SCHEMA)</code>
+produit notamment <code>event_time: timestamp</code>, <code>amount_mad: double</code> et
+<code>items_count: integer</code>. Aucune inférence du schéma d'entrée n'est utilisée.</p>
+<p>Trois requêtes sont démarrées en parallèle avec <code>trigger(processingTime=&quot;5 seconds&quot;)</code> :</p>
+<table>
+<thead>
+<tr>
+  <th>Requête</th>
+  <th>Transformation</th>
+  <th>Sink / mode</th>
+  <th>Checkpoint sous <code>s3a://lake/checkpoints/jalon2/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>part5_raw_console</code></td>
+  <td>JSON typé et provenance Kafka</td>
+  <td>console / append</td>
+  <td><code>part5_raw_console/</code></td>
+</tr>
+<tr>
+  <td><code>part5_bronze_json</code></td>
+  <td>mêmes lignes, aucune suppression</td>
+  <td>JSON / append, <code>s3a://lake/bronze/orders_raw/</code></td>
+  <td><code>part5_bronze_json/</code></td>
+</tr>
+<tr>
+  <td><code>part5_city_status</code></td>
+  <td><code>groupBy(&quot;city&quot;, &quot;status&quot;).count()</code></td>
+  <td>console / complete</td>
+  <td><code>part5_city_status/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Les fichiers Bronze sont des JSON Lines : chaque objet contient le payload original
+dans <code>raw_json</code>, les colonnes typées et l'identité Kafka <code>(topic, partition, offset)</code>.
+Cela préserve les champs inconnus et les payloads malformés, même si leur parsing
+produit des champs nuls. <code>nullable=False</code> dans le schéma ne constitue pas une
+validation métier de <code>from_json</code>. Aucun filtre, enrichissement ou dédoublonnage
+n'est appliqué. Les nombres représentent des <strong>événements par statut</strong>, avec les
+doublons éventuels du producteur, et non un total de commandes uniques tous statuts.</p>
+<p>Les lecteurs Kafka sont indépendants : leurs batches et offsets ne progressent pas
+nécessairement ensemble. Les checkpoints sont distincts et persistants. Pour une
+requête déjà exécutée, les offsets du checkpoint priment sur <code>startingOffsets=earliest</code>.
+Un seul driver doit utiliser ces checkpoints et cette destination Bronze à la fois.
+Ne pas changer le topic, le schéma, le plan avec état ou le sink en réutilisant un
+checkpoint existant ; préparer un nouvel emplacement explicitement si nécessaire.</p>
+<h2>Table infinie et modèle source → transformation → sink</h2>
+<p>La source Kafka ajoute des lignes à une table d'entrée conceptuellement infinie.
+Les transformations DataFrame définissent une table résultat : projection typée
+pour le brut, agrégation incrémentale pour les compteurs. <code>writeStream.start()</code>
+déclenche l'exécution et le sink matérialise la sortie à chaque déclenchement.
+Les transformations restent paresseuses avant ce démarrage. L'état des compteurs
+est conservé entre les micro-batches ; Spark ne relit pas tout l'historique pour
+recalculer chaque compteur.</p>
+<h2>Micro-batch et traitement continu</h2>
+<p><code>trigger(processingTime=&quot;5 seconds&quot;)</code> lance des micro-batches finis d'offsets Kafka.
+Si un batch dure plus de cinq secondes, le suivant commence dès que possible :
+l'intervalle n'est pas une garantie de latence. Le coût du démarrage et les trois
+lectures indépendantes expliquent des durées initiales plus élevées dans les logs.
+Les garanties de reprise dépendent de la source, du checkpoint et du sink.</p>
+<p><code>trigger(continuous=&quot;1 second&quot;)</code> sélectionne le moteur expérimental de traitement
+continu ; l'intervalle concerne le checkpoint, pas des micro-batches. Il vise une
+latence plus faible avec une garantie at-least-once, mais ne prend pas en charge
+ces agrégations avec état. Ce projet utilise donc le moteur micro-batch. Le sink
+console sert à observer les résultats ; il n'est pas une preuve d'exactly-once.</p>
+<h2>Modes de sortie</h2>
+<table>
+<thead>
+<tr>
+  <th>Mode</th>
+  <th>Ce qui est écrit</th>
+  <th>Application ici</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>append</td>
+  <td>lignes nouvelles et définitives</td>
+  <td>brut console et fichiers JSON ; sonde temporelle après finalisation</td>
+</tr>
+<tr>
+  <td>update</td>
+  <td>lignes modifiées depuis le dernier déclenchement</td>
+  <td>explication théorique, pas de quatrième requête métier</td>
+</tr>
+<tr>
+  <td>complete</td>
+  <td>intégralité de la table agrégée à chaque batch</td>
+  <td>tous les compteurs ville/statut</td>
+</tr>
+</tbody>
+</table>
+<p>Un agrégat susceptible de changer ne peut pas être écrit en append sans condition
+de finalisation. Le mode complete conserve tous les groupes ; son watermark ne
+permet pas de purger l'état. Ici le nombre de groupes dépend des couples
+ville/statut rencontrés ; aucune liste de valeurs métier n'est imposée.</p>
+<h2>Watermark et démonstration reproductible</h2>
+<p><code>withWatermark(&quot;event_time&quot;, &quot;10 minutes&quot;)</code> est appliqué avant les sorties.
+Le watermark dépend du maximum d'event time observé, pas de l'horloge murale.
+Il progresse entre les batches. Il ne filtre pas à lui seul une projection brute
+et ne purge pas l'agrégation ville/statut en complete.</p>
+<p>Pour rendre son effet observable sans implémenter la Partie 6,
+<code>validate_part5.py</code> lance une sonde pédagogique isolée :
+<code>withWatermark(...).groupBy(&quot;event_time&quot;).count()</code> en append, sink mémoire.
+Le groupement porte sur le timestamp exact, sans fenêtre tumbling/sliding/session,
+ni dédoublonnage ou KPI. La mémoire permet d'inspecter les lignes finalisées ;
+elle n'est pas un stockage durable. Un deuxième sink JSON conserve tous les
+événements de la sonde dans un préfixe de validation distinct du Bronze métier.</p>
+<p>Tous les messages de la sonde sont envoyés à la partition 0 d'un topic unique,
+avec confirmation de livraison. Chaque étape attend le traitement et l'avancement
+du watermark avant l'envoi suivant :</p>
+<ol>
+<li><code>SEED</code> à 12:00, puis <code>ADVANCE</code> à 12:20.</li>
+<li>Attendre un watermark effectif d'au moins 12:10 et la finalisation de 12:00.</li>
+<li>Envoyer <code>LATE_15_MIN</code> à 12:05 : quinze minutes derrière le maximum observé,
+cinq minutes derrière le watermark actif. Le compteur Spark
+<code>numRowsDroppedByWatermark</code> doit augmenter de <strong>1</strong>.</li>
+<li>Envoyer <code>WITHIN_5_MIN</code> à 12:15 : accepté, sans nouveau rejet.</li>
+<li>Envoyer <code>FINAL_ADVANCE</code> à 12:40 : les résultats finalisés contiennent
+exactement 12:00, 12:15 et 12:20. 12:05 est absent. 12:40 reste dans l'état,
+car aucun événement ultérieur ne l'a encore finalisé.</li>
+<li>Vérifier <strong>5</strong> lignes dans le JSON brut de la sonde, y compris l'événement rejeté
+de l'agrégation. Le rejet concerne cet opérateur avec état, pas Kafka ou Bronze.</li>
+</ol>
+<p>Ces timestamps fixes sont des données de test ; ils ne prétendent pas mesurer
+quinze minutes d'attente réelle. Un événement retardé de quinze minutes peut
+encore être traité si le watermark effectif n'a pas franchi son timestamp.
+La démonstration synchronise les étapes pour supprimer cette ambiguïté.</p>
+<h2>Preuves et exécution</h2>
+<p>Les commandes, résultats effectivement observés, captures et limites figurent dans
+<code>jalon2-validation.md</code>. Les preuves brutes sont sous <code>notebooks/results/part5/</code> :
+<code>runtime.txt</code> (sorties natives JVM console et étapes), <code>live-progress.json</code>,
+<code>watermark-progress.json</code>, <code>watermark-stages.json</code>, <code>watermark-inputs.json</code>,
+<code>producer.txt</code> et <code>validation.json</code>. Les captures sont des vues navigateur de ces
+sorties enregistrées, sans reconstitution des nombres. Le rapport PDF de la
+Partie 5 est une annexe autonome ; son intégration au rapport final de dix pages
+maximum revient au contributeur suivant. <code>docs/rapport.tex</code> et son PDF Jalon 1
+sont conservés.</p>
+<p>Référence technique : <a href="https://spark.apache.org/docs/3.5.3/structured-streaming-programming-guide.html">guide officiel Spark 3.5.3</a>,
+sections Programming Model, Output Modes, Triggers, Continuous Processing et
+Conditions for watermarking to clean aggregation state.</p>
+
+<h2>Résultats effectifs</h2><pre>{
+  &quot;run_id&quot;: &quot;97191e604f2848b5804eab8ca17bf38d&quot;,
+  &quot;started_utc&quot;: &quot;2026-12-29T22:22:36.469024+00:00&quot;,
+  &quot;status&quot;: &quot;PASS&quot;,
+  &quot;spark&quot;: &quot;3.5.3&quot;,
+  &quot;live&quot;: {
+    &quot;producer_command&quot;: [
+      &quot;/usr/bin/python&quot;,
+      &quot;/workspace/producer/producer.py&quot;,
+      &quot;--mode&quot;,
+      &quot;kafka&quot;,
+      &quot;--rate&quot;,
+      &quot;20&quot;,
+      &quot;--n&quot;,
+      &quot;240&quot;,
+      &quot;--time-scale&quot;,
+      &quot;1000&quot;
+    ],
+    &quot;producer_events&quot;: 240,
+    &quot;rate&quot;: 20,
+    &quot;source_rows&quot;: 480,
+    &quot;bronze_rows&quot;: 480,
+    &quot;offset_payload_multisets_equal&quot;: true,
+    &quot;counts&quot;: [
+      {
+        &quot;city&quot;: &quot;Casablanca&quot;,
+        &quot;status&quot;: &quot;CANCELLED&quot;,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;city&quot;: &quot;Casablanca&quot;,
+        &quot;status&quot;: &quot;CREATED&quot;,
+        &quot;count&quot;: 111
+      },
+      {
+        &quot;city&quot;: &quot;Casablanca&quot;,
+        &quot;status&quot;: &quot;DELIVERED&quot;,
+        &quot;count&quot;: 22
+      },
+      {
+        &quot;city&quot;: &quot;Casablanca&quot;,
+        &quot;status&quot;: &quot;PICKED_UP&quot;,
+        &quot;count&quot;: 24
+      },
+      {
+        &quot;city&quot;: &quot;Marrakech&quot;,
+        &quot;status&quot;: &quot;CANCELLED&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;city&quot;: &quot;Marrakech&quot;,
+        &quot;status&quot;: &quot;CREATED&quot;,
+        &quot;count&quot;: 69
+      },
+      {
+        &quot;city&quot;: &quot;Marrakech&quot;,
+        &quot;status&quot;: &quot;DELIVERED&quot;,
+        &quot;count&quot;: 14
+      },
+      {
+        &quot;city&quot;: &quot;Marrakech&quot;,
+        &quot;status&quot;: &quot;PICKED_UP&quot;,
+        &quot;count&quot;: 16
+      },
+      {
+        &quot;city&quot;: &quot;Rabat&quot;,
+        &quot;status&quot;: &quot;CANCELLED&quot;,
+        &quot;count&quot;: 4
+      },
+      {
+        &quot;city&quot;: &quot;Rabat&quot;,
+        &quot;status&quot;: &quot;CREATED&quot;,
+        &quot;count&quot;: 81
+      },
+      {
+        &quot;city&quot;: &quot;Rabat&quot;,
+        &quot;status&quot;: &quot;DELIVERED&quot;,
+        &quot;count&quot;: 13
+      },
+      {
+        &quot;city&quot;: &quot;Rabat&quot;,
+        &quot;status&quot;: &quot;PICKED_UP&quot;,
+        &quot;count&quot;: 17
+      },
+      {
+        &quot;city&quot;: &quot;Tanger&quot;,
+        &quot;status&quot;: &quot;CANCELLED&quot;,
+        &quot;count&quot;: 3
+      },
+      {
+        &quot;city&quot;: &quot;Tanger&quot;,
+        &quot;status&quot;: &quot;CREATED&quot;,
+        &quot;count&quot;: 68
+      },
+      {
+        &quot;city&quot;: &quot;Tanger&quot;,
+        &quot;status&quot;: &quot;DELIVERED&quot;,
+        &quot;count&quot;: 17
+      },
+      {
+        &quot;city&quot;: &quot;Tanger&quot;,
+        &quot;status&quot;: &quot;PICKED_UP&quot;,
+        &quot;count&quot;: 18
+      }
+    ],
+    &quot;data_batches&quot;: {
+      &quot;part5_raw_console&quot;: [
+        4,
+        5
+      ],
+      &quot;part5_bronze_json&quot;: [
+        4,
+        5
+      ],
+      &quot;part5_city_status&quot;: [
+        4,
+        5
+      ]
+    },
+    &quot;bronze&quot;: &quot;s3a://lake/bronze/orders_raw&quot;,
+    &quot;checkpoints&quot;: [
+      &quot;s3a://lake/checkpoints/jalon2/part5_raw_console&quot;,
+      &quot;s3a://lake/checkpoints/jalon2/part5_bronze_json&quot;,
+      &quot;s3a://lake/checkpoints/jalon2/part5_city_status&quot;
+    ]
+  },
+  &quot;watermark&quot;: {
+    &quot;topic&quot;: &quot;part5-watermark-97191e604f2848b5804eab8ca17bf38d&quot;,
+    &quot;root&quot;: &quot;s3a://lake/validation/part5/97191e604f2848b5804eab8ca17bf38d&quot;,
+    &quot;watermark_delay&quot;: &quot;10 minutes&quot;,
+    &quot;late_event_dropped_from_state&quot;: true,
+    &quot;late_event_preserved_in_bronze&quot;: true,
+    &quot;within_5_minutes_finalized&quot;: true,
+    &quot;raw_rows&quot;: 5,
+    &quot;finalized_times&quot;: [
+      &quot;12:00&quot;,
+      &quot;12:15&quot;,
+      &quot;12:20&quot;
+    ],
+    &quot;dropped_total&quot;: 1
+  },
+  &quot;finished_utc&quot;: &quot;2026-12-29T22:23:44.461235+00:00&quot;
+}</pre><h2>Captures des consoles</h2><img src='screenshots/part5/console-complete.png'><h2>Watermark : preuve mesurée</h2><img src='screenshots/part5/watermark.png'><h2>Bronze : fichiers persistés</h2><img src='screenshots/part5/bronze-listing.png'></html>

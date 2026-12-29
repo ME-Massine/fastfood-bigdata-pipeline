@@ -1,0 +1,160 @@
+[
+  {
+    "stage": "seed",
+    "watermark": "2026-12-29T11:50:00.000Z",
+    "state": [
+      {
+        "operatorName": "stateStoreSave",
+        "numRowsTotal": 1,
+        "numRowsUpdated": 0,
+        "allUpdatesTimeMs": 67,
+        "numRowsRemoved": 0,
+        "allRemovalsTimeMs": 125,
+        "commitTimeMs": 1207,
+        "memoryUsedBytes": 3792,
+        "numRowsDroppedByWatermark": 0,
+        "numShufflePartitions": 8,
+        "numStateStoreInstances": 8,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 32,
+          "loadedMapCacheMissCount": 0,
+          "stateOnCurrentVersionSizeBytes": 1136
+        }
+      }
+    ],
+    "finalized_rows": [],
+    "dropped_total": 0
+  },
+  {
+    "stage": "advance_and_cleanup",
+    "watermark": "2026-12-29T12:10:00.000Z",
+    "state": [
+      {
+        "operatorName": "stateStoreSave",
+        "numRowsTotal": 1,
+        "numRowsUpdated": 0,
+        "allUpdatesTimeMs": 91,
+        "numRowsRemoved": 1,
+        "allRemovalsTimeMs": 170,
+        "commitTimeMs": 1110,
+        "memoryUsedBytes": 3968,
+        "numRowsDroppedByWatermark": 0,
+        "numShufflePartitions": 8,
+        "numStateStoreInstances": 8,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 64,
+          "loadedMapCacheMissCount": 0,
+          "stateOnCurrentVersionSizeBytes": 1136
+        }
+      }
+    ],
+    "finalized_rows": [
+      {
+        "event_time": "2026-12-29 12:00:00",
+        "count": 1
+      }
+    ],
+    "dropped_total": 0
+  },
+  {
+    "stage": "late_15_minutes",
+    "watermark": "2026-12-29T12:10:00.000Z",
+    "state": [
+      {
+        "operatorName": "stateStoreSave",
+        "numRowsTotal": 1,
+        "numRowsUpdated": 0,
+        "allUpdatesTimeMs": 51,
+        "numRowsRemoved": 0,
+        "allRemovalsTimeMs": 147,
+        "commitTimeMs": 1155,
+        "memoryUsedBytes": 3792,
+        "numRowsDroppedByWatermark": 1,
+        "numShufflePartitions": 8,
+        "numStateStoreInstances": 8,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 80,
+          "loadedMapCacheMissCount": 0,
+          "stateOnCurrentVersionSizeBytes": 1136
+        }
+      }
+    ],
+    "finalized_rows": [
+      {
+        "event_time": "2026-12-29 12:00:00",
+        "count": 1
+      }
+    ],
+    "dropped_total": 1
+  },
+  {
+    "stage": "within_5_minutes",
+    "watermark": "2026-12-29T12:10:00.000Z",
+    "state": [
+      {
+        "operatorName": "stateStoreSave",
+        "numRowsTotal": 2,
+        "numRowsUpdated": 1,
+        "allUpdatesTimeMs": 105,
+        "numRowsRemoved": 0,
+        "allRemovalsTimeMs": 124,
+        "commitTimeMs": 1347,
+        "memoryUsedBytes": 3968,
+        "numRowsDroppedByWatermark": 0,
+        "numShufflePartitions": 8,
+        "numStateStoreInstances": 8,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 96,
+          "loadedMapCacheMissCount": 0,
+          "stateOnCurrentVersionSizeBytes": 1312
+        }
+      }
+    ],
+    "finalized_rows": [
+      {
+        "event_time": "2026-12-29 12:00:00",
+        "count": 1
+      }
+    ],
+    "dropped_total": 1
+  },
+  {
+    "stage": "finalize",
+    "watermark": "2026-12-29T12:30:00.000Z",
+    "state": [
+      {
+        "operatorName": "stateStoreSave",
+        "numRowsTotal": 1,
+        "numRowsUpdated": 0,
+        "allUpdatesTimeMs": 73,
+        "numRowsRemoved": 2,
+        "allRemovalsTimeMs": 234,
+        "commitTimeMs": 1098,
+        "memoryUsedBytes": 4144,
+        "numRowsDroppedByWatermark": 0,
+        "numShufflePartitions": 8,
+        "numStateStoreInstances": 8,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 128,
+          "loadedMapCacheMissCount": 0,
+          "stateOnCurrentVersionSizeBytes": 1136
+        }
+      }
+    ],
+    "finalized_rows": [
+      {
+        "event_time": "2026-12-29 12:00:00",
+        "count": 1
+      },
+      {
+        "event_time": "2026-12-29 12:15:00",
+        "count": 1
+      },
+      {
+        "event_time": "2026-12-29 12:20:00",
+        "count": 1
+      }
+    ],
+    "dropped_total": 1
+  }
+]

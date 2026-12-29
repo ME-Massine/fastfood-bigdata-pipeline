@@ -1,0 +1,20 @@
+Command: python -B -m unittest discover -s tests -p test_verify_part5_evidence.py -v
+test_ascii_only_pdf_is_still_compared_as_binary (test_verify_part5_evidence.EvidenceVerificationTests.test_ascii_only_pdf_is_still_compared_as_binary) ... ok
+test_binary_line_ending_modification_is_detected (test_verify_part5_evidence.EvidenceVerificationTests.test_binary_line_ending_modification_is_detected) ... ok
+test_clean_install_with_only_project_volumes_and_custom_names (test_verify_part5_evidence.EvidenceVerificationTests.test_clean_install_with_only_project_volumes_and_custom_names) ... ok
+test_empty_project_volume_inventory_is_reported_without_inspect (test_verify_part5_evidence.EvidenceVerificationTests.test_empty_project_volume_inventory_is_reported_without_inspect) ... ok
+test_missing_project_volume_only_fails_requested_runtime_check (test_verify_part5_evidence.EvidenceVerificationTests.test_missing_project_volume_only_fails_requested_runtime_check) ... ok
+test_missing_protected_file_is_detected (test_verify_part5_evidence.EvidenceVerificationTests.test_missing_protected_file_is_detected) ... ok
+test_modified_text_detected_with_either_line_ending (test_verify_part5_evidence.EvidenceVerificationTests.test_modified_text_detected_with_either_line_ending) ... ok
+test_original_host_audit_alone_requires_old_global_inventory (test_verify_part5_evidence.EvidenceVerificationTests.test_original_host_audit_alone_requires_old_global_inventory) ... ok
+test_original_host_audit_preserves_exact_legacy_hash_semantics (test_verify_part5_evidence.EvidenceVerificationTests.test_original_host_audit_preserves_exact_legacy_hash_semantics) ... ok
+test_portable_verification_never_calls_docker_or_writes_results (test_verify_part5_evidence.EvidenceVerificationTests.test_portable_verification_never_calls_docker_or_writes_results) ... ok
+test_unchanged_lf_and_crlf_checkouts_pass (test_verify_part5_evidence.EvidenceVerificationTests.test_unchanged_lf_and_crlf_checkouts_pass) ... ok
+test_wrong_volume_ownership_label_is_detected (test_verify_part5_evidence.EvidenceVerificationTests.test_wrong_volume_ownership_label_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.984s
+
+OK
+
+Exit code: 0

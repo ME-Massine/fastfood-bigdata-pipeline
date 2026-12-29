@@ -19,7 +19,6 @@ services:
   # ---------------------------------------------------------------- Kafka ----
   kafka:
     image: apache/kafka:3.8.1
-    container_name: kafka
     hostname: kafka
     ports:
       - "9094:9094"            # EXTERNAL listener, for clients running on the host
@@ -37,6 +36,10 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    volumes:
+      - kafka-data:/var/lib/kafka/data
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
       interval: 10s
@@ -167,3 +170,4 @@ services:
 
 volumes:
   minio-data:
+  kafka-data:
