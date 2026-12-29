@@ -12,7 +12,8 @@ producer.py ──► Kafka (topic orders, 3 partitions) ──► Spark ──�
 | Milestone | Content | Status |
 |---|---|---|
 | Milestone 1 | Part 1 cluster · Part 2 RDD · Part 3 Spark SQL · Part 4 GraphFrames | ✅ this repo |
-| Milestone 2 | Part 5 Structured Streaming · Part 6 Spark-Kafka production pipeline (Delta Lake) | to do |
+| Milestone 2 — Part 5 | Structured Streaming, Bronze JSON, console counts, watermark evidence | implemented and runtime validated; see validation report |
+| Milestone 2 — Part 6 | Production pipeline, Silver, Gold Delta, recovery demonstration | next contributor |
 
 ## Repository layout
 
@@ -26,10 +27,15 @@ notebooks/01_cluster_setup.ipynb        Part 1
 notebooks/02_rdd_batch.ipynb            Part 2
 notebooks/03_sparksql_dataframes.ipynb  Part 3
 notebooks/04_graphframes.ipynb          Part 4
+notebooks/part5_streaming.py            Part 5: live Kafka / console / Bronze JSON
+notebooks/validate_part5.py             Part 5: live integration + deterministic late-event probe
 notebooks/common/             SparkSession factory and explicit schemas, shared by all notebooks
 notebooks/results/            JSON results/timings written by the notebooks (used for comparisons)
 docs/rapport.tex              Report (French, LaTeX): theory answers, results, screenshots
 docs/screenshots/             Screenshots included in the report
+docs/partie5-structured-streaming.md    Part 5 theory, design and evidence explanation
+docs/jalon2-validation.md      Actual validation commands, results and limitations
+docs/jalon2-handover.md        Handover: this contribution ends after Phase 2 / Part 5
 ```
 
 ## Prerequisites
@@ -119,6 +125,116 @@ checkpoints/graphframes/...
 
 ## Kafka producer (milestone 2)
 
+### Jalon 2 infrastructure (phases 0–1)
+
+The shared image includes the Spark 3.5.3 Kafka connector and Delta Lake 3.3.0.
+Kafka data and KRaft metadata persist in the `kafka-data` named volume; MinIO
+continues to use `minio-data`. Never remove these volumes to restart a query.
+Kafka uses its Compose service name `kafka:9092` internally; an unrelated host
+container named `kafka` can coexist with this project's broker.
+
+For Parts 5–6, use `common.streaming.get_streaming_spark()` in a fresh kernel.
+It enables Delta only for that session. `common.streaming` also supplies lake
+paths, distinct named checkpoints, a 10-minute watermark, a 5-second trigger,
+and explicit-schema Kafka parsing. The existing Jalon 1 session factory is unchanged.
+Only one driver should write a given Delta table on this S3-compatible storage.
+
+Build/start and run the isolated connector smoke probe:
+
+```powershell
+docker compose build spark-master
+docker compose up -d --no-build
+docker compose exec -w /workspace/notebooks jupyter python smoke_phase1.py
+# Optional persistence check; retains all named volumes and existing objects:
+docker compose up -d --no-deps --force-recreate kafka minio
+docker compose exec -w /workspace/notebooks jupyter python smoke_phase1.py --verify results/phase1-smoke.json
+```
+
+Wait for Kafka and MinIO to become healthy before the verification command.
+The probe retains its unique test topic and `lake/smoke/phase1/<run-id>/` objects,
+and records results in `notebooks/results/phase1-smoke.json`. It never populates
+or resets the assignment's Bronze/Silver/Gold tables. Part 5 is implemented below;
+Part 6 remains for the next contributor.
+
+### Partie 5 — Structured Streaming (Phase 2)
+
+Run in two PowerShell terminals, with the cluster already running and no other
+Spark notebook occupying its executors:
+
+```powershell
+# Terminal 1: fresh Spark driver; Ctrl+C stops its three queries cleanly
+docker compose exec -w /workspace/notebooks jupyter python part5_streaming.py
+# Terminal 2: assignment producer at 20 events/s; Ctrl+C to stop
+docker compose exec jupyter python /workspace/producer/producer.py --mode kafka --rate 20
+```
+
+The three independent queries write raw console output in append mode, JSON Lines
+to `s3a://lake/bronze/orders_raw/`, and city/status event counts in console complete
+mode. Bronze includes the exact Kafka payload in `raw_json`, its typed fields and
+Kafka provenance. No business duplicates or late raw records are removed. Each
+query owns a separate persistent checkpoint under `lake/checkpoints/jalon2/part5_*`.
+Keep both the Bronze destination and its checkpoint; run only one owner at a time.
+The console displays at most 20 raw rows per batch; Bronze persists every row.
+
+For a bounded demonstration, append `--seconds 45` to the first command. To run the
+actual integration validation, stop the live driver and all external producers first:
+
+```powershell
+docker compose exec -T -w /workspace/notebooks jupyter python -u validate_part5.py
+docker compose run --rm mc ls --recursive local/lake/bronze/orders_raw/
+docker compose run --rm mc ls --recursive local/lake/checkpoints/jalon2/
+```
+
+The validation adds 240 events at 20/s to `orders` with accelerated life cycles
+(`--time-scale 1000`) to show several statuses within a short run. It compares Kafka
+offsets and exact payloads with Bronze, checks multiple data batches, and runs a
+separate timestamp-state probe proving a 15-minute-late rejection after a 10-minute
+watermark. The late record remains in raw JSON. It never resets data or checkpoints;
+reruns add events and retain a unique probe topic/prefix. Counts accumulate across
+runs and include producer duplicates. Saved evidence is under
+`notebooks/results/part5/`; capture the combined stdout/stderr to `runtime.txt` when
+refreshing evidence. The validator overwrites its local result files on rerun;
+archive them first if needed. The probe is not a Part 6 production window.
+
+See [Part 5 report](docs/partie5-structured-streaming.md),
+[validation](docs/jalon2-validation.md), and [handover](docs/jalon2-handover.md).
+Historical lake data is absent in this Docker context: the original Jalon 1
+notebooks, outputs and report are preserved, but full Jalon 1 regression was not run.
+Phases 3–5 and Part 6 are outside this contribution.
+
+### Verify the saved Part 5 evidence
+
+From the repository root, with Python and Git available:
+
+```powershell
+python -B scripts/verify_part5_evidence.py
+python -B -m unittest discover -s tests -p test_verify_part5_evidence.py -v
+```
+
+The normal verification reads the saved runtime evidence and checks the 25 protected
+Jalon 1 files against the Git revision recorded in `docs/jalon2-baseline.json`.
+Text comparisons normalize only CRLF/LF line endings; binary files must match byte
+for byte. The baseline Git objects must be available locally, including in a shallow
+checkout. This command needs no Docker, existing volumes or running cluster, and
+writes nothing by default. It verifies recorded results, not a new pipeline run.
+
+Optional checks are separate:
+
+```powershell
+# Current project: resolve actual volume names from Compose config and verify
+# com.docker.compose.project / com.docker.compose.volume ownership labels.
+python -B scripts/verify_part5_evidence.py --check-project-volumes
+# Original development host ONLY: exact legacy SHA-256 and old global inventory.
+python -B scripts/verify_part5_evidence.py --audit-original-host
+```
+
+Only the first optional check requires this project's Kafka/MinIO volumes. Its
+scope is existence and ownership labels, not stored contents or recovery. Other
+projects' volumes are ignored. The original-host audit retains the meaning of the
+old byte hashes and inventory; it is not required on another machine. The original
+`preservation.json` remains a historical snapshot. Add `--output <path.json>` to
+explicitly save a new result without replacing that snapshot.
+
 ```bash
 # from the jupyter container (Kafka address inside the Docker network: kafka:9092)
 docker compose exec jupyter python /workspace/producer/producer.py --mode kafka --rate 20
@@ -158,5 +274,5 @@ Screenshots are read from `docs/screenshots/`. If a file is missing, the report 
 - **Driver `OutOfMemoryError` in `connectedComponents()`**: the driver already gets 2 GB
   (`docker/spark/spark-defaults.conf`). If it still fails, restart the notebook kernel and run
   notebook 04 on its own.
-- **Reset everything**: `docker compose down -v` (also deletes the MinIO volume).
-  Kafka keeps no volume, so `docker compose down` also empties the `orders` topic.
+- **Stop while preserving data**: `docker compose down` retains the named Kafka
+  and MinIO volumes. Do not use the volume-removal option when resuming this work.

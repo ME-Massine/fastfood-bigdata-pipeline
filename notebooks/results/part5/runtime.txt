@@ -1,0 +1,158 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/29 22:22:39 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+LIVE_START: native console append + Bronze JSON + console complete; trigger=5 seconds
+-------------------------------------------
+Batch: 4
+-------------------------------------------
+Publishing to kafka:9092 topic 'orders' at 20.0 events/s (time scale x1000.0, Ctrl+C to stop)
+  200 events sent, 41 pending
+Stopped after 240 events.
+
++------+---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|topic |partition|offset|raw_json                                                                                                                                                                                                                                                |order_id   |restaurant_id|customer_id|city      |status   |amount_mad|items_count|distance_km|courier_id|event_time         |
++------+---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|orders|2        |73    |{"order_id": "ORD-0000009", "restaurant_id": "R-062", "customer_id": "C-01950", "city": "Casablanca", "status": "CREATED", "amount_mad": 472.97, "items_count": 6, "distance_km": 2.8, "courier_id": "L-CAS-14", "event_time": "2026-12-29T22:23:00Z"}  |ORD-0000009|R-062        |C-01950    |Casablanca|CREATED  |472.97    |6          |2.8        |L-CAS-14  |2026-12-29 22:23:00|
+|orders|2        |74    |{"order_id": "ORD-0000010", "restaurant_id": "R-013", "customer_id": "C-03291", "city": "Casablanca", "status": "CREATED", "amount_mad": 190.36, "items_count": 3, "distance_km": 5.6, "courier_id": "L-CAS-24", "event_time": "2026-12-29T22:23:00Z"}  |ORD-0000010|R-013        |C-03291    |Casablanca|CREATED  |190.36    |3          |5.6        |L-CAS-24  |2026-12-29 22:23:00|
+|orders|2        |75    |{"order_id": "ORD-0000013", "restaurant_id": "R-112", "customer_id": "C-01034", "city": "Rabat", "status": "CREATED", "amount_mad": 255.45, "items_count": 2, "distance_km": 1.2, "courier_id": "L-RAB-02", "event_time": "2026-12-29T22:23:00Z"}       |ORD-0000013|R-112        |C-01034    |Rabat     |CREATED  |255.45    |2          |1.2        |L-RAB-02  |2026-12-29 22:23:00|
+|orders|2        |76    |{"order_id": "ORD-0000018", "restaurant_id": "R-167", "customer_id": "C-00885", "city": "Tanger", "status": "CREATED", "amount_mad": 78.57, "items_count": 1, "distance_km": 4.0, "courier_id": "L-TAN-03", "event_time": "2026-12-29T22:23:00Z"}       |ORD-0000018|R-167        |C-00885    |Tanger    |CREATED  |78.57     |1          |4.0        |L-TAN-03  |2026-12-29 22:23:00|
+|orders|2        |77    |{"order_id": "ORD-0000018", "restaurant_id": "R-167", "customer_id": "C-00885", "city": "Tanger", "status": "CANCELLED", "amount_mad": 78.57, "items_count": 1, "distance_km": 4.0, "courier_id": "L-TAN-03", "event_time": "2026-12-29T22:23:01Z"}     |ORD-0000018|R-167        |C-00885    |Tanger    |CANCELLED|78.57     |1          |4.0        |L-TAN-03  |2026-12-29 22:23:01|
+|orders|2        |78    |{"order_id": "ORD-0000010", "restaurant_id": "R-013", "customer_id": "C-03291", "city": "Casablanca", "status": "PICKED_UP", "amount_mad": 190.36, "items_count": 3, "distance_km": 5.6, "courier_id": "L-CAS-24", "event_time": "2026-12-29T22:23:01Z"}|ORD-0000010|R-013        |C-03291    |Casablanca|PICKED_UP|190.36    |3          |5.6        |L-CAS-24  |2026-12-29 22:23:01|
+|orders|2        |79    |{"order_id": "ORD-0000013", "restaurant_id": "R-112", "customer_id": "C-01034", "city": "Rabat", "status": "PICKED_UP", "amount_mad": 255.45, "items_count": 2, "distance_km": 1.2, "courier_id": "L-RAB-02", "event_time": "2026-12-29T22:23:01Z"}     |ORD-0000013|R-112        |C-01034    |Rabat     |PICKED_UP|255.45    |2          |1.2        |L-RAB-02  |2026-12-29 22:23:01|
+|orders|2        |80    |{"order_id": "ORD-0000009", "restaurant_id": "R-062", "customer_id": "C-01950", "city": "Casablanca", "status": "PICKED_UP", "amount_mad": 472.97, "items_count": 6, "distance_km": 2.8, "courier_id": "L-CAS-14", "event_time": "2026-12-29T22:23:01Z"}|ORD-0000009|R-062        |C-01950    |Casablanca|PICKED_UP|472.97    |6          |2.8        |L-CAS-14  |2026-12-29 22:23:01|
+|orders|2        |81    |{"order_id": "ORD-0000013", "restaurant_id": "R-112", "customer_id": "C-01034", "city": "Rabat", "status": "DELIVERED", "amount_mad": 255.45, "items_count": 2, "distance_km": 1.2, "courier_id": "L-RAB-02", "event_time": "2026-12-29T22:23:02Z"}     |ORD-0000013|R-112        |C-01034    |Rabat     |DELIVERED|255.45    |2          |1.2        |L-RAB-02  |2026-12-29 22:23:02|
+|orders|2        |82    |{"order_id": "ORD-0000009", "restaurant_id": "R-062", "customer_id": "C-01950", "city": "Casablanca", "status": "DELIVERED", "amount_mad": 472.97, "items_count": 6, "distance_km": 2.8, "courier_id": "L-CAS-14", "event_time": "2026-12-29T22:23:02Z"}|ORD-0000009|R-062        |C-01950    |Casablanca|DELIVERED|472.97    |6          |2.8        |L-CAS-14  |2026-12-29 22:23:02|
+|orders|2        |83    |{"order_id": "ORD-0000010", "restaurant_id": "R-013", "customer_id": "C-03291", "city": "Casablanca", "status": "DELIVERED", "amount_mad": 190.36, "items_count": 3, "distance_km": 5.6, "courier_id": "L-CAS-24", "event_time": "2026-12-29T22:23:02Z"}|ORD-0000010|R-013        |C-03291    |Casablanca|DELIVERED|190.36    |3          |5.6        |L-CAS-24  |2026-12-29 22:23:02|
+|orders|2        |84    |{"order_id": "ORD-0000019", "restaurant_id": "R-180", "customer_id": "C-00375", "city": "Tanger", "status": "PICKED_UP", "amount_mad": 195.54, "items_count": 2, "distance_km": 11.1, "courier_id": "L-TAN-06", "event_time": "2026-12-29T22:23:02Z"}   |ORD-0000019|R-180        |C-00375    |Tanger    |PICKED_UP|195.54    |2          |11.1       |L-TAN-06  |2026-12-29 22:23:02|
+|orders|2        |85    |{"order_id": "ORD-0000024", "restaurant_id": "R-185", "customer_id": "C-03141", "city": "Tanger", "status": "CREATED", "amount_mad": 134.52, "items_count": 3, "distance_km": 3.1, "courier_id": "L-TAN-10", "event_time": "2026-12-29T22:23:03Z"}      |ORD-0000024|R-185        |C-03141    |Tanger    |CREATED  |134.52    |3          |3.1        |L-TAN-10  |2026-12-29 22:23:03|
+|orders|2        |86    |{"order_id": "ORD-0000031", "restaurant_id": "R-063", "customer_id": "C-00078", "city": "Casablanca", "status": "CREATED", "amount_mad": 256.44, "items_count": 3, "distance_km": 2.7, "courier_id": "L-CAS-01", "event_time": "2026-12-29T22:23:03Z"}  |ORD-0000031|R-063        |C-00078    |Casablanca|CREATED  |256.44    |3          |2.7        |L-CAS-01  |2026-12-29 22:23:03|
+|orders|2        |87    |{"order_id": "ORD-0000033", "restaurant_id": "R-075", "customer_id": "C-00399", "city": "Rabat", "status": "CREATED", "amount_mad": 87.37, "items_count": 1, "distance_km": 1.8, "courier_id": "L-RAB-03", "event_time": "2026-12-29T22:23:03Z"}        |ORD-0000033|R-075        |C-00399    |Rabat     |CREATED  |87.37     |1          |1.8        |L-RAB-03  |2026-12-29 22:23:03|
+|orders|2        |88    |{"order_id": "ORD-0000036", "restaurant_id": "R-024", "customer_id": "C-00501", "city": "Casablanca", "status": "CREATED", "amount_mad": 420.47, "items_count": 5, "distance_km": 4.1, "courier_id": "L-CAS-23", "event_time": "2026-12-29T22:23:03Z"}  |ORD-0000036|R-024        |C-00501    |Casablanca|CREATED  |420.47    |5          |4.1        |L-CAS-23  |2026-12-29 22:23:03|
+|orders|2        |89    |{"order_id": "ORD-0000040", "restaurant_id": "R-081", "customer_id": "C-00346", "city": "Rabat", "status": "CREATED", "amount_mad": 52.04, "items_count": 1, "distance_km": 1.2, "courier_id": "L-RAB-05", "event_time": "2026-12-29T22:23:03Z"}        |ORD-0000040|R-081        |C-00346    |Rabat     |CREATED  |52.04     |1          |1.2        |L-RAB-05  |2026-12-29 22:23:03|
+|orders|2        |90    |{"order_id": "ORD-0000043", "restaurant_id": "R-024", "customer_id": "C-00813", "city": "Casablanca", "status": "CREATED", "amount_mad": 76.52, "items_count": 1, "distance_km": 0.4, "courier_id": "L-CAS-18", "event_time": "2026-12-29T22:23:04Z"}   |ORD-0000043|R-024        |C-00813    |Casablanca|CREATED  |76.52     |1          |0.4        |L-CAS-18  |2026-12-29 22:23:04|
+|orders|2        |91    |{"order_id": "ORD-0000024", "restaurant_id": "R-185", "customer_id": "C-03141", "city": "Tanger", "status": "PICKED_UP", "amount_mad": 134.52, "items_count": 3, "distance_km": 3.1, "courier_id": "L-TAN-10", "event_time": "2026-12-29T22:23:04Z"}    |ORD-0000024|R-185        |C-03141    |Tanger    |PICKED_UP|134.52    |3          |3.1        |L-TAN-10  |2026-12-29 22:23:04|
+|orders|2        |92    |{"order_id": "ORD-0000033", "restaurant_id": "R-075", "customer_id": "C-00399", "city": "Rabat", "status": "CANCELLED", "amount_mad": 87.37, "items_count": 1, "distance_km": 1.8, "courier_id": "L-RAB-03", "event_time": "2026-12-29T22:23:04Z"}      |ORD-0000033|R-075        |C-00399    |Rabat     |CANCELLED|87.37     |1          |1.8        |L-RAB-03  |2026-12-29 22:23:04|
++------+---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+only showing top 20 rows
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++------+---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|topic |partition|offset|raw_json                                                                                                                                                                                                                                                |order_id   |restaurant_id|customer_id|city      |status   |amount_mad|items_count|distance_km|courier_id|event_time         |
++------+---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+|orders|2        |96    |{"order_id": "ORD-0000043", "restaurant_id": "R-024", "customer_id": "C-00813", "city": "Casablanca", "status": "DELIVERED", "amount_mad": 76.52, "items_count": 1, "distance_km": 0.4, "courier_id": "L-CAS-18", "event_time": "2026-12-29T22:23:04Z"} |ORD-0000043|R-024        |C-00813    |Casablanca|DELIVERED|76.52     |1          |0.4        |L-CAS-18  |2026-12-29 22:23:04|
+|orders|2        |97    |{"order_id": "ORD-0000040", "restaurant_id": "R-081", "customer_id": "C-00346", "city": "Rabat", "status": "PICKED_UP", "amount_mad": 52.04, "items_count": 1, "distance_km": 1.2, "courier_id": "L-RAB-05", "event_time": "2026-12-29T22:23:04Z"}      |ORD-0000040|R-081        |C-00346    |Rabat     |PICKED_UP|52.04     |1          |1.2        |L-RAB-05  |2026-12-29 22:23:04|
+|orders|2        |98    |{"order_id": "ORD-0000036", "restaurant_id": "R-024", "customer_id": "C-00501", "city": "Casablanca", "status": "PICKED_UP", "amount_mad": 420.47, "items_count": 5, "distance_km": 4.1, "courier_id": "L-CAS-23", "event_time": "2026-12-29T22:23:05Z"}|ORD-0000036|R-024        |C-00501    |Casablanca|PICKED_UP|420.47    |5          |4.1        |L-CAS-23  |2026-12-29 22:23:05|
+|orders|2        |99    |{"order_id": "ORD-0000040", "restaurant_id": "R-081", "customer_id": "C-00346", "city": "Rabat", "status": "DELIVERED", "amount_mad": 52.04, "items_count": 1, "distance_km": 1.2, "courier_id": "L-RAB-05", "event_time": "2026-12-29T22:23:05Z"}      |ORD-0000040|R-081        |C-00346    |Rabat     |DELIVERED|52.04     |1          |1.2        |L-RAB-05  |2026-12-29 22:23:05|
+|orders|2        |100   |{"order_id": "ORD-0000031", "restaurant_id": "R-063", "customer_id": "C-00078", "city": "Casablanca", "status": "DELIVERED", "amount_mad": 256.44, "items_count": 3, "distance_km": 2.7, "courier_id": "L-CAS-01", "event_time": "2026-12-29T22:23:05Z"}|ORD-0000031|R-063        |C-00078    |Casablanca|DELIVERED|256.44    |3          |2.7        |L-CAS-01  |2026-12-29 22:23:05|
+|orders|2        |101   |{"order_id": "ORD-0000036", "restaurant_id": "R-024", "customer_id": "C-00501", "city": "Casablanca", "status": "DELIVERED", "amount_mad": 420.47, "items_count": 5, "distance_km": 4.1, "courier_id": "L-CAS-23", "event_time": "2026-12-29T22:23:06Z"}|ORD-0000036|R-024        |C-00501    |Casablanca|DELIVERED|420.47    |5          |4.1        |L-CAS-23  |2026-12-29 22:23:06|
+|orders|2        |102   |{"order_id": "ORD-0000048", "restaurant_id": "R-106", "customer_id": "C-02360", "city": "Rabat", "status": "CREATED", "amount_mad": 247.54, "items_count": 4, "distance_km": 1.8, "courier_id": "L-RAB-10", "event_time": "2026-12-29T22:23:06Z"}       |ORD-0000048|R-106        |C-02360    |Rabat     |CREATED  |247.54    |4          |1.8        |L-RAB-10  |2026-12-29 22:23:06|
+|orders|2        |103   |{"order_id": "ORD-0000052", "restaurant_id": "R-042", "customer_id": "C-02631", "city": "Casablanca", "status": "CREATED", "amount_mad": 208.24, "items_count": 2, "distance_km": 0.8, "courier_id": "L-CAS-06", "event_time": "2026-12-29T22:23:06Z"}  |ORD-0000052|R-042        |C-02631    |Casablanca|CREATED  |208.24    |2          |0.8        |L-CAS-06  |2026-12-29 22:23:06|
+|orders|2        |104   |{"order_id": "ORD-0000054", "restaurant_id": "R-181", "customer_id": "C-03848", "city": "Tanger", "status": "CREATED", "amount_mad": 79.62, "items_count": 1, "distance_km": 1.9, "courier_id": "L-TAN-04", "event_time": "2026-12-29T22:23:06Z"}       |ORD-0000054|R-181        |C-03848    |Tanger    |CREATED  |79.62     |1          |1.9        |L-TAN-04  |2026-12-29 22:23:06|
+|orders|2        |105   |{"order_id": "ORD-0000060", "restaurant_id": "R-187", "customer_id": "C-00885", "city": "Tanger", "status": "CREATED", "amount_mad": 212.6, "items_count": 3, "distance_km": 5.0, "courier_id": "L-TAN-07", "event_time": "2026-12-29T22:23:06Z"}       |ORD-0000060|R-187        |C-00885    |Tanger    |CREATED  |212.6     |3          |5.0        |L-TAN-07  |2026-12-29 22:23:06|
+|orders|2        |106   |{"order_id": "ORD-0000048", "restaurant_id": "R-106", "customer_id": "C-02360", "city": "Rabat", "status": "PICKED_UP", "amount_mad": 247.54, "items_count": 4, "distance_km": 1.8, "courier_id": "L-RAB-10", "event_time": "2026-12-29T22:23:07Z"}     |ORD-0000048|R-106        |C-02360    |Rabat     |PICKED_UP|247.54    |4          |1.8        |L-RAB-10  |2026-12-29 22:23:07|
+|orders|2        |107   |{"order_id": "ORD-0000052", "restaurant_id": "R-042", "customer_id": "C-02631", "city": "Casablanca", "status": "PICKED_UP", "amount_mad": 208.24, "items_count": 2, "distance_km": 0.8, "courier_id": "L-CAS-06", "event_time": "2026-12-29T22:23:07Z"}|ORD-0000052|R-042        |C-02631    |Casablanca|PICKED_UP|208.24    |2          |0.8        |L-CAS-06  |2026-12-29 22:23:07|
+|orders|2        |108   |{"order_id": "ORD-0000054", "restaurant_id": "R-181", "customer_id": "C-03848", "city": "Tanger", "status": "PICKED_UP", "amount_mad": 79.62, "items_count": 1, "distance_km": 1.9, "courier_id": "L-TAN-04", "event_time": "2026-12-29T22:23:07Z"}     |ORD-0000054|R-181        |C-03848    |Tanger    |PICKED_UP|79.62     |1          |1.9        |L-TAN-04  |2026-12-29 22:23:07|
+|orders|2        |109   |{"order_id": "ORD-0000053", "restaurant_id": "R-110", "customer_id": "C-03570", "city": "Rabat", "status": "PICKED_UP", "amount_mad": 90.25, "items_count": 1, "distance_km": 3.5, "courier_id": "L-RAB-04", "event_time": "2026-12-29T22:23:07Z"}      |ORD-0000053|R-110        |C-03570    |Rabat     |PICKED_UP|90.25     |1          |3.5        |L-RAB-04  |2026-12-29 22:23:07|
+|orders|2        |110   |{"order_id": "ORD-0000052", "restaurant_id": "R-042", "customer_id": "C-02631", "city": "Casablanca", "status": "DELIVERED", "amount_mad": 208.24, "items_count": 2, "distance_km": 0.8, "courier_id": "L-CAS-06", "event_time": "2026-12-29T22:23:07Z"}|ORD-0000052|R-042        |C-02631    |Casablanca|DELIVERED|208.24    |2          |0.8        |L-CAS-06  |2026-12-29 22:23:07|
+|orders|2        |111   |{"order_id": "ORD-0000065", "restaurant_id": "R-167", "customer_id": "C-00885", "city": "Tanger", "status": "CREATED", "amount_mad": 379.41, "items_count": 5, "distance_km": 4.2, "courier_id": "L-TAN-01", "event_time": "2026-12-29T22:23:07Z"}      |ORD-0000065|R-167        |C-00885    |Tanger    |CREATED  |379.41    |5          |4.2        |L-TAN-01  |2026-12-29 22:23:07|
+|orders|2        |112   |{"order_id": "ORD-0000054", "restaurant_id": "R-181", "customer_id": "C-03848", "city": "Tanger", "status": "DELIVERED", "amount_mad": 79.62, "items_count": 1, "distance_km": 1.9, "courier_id": "L-TAN-04", "event_time": "2026-12-29T22:23:07Z"}     |ORD-0000054|R-181        |C-03848    |Tanger    |DELIVERED|79.62     |1          |1.9        |L-TAN-04  |2026-12-29 22:23:07|
+|orders|2        |113   |{"order_id": "ORD-0000060", "restaurant_id": "R-187", "customer_id": "C-00885", "city": "Tanger", "status": "PICKED_UP", "amount_mad": 212.6, "items_count": 3, "distance_km": 5.0, "courier_id": "L-TAN-07", "event_time": "2026-12-29T22:23:08Z"}     |ORD-0000060|R-187        |C-00885    |Tanger    |PICKED_UP|212.6     |3          |5.0        |L-TAN-07  |2026-12-29 22:23:08|
+|orders|2        |114   |{"order_id": "ORD-0000053", "restaurant_id": "R-110", "customer_id": "C-03570", "city": "Rabat", "status": "DELIVERED", "amount_mad": 90.25, "items_count": 1, "distance_km": 3.5, "courier_id": "L-RAB-04", "event_time": "2026-12-29T22:23:08Z"}      |ORD-0000053|R-110        |C-03570    |Rabat     |DELIVERED|90.25     |1          |3.5        |L-RAB-04  |2026-12-29 22:23:08|
+|orders|2        |115   |{"order_id": "ORD-0000068", "restaurant_id": "R-176", "customer_id": "C-00885", "city": "Tanger", "status": "CREATED", "amount_mad": 219.69, "items_count": 3, "distance_km": 1.5, "courier_id": "L-TAN-04", "event_time": "2026-12-29T22:23:08Z"}      |ORD-0000068|R-176        |C-00885    |Tanger    |CREATED  |219.69    |3          |1.5        |L-TAN-04  |2026-12-29 22:23:08|
++------+---------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+-------------+-----------+----------+---------+----------+-----------+-----------+----------+-------------------+
+only showing top 20 rows
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |DELIVERED|4    |
+|Marrakech |CREATED  |57   |
+|Casablanca|PICKED_UP|12   |
+|Casablanca|CANCELLED|1    |
+|Rabat     |DELIVERED|2    |
+|Casablanca|DELIVERED|8    |
+|Casablanca|CREATED  |98   |
+|Marrakech |PICKED_UP|5    |
+|Tanger    |CANCELLED|2    |
+|Tanger    |PICKED_UP|8    |
+|Marrakech |DELIVERED|6    |
+|Rabat     |CANCELLED|2    |
+|Rabat     |CREATED  |69   |
+|Tanger    |CREATED  |59   |
+|Rabat     |PICKED_UP|5    |
++----------+---------+-----+
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |DELIVERED|17   |
+|Marrakech |CANCELLED|1    |
+|Casablanca|PICKED_UP|24   |
+|Casablanca|CANCELLED|2    |
+|Marrakech |CREATED  |69   |
+|Rabat     |DELIVERED|13   |
+|Casablanca|DELIVERED|22   |
+|Casablanca|CREATED  |111  |
+|Marrakech |PICKED_UP|16   |
+|Tanger    |CANCELLED|3    |
+|Tanger    |PICKED_UP|18   |
+|Marrakech |DELIVERED|14   |
+|Rabat     |CANCELLED|4    |
+|Rabat     |CREATED  |81   |
+|Tanger    |CREATED  |68   |
+|Rabat     |PICKED_UP|17   |
++----------+---------+-----+
+
+LIVE_PASS {"producer_command": ["/usr/bin/python", "/workspace/producer/producer.py", "--mode", "kafka", "--rate", "20", "--n", "240", "--time-scale", "1000"], "producer_events": 240, "rate": 20, "source_rows": 480, "bronze_rows": 480, "offset_payload_multisets_equal": true, "counts": [{"city": "Casablanca", "status": "CANCELLED", "count": 2}, {"city": "Casablanca", "status": "CREATED", "count": 111}, {"city": "Casablanca", "status": "DELIVERED", "count": 22}, {"city": "Casablanca", "status": "PICKED_UP", "count": 24}, {"city": "Marrakech", "status": "CANCELLED", "count": 1}, {"city": "Marrakech", "status": "CREATED", "count": 69}, {"city": "Marrakech", "status": "DELIVERED", "count": 14}, {"city": "Marrakech", "status": "PICKED_UP", "count": 16}, {"city": "Rabat", "status": "CANCELLED", "count": 4}, {"city": "Rabat", "status": "CREATED", "count": 81}, {"city": "Rabat", "status": "DELIVERED", "count": 13}, {"city": "Rabat", "status": "PICKED_UP", "count": 17}, {"city": "Tanger", "status": "CANCELLED", "count": 3}, {"city": "Tanger", "status": "CREATED", "count": 68}, {"city": "Tanger", "status": "DELIVERED", "count": 17}, {"city": "Tanger", "status": "PICKED_UP", "count": 18}], "data_batches": {"part5_raw_console": [4, 5], "part5_bronze_json": [4, 5], "part5_city_status": [4, 5]}, "bronze": "s3a://lake/bronze/orders_raw", "checkpoints": ["s3a://lake/checkpoints/jalon2/part5_raw_console", "s3a://lake/checkpoints/jalon2/part5_bronze_json", "s3a://lake/checkpoints/jalon2/part5_city_status"]}
+%4|1798583005.408|GETPID|rdkafka#producer-2| [thrd:main]: Failed to acquire idempotence PID from broker kafka:9092/1: Broker: Coordinator load in progress: retrying
+SENT {"order_id": "SEED", "event_time": "2026-12-29T12:00:00Z", "partition": 0, "offset": 0}
+WATERMARK_STAGE {"stage": "seed", "watermark": "2026-12-29T11:50:00.000Z", "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 1, "numRowsUpdated": 0, "allUpdatesTimeMs": 67, "numRowsRemoved": 0, "allRemovalsTimeMs": 125, "commitTimeMs": 1207, "memoryUsedBytes": 3792, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 32, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 1136}}], "finalized_rows": [], "dropped_total": 0}
++----------+-----+
+|event_time|count|
++----------+-----+
++----------+-----+
+
+SENT {"order_id": "ADVANCE", "event_time": "2026-12-29T12:20:00Z", "partition": 0, "offset": 1}
+WATERMARK_STAGE {"stage": "advance_and_cleanup", "watermark": "2026-12-29T12:10:00.000Z", "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 1, "numRowsUpdated": 0, "allUpdatesTimeMs": 91, "numRowsRemoved": 1, "allRemovalsTimeMs": 170, "commitTimeMs": 1110, "memoryUsedBytes": 3968, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 64, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 1136}}], "finalized_rows": [{"event_time": "2026-12-29 12:00:00", "count": 1}], "dropped_total": 0}
++-------------------+-----+
+|event_time         |count|
++-------------------+-----+
+|2026-12-29 12:00:00|1    |
++-------------------+-----+
+
+SENT {"order_id": "LATE_15_MIN", "event_time": "2026-12-29T12:05:00Z", "partition": 0, "offset": 2}
+WATERMARK_STAGE {"stage": "late_15_minutes", "watermark": "2026-12-29T12:10:00.000Z", "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 1, "numRowsUpdated": 0, "allUpdatesTimeMs": 51, "numRowsRemoved": 0, "allRemovalsTimeMs": 147, "commitTimeMs": 1155, "memoryUsedBytes": 3792, "numRowsDroppedByWatermark": 1, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 80, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 1136}}], "finalized_rows": [{"event_time": "2026-12-29 12:00:00", "count": 1}], "dropped_total": 1}
++-------------------+-----+
+|event_time         |count|
++-------------------+-----+
+|2026-12-29 12:00:00|1    |
++-------------------+-----+
+
+SENT {"order_id": "WITHIN_5_MIN", "event_time": "2026-12-29T12:15:00Z", "partition": 0, "offset": 3}
+WATERMARK_STAGE {"stage": "within_5_minutes", "watermark": "2026-12-29T12:10:00.000Z", "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 2, "numRowsUpdated": 1, "allUpdatesTimeMs": 105, "numRowsRemoved": 0, "allRemovalsTimeMs": 124, "commitTimeMs": 1347, "memoryUsedBytes": 3968, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 96, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 1312}}], "finalized_rows": [{"event_time": "2026-12-29 12:00:00", "count": 1}], "dropped_total": 1}
++-------------------+-----+
+|event_time         |count|
++-------------------+-----+
+|2026-12-29 12:00:00|1    |
++-------------------+-----+
+
+SENT {"order_id": "FINAL_ADVANCE", "event_time": "2026-12-29T12:40:00Z", "partition": 0, "offset": 4}
+WATERMARK_STAGE {"stage": "finalize", "watermark": "2026-12-29T12:30:00.000Z", "state": [{"operatorName": "stateStoreSave", "numRowsTotal": 1, "numRowsUpdated": 0, "allUpdatesTimeMs": 73, "numRowsRemoved": 2, "allRemovalsTimeMs": 234, "commitTimeMs": 1098, "memoryUsedBytes": 4144, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 128, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 1136}}], "finalized_rows": [{"event_time": "2026-12-29 12:00:00", "count": 1}, {"event_time": "2026-12-29 12:15:00", "count": 1}, {"event_time": "2026-12-29 12:20:00", "count": 1}], "dropped_total": 1}
++-------------------+-----+
+|event_time         |count|
++-------------------+-----+
+|2026-12-29 12:00:00|1    |
+|2026-12-29 12:15:00|1    |
+|2026-12-29 12:20:00|1    |
++-------------------+-----+
+
+WATERMARK_PASS {"topic": "part5-watermark-97191e604f2848b5804eab8ca17bf38d", "root": "s3a://lake/validation/part5/97191e604f2848b5804eab8ca17bf38d", "watermark_delay": "10 minutes", "late_event_dropped_from_state": true, "late_event_preserved_in_bronze": true, "within_5_minutes_finalized": true, "raw_rows": 5, "finalized_times": ["12:00", "12:15", "12:20"], "dropped_total": 1}
+PART5_RESULT {"run_id": "97191e604f2848b5804eab8ca17bf38d", "started_utc": "2026-12-29T22:22:36.469024+00:00", "status": "PASS", "spark": "3.5.3", "live": {"producer_command": ["/usr/bin/python", "/workspace/producer/producer.py", "--mode", "kafka", "--rate", "20", "--n", "240", "--time-scale", "1000"], "producer_events": 240, "rate": 20, "source_rows": 480, "bronze_rows": 480, "offset_payload_multisets_equal": true, "counts": [{"city": "Casablanca", "status": "CANCELLED", "count": 2}, {"city": "Casablanca", "status": "CREATED", "count": 111}, {"city": "Casablanca", "status": "DELIVERED", "count": 22}, {"city": "Casablanca", "status": "PICKED_UP", "count": 24}, {"city": "Marrakech", "status": "CANCELLED", "count": 1}, {"city": "Marrakech", "status": "CREATED", "count": 69}, {"city": "Marrakech", "status": "DELIVERED", "count": 14}, {"city": "Marrakech", "status": "PICKED_UP", "count": 16}, {"city": "Rabat", "status": "CANCELLED", "count": 4}, {"city": "Rabat", "status": "CREATED", "count": 81}, {"city": "Rabat", "status": "DELIVERED", "count": 13}, {"city": "Rabat", "status": "PICKED_UP", "count": 17}, {"city": "Tanger", "status": "CANCELLED", "count": 3}, {"city": "Tanger", "status": "CREATED", "count": 68}, {"city": "Tanger", "status": "DELIVERED", "count": 17}, {"city": "Tanger", "status": "PICKED_UP", "count": 18}], "data_batches": {"part5_raw_console": [4, 5], "part5_bronze_json": [4, 5], "part5_city_status": [4, 5]}, "bronze": "s3a://lake/bronze/orders_raw", "checkpoints": ["s3a://lake/checkpoints/jalon2/part5_raw_console", "s3a://lake/checkpoints/jalon2/part5_bronze_json", "s3a://lake/checkpoints/jalon2/part5_city_status"]}, "watermark": {"topic": "part5-watermark-97191e604f2848b5804eab8ca17bf38d", "root": "s3a://lake/validation/part5/97191e604f2848b5804eab8ca17bf38d", "watermark_delay": "10 minutes", "late_event_dropped_from_state": true, "late_event_preserved_in_bronze": true, "within_5_minutes_finalized": true, "raw_rows": 5, "finalized_times": ["12:00", "12:15", "12:20"], "dropped_total": 1}, "finished_utc": "2026-12-29T22:23:44.461235+00:00"}

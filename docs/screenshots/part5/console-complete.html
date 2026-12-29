@@ -1,0 +1,38 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><style>body{font-family:Arial;margin:28px;color:#18212c}h1{font-size:23px}h2{font-size:18px}pre{font:12px Consolas,monospace;background:#f1f4f7;padding:16px;white-space:pre;line-height:1.4}p,li{line-height:1.5}img{max-width:100%}@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8px}body{margin:10px;font-size:10px}h1{font-size:18px}h2{font-size:13px}}</style><h1>Console complete : micro-batches successifs</h1><p>Source : runtime.txt / live-progress.json. Vue de résultats réellement enregistrés ; aucun résultat simulé.</p><p>Tables natives consécutives ; les Batch IDs exacts par requête sont dans live-progress.json.</p><pre>+----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |DELIVERED|4    |
+|Marrakech |CREATED  |57   |
+|Casablanca|PICKED_UP|12   |
+|Casablanca|CANCELLED|1    |
+|Rabat     |DELIVERED|2    |
+|Casablanca|DELIVERED|8    |
+|Casablanca|CREATED  |98   |
+|Marrakech |PICKED_UP|5    |
+|Tanger    |CANCELLED|2    |
+|Tanger    |PICKED_UP|8    |
+|Marrakech |DELIVERED|6    |
+|Rabat     |CANCELLED|2    |
+|Rabat     |CREATED  |69   |
+|Tanger    |CREATED  |59   |
+|Rabat     |PICKED_UP|5    |
++----------+---------+-----+</pre><pre>+----------+---------+-----+
+|city      |status   |count|
++----------+---------+-----+
+|Tanger    |DELIVERED|17   |
+|Marrakech |CANCELLED|1    |
+|Casablanca|PICKED_UP|24   |
+|Casablanca|CANCELLED|2    |
+|Marrakech |CREATED  |69   |
+|Rabat     |DELIVERED|13   |
+|Casablanca|DELIVERED|22   |
+|Casablanca|CREATED  |111  |
+|Marrakech |PICKED_UP|16   |
+|Tanger    |CANCELLED|3    |
+|Tanger    |PICKED_UP|18   |
+|Marrakech |DELIVERED|14   |
+|Rabat     |CANCELLED|4    |
+|Rabat     |CREATED  |81   |
+|Tanger    |CREATED  |68   |
+|Rabat     |PICKED_UP|17   |
++----------+---------+-----+</pre></html>

@@ -1,0 +1,176 @@
+{
+  "part5_raw_console": [
+    {
+      "id": "67158a3a-0a54-4b19-8d75-0d41bd95fffd",
+      "runId": "809d460d-8541-45d1-a1ab-d9e9ba5c3ff6",
+      "name": "part5_raw_console",
+      "timestamp": "2026-12-29T22:25:12.243Z",
+      "batchId": 6,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": {
+        "latestOffset": 1160,
+        "triggerExecution": 1482
+      },
+      "eventTime": {
+        "watermark": "2026-12-29T22:13:12.000Z"
+      },
+      "stateOperators": [],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[orders]]",
+          "startOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "endOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "latestOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "org.apache.spark.sql.execution.streaming.ConsoleTable$@573c3ff2",
+        "numOutputRows": -1
+      }
+    }
+  ],
+  "part5_bronze_json": [
+    {
+      "id": "e07e01c8-a970-4ac6-af06-ca1ad989c8c2",
+      "runId": "d3937dd7-cbd6-4374-997e-7473e7fe2915",
+      "name": "part5_bronze_json",
+      "timestamp": "2026-12-29T22:25:12.470Z",
+      "batchId": 6,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": {
+        "latestOffset": 1107,
+        "triggerExecution": 1256
+      },
+      "eventTime": {
+        "watermark": "2026-12-29T22:13:12.000Z"
+      },
+      "stateOperators": [],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[orders]]",
+          "startOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "endOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "latestOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "FileSink[s3a://lake/bronze/orders_raw]",
+        "numOutputRows": -1
+      }
+    }
+  ],
+  "part5_city_status": [
+    {
+      "id": "2a7b639c-d99f-435b-9033-2f93732d1118",
+      "runId": "0e14522f-e5fb-4849-9f64-928e0b6f9781",
+      "name": "part5_city_status",
+      "timestamp": "2026-12-29T22:25:12.827Z",
+      "batchId": 6,
+      "numInputRows": 0,
+      "inputRowsPerSecond": 0.0,
+      "processedRowsPerSecond": 0.0,
+      "durationMs": {
+        "latestOffset": 764,
+        "triggerExecution": 898
+      },
+      "eventTime": {
+        "watermark": "2026-12-29T22:13:12.000Z"
+      },
+      "stateOperators": [],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[orders]]",
+          "startOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "endOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "latestOffset": {
+            "orders": {
+              "2": 138,
+              "1": 169,
+              "0": 173
+            }
+          },
+          "numInputRows": 0,
+          "inputRowsPerSecond": 0.0,
+          "processedRowsPerSecond": 0.0,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "org.apache.spark.sql.execution.streaming.ConsoleTable$@573c3ff2",
+        "numOutputRows": -1
+      }
+    }
+  ]
+}

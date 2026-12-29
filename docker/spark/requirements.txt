@@ -3,3 +3,5 @@ pandas==2.2.3
 pyarrow==17.0.0
 numpy==1.26.4
 confluent-kafka==2.6.0
+# delta-spark==3.3.0 is installed separately with --no-deps in Dockerfile:
+# retain the image's bundled PySpark 3.5.3 instead of installing another copy.

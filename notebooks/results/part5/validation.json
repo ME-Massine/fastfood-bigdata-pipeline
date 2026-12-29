@@ -1,0 +1,143 @@
+{
+  "run_id": "97191e604f2848b5804eab8ca17bf38d",
+  "started_utc": "2026-12-29T22:22:36.469024+00:00",
+  "status": "PASS",
+  "spark": "3.5.3",
+  "live": {
+    "producer_command": [
+      "/usr/bin/python",
+      "/workspace/producer/producer.py",
+      "--mode",
+      "kafka",
+      "--rate",
+      "20",
+      "--n",
+      "240",
+      "--time-scale",
+      "1000"
+    ],
+    "producer_events": 240,
+    "rate": 20,
+    "source_rows": 480,
+    "bronze_rows": 480,
+    "offset_payload_multisets_equal": true,
+    "counts": [
+      {
+        "city": "Casablanca",
+        "status": "CANCELLED",
+        "count": 2
+      },
+      {
+        "city": "Casablanca",
+        "status": "CREATED",
+        "count": 111
+      },
+      {
+        "city": "Casablanca",
+        "status": "DELIVERED",
+        "count": 22
+      },
+      {
+        "city": "Casablanca",
+        "status": "PICKED_UP",
+        "count": 24
+      },
+      {
+        "city": "Marrakech",
+        "status": "CANCELLED",
+        "count": 1
+      },
+      {
+        "city": "Marrakech",
+        "status": "CREATED",
+        "count": 69
+      },
+      {
+        "city": "Marrakech",
+        "status": "DELIVERED",
+        "count": 14
+      },
+      {
+        "city": "Marrakech",
+        "status": "PICKED_UP",
+        "count": 16
+      },
+      {
+        "city": "Rabat",
+        "status": "CANCELLED",
+        "count": 4
+      },
+      {
+        "city": "Rabat",
+        "status": "CREATED",
+        "count": 81
+      },
+      {
+        "city": "Rabat",
+        "status": "DELIVERED",
+        "count": 13
+      },
+      {
+        "city": "Rabat",
+        "status": "PICKED_UP",
+        "count": 17
+      },
+      {
+        "city": "Tanger",
+        "status": "CANCELLED",
+        "count": 3
+      },
+      {
+        "city": "Tanger",
+        "status": "CREATED",
+        "count": 68
+      },
+      {
+        "city": "Tanger",
+        "status": "DELIVERED",
+        "count": 17
+      },
+      {
+        "city": "Tanger",
+        "status": "PICKED_UP",
+        "count": 18
+      }
+    ],
+    "data_batches": {
+      "part5_raw_console": [
+        4,
+        5
+      ],
+      "part5_bronze_json": [
+        4,
+        5
+      ],
+      "part5_city_status": [
+        4,
+        5
+      ]
+    },
+    "bronze": "s3a://lake/bronze/orders_raw",
+    "checkpoints": [
+      "s3a://lake/checkpoints/jalon2/part5_raw_console",
+      "s3a://lake/checkpoints/jalon2/part5_bronze_json",
+      "s3a://lake/checkpoints/jalon2/part5_city_status"
+    ]
+  },
+  "watermark": {
+    "topic": "part5-watermark-97191e604f2848b5804eab8ca17bf38d",
+    "root": "s3a://lake/validation/part5/97191e604f2848b5804eab8ca17bf38d",
+    "watermark_delay": "10 minutes",
+    "late_event_dropped_from_state": true,
+    "late_event_preserved_in_bronze": true,
+    "within_5_minutes_finalized": true,
+    "raw_rows": 5,
+    "finalized_times": [
+      "12:00",
+      "12:15",
+      "12:20"
+    ],
+    "dropped_total": 1
+  },
+  "finished_utc": "2026-12-29T22:23:44.461235+00:00"
+}

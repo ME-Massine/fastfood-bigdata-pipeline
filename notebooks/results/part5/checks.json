@@ -1,0 +1,56 @@
+[
+  {
+    "command": [
+      "python",
+      "-m",
+      "py_compile",
+      "notebooks/part5_streaming.py",
+      "notebooks/validate_part5.py",
+      "scripts/capture_part5_evidence.py",
+      "scripts/verify_part5_evidence.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "config",
+      "--quiet"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "scripts/verify_part5_evidence.py"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"native_console_counts_match_batch\": true,\n  \"console_total\": 480,\n  \"original_files_verified\": [\n    \"data/restaurants.json\",\n    \"docs/rapport.pdf\",\n    \"docs/rapport.tex\",\n    \"docs/screenshots/.gitkeep\",\n    \"docs/screenshots/mc_ls_lake.png\",\n    \"docs/screenshots/p1_minio_bucket_lake.png\",\n    \"docs/screenshots/p1_spark_master_2_workers.png\",\n    \"docs/screenshots/p2_dag_ca_par_ville.png\",\n    \"docs/screenshots/p3_dag_jointure.png\",\n    \"docs/screenshots/p3_explain_true.png\",\n    \"docs/screenshots/p4_composantes_connexes.png\",\n    \"docs/screenshots/p4_pagerank_top10.png\",\n    \"docs/screenshots/p4_pagerank_vs_commandes.png\",\n    \"notebooks/01_cluster_setup.ipynb\",\n    \"notebooks/02_rdd_batch.ipynb\",\n    \"notebooks/03_sparksql_dataframes.ipynb\",\n    \"notebooks/04_graphframes.ipynb\",\n    \"notebooks/common/__init__.py\",\n    \"notebooks/common/schemas.py\",\n    \"notebooks/common/spark_session.py\",\n    \"notebooks/results/part2.json\",\n    \"notebooks/results/part3.json\",\n    \"notebooks/results/part4.json\",\n    \"producer/generate_restaurants.py\",\n    \"producer/producer.py\"\n  ],\n  \"original_file_count\": 25,\n  \"original_hashes_unchanged\": true,\n  \"initial_volumes_retained\": 18,\n  \"project_volumes_present\": true,\n  \"historical_jalon1_regression\": \"NOT_RUN_DATA_ABSENT\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "docker",
+      "compose",
+      "ps"
+    ],
+    "exit_code": 0,
+    "stdout": "NAME                                IMAGE                           COMMAND                  SERVICE          CREATED          STATUS                    PORTS\nfastfood-bigdata-pipeline-kafka-1   apache/kafka:3.8.1              \"/__cacert_entrypoin\u2026\"   kafka            18 minutes ago   Up 18 minutes (healthy)   0.0.0.0:9094->9094/tcp, [::]:9094->9094/tcp\njupyter                             fastfood/spark:3.5.3            \"/opt/entrypoint.sh \u2026\"   jupyter          19 minutes ago   Up 19 minutes             0.0.0.0:4040-4041->4040-4041/tcp, [::]:4040-4041->4040-4041/tcp, 0.0.0.0:8888->8888/tcp, [::]:8888->8888/tcp\nminio                               bitnamilegacy/minio:2025.4.22   \"/opt/bitnami/script\u2026\"   minio            18 minutes ago   Up 18 minutes (healthy)   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp\nspark-master                        fastfood/spark:3.5.3            \"/opt/entrypoint.sh \u2026\"   spark-master     19 minutes ago   Up 19 minutes             0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp\nspark-worker-1                      fastfood/spark:3.5.3            \"/opt/entrypoint.sh \u2026\"   spark-worker-1   19 minutes ago   Up 19 minutes             0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp\nspark-worker-2                      fastfood/spark:3.5.3            \"/opt/entrypoint.sh \u2026\"   spark-worker-2   19 minutes ago   Up 19 minutes             0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp\n",
+    "stderr": ""
+  }
+]

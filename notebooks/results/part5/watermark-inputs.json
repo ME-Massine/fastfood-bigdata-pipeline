@@ -1,0 +1,32 @@
+[
+  {
+    "order_id": "SEED",
+    "event_time": "2026-12-29T12:00:00Z",
+    "partition": 0,
+    "offset": 0
+  },
+  {
+    "order_id": "ADVANCE",
+    "event_time": "2026-12-29T12:20:00Z",
+    "partition": 0,
+    "offset": 1
+  },
+  {
+    "order_id": "LATE_15_MIN",
+    "event_time": "2026-12-29T12:05:00Z",
+    "partition": 0,
+    "offset": 2
+  },
+  {
+    "order_id": "WITHIN_5_MIN",
+    "event_time": "2026-12-29T12:15:00Z",
+    "partition": 0,
+    "offset": 3
+  },
+  {
+    "order_id": "FINAL_ADVANCE",
+    "event_time": "2026-12-29T12:40:00Z",
+    "partition": 0,
+    "offset": 4
+  }
+]
