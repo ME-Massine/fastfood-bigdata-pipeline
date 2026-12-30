@@ -1,0 +1,36 @@
+[
+  {
+    "checkout": "LF",
+    "status": "PASS",
+    "exit_code": 0,
+    "protected_inputs_unchanged": 140,
+    "preservation": {
+      "baseline_revision": "ce22c36b113d08e4aa8c6cb62a8a3cebe5ce445f",
+      "protected_file_count": 140,
+      "git_blob_files": 64,
+      "supplemental_files": 76,
+      "legacy_false_positives_eliminated": 47,
+      "protected_content_unchanged": true
+    },
+    "pdf_pages": 10,
+    "markdown_links": 49,
+    "git_commits_created": 0
+  },
+  {
+    "checkout": "CRLF",
+    "status": "PASS",
+    "exit_code": 0,
+    "protected_inputs_unchanged": 140,
+    "preservation": {
+      "baseline_revision": "ce22c36b113d08e4aa8c6cb62a8a3cebe5ce445f",
+      "protected_file_count": 140,
+      "git_blob_files": 64,
+      "supplemental_files": 76,
+      "legacy_false_positives_eliminated": 47,
+      "protected_content_unchanged": true
+    },
+    "pdf_pages": 10,
+    "markdown_links": 49,
+    "git_commits_created": 0
+  }
+]

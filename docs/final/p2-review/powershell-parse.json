@@ -1,0 +1,35 @@
+﻿[
+    {
+        "errors":  [
+
+                   ],
+        "commands":  [
+                         "docker",
+                         "docker",
+                         "docker",
+                         "Write-Host",
+                         "docker",
+                         "docker"
+                     ]
+    },
+    {
+        "errors":  [
+
+                   ],
+        "commands":  [
+                         "Read-Host",
+                         "docker",
+                         "docker",
+                         "docker"
+                     ]
+    },
+    {
+        "errors":  [
+
+                   ],
+        "commands":  [
+                         "docker",
+                         "docker"
+                     ]
+    }
+]

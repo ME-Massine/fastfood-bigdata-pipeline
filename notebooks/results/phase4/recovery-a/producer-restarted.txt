@@ -1,0 +1,3 @@
+Production run namespace: e528db30e3864b40b5981b7a2b9bf4d9
+Publishing to kafka:9092 topic 'phase4-8ae839c066b04ed9a76b13c2f622c680' at 20.0 events/s (time scale x1000.0, Ctrl+C to stop)
+Stopped after 120 events.

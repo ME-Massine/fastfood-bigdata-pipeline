@@ -1,0 +1,158 @@
+{
+  "status": "FAIL",
+  "demo_id": "soutenance-d3cffddf89324a53a7777c17f3dd3a2a",
+  "started_utc": "2026-12-30T02:09:26.755774+00:00",
+  "evidence_path": "docs/final/live-rehearsal/soutenance-d3cffddf89324a53a7777c17f3dd3a2a",
+  "existing_streaming_recovery_repeated": false,
+  "guide_sha256": "dad93415476556ab4caf68fd386473462e05088c73b3c2651720f39d0443ba81",
+  "preparation_started_utc": "2026-12-30T02:09:28.627524+00:00",
+  "driver_command": [
+    "docker",
+    "compose",
+    "exec",
+    "-T",
+    "-e",
+    "DEMO_ID=soutenance-d3cffddf89324a53a7777c17f3dd3a2a",
+    "-w",
+    "/workspace/notebooks",
+    "jupyter",
+    "python",
+    "-u",
+    "-"
+  ],
+  "driver_started_utc": "2026-12-30T02:09:34.580603+00:00",
+  "driver_started_monotonic": 579270.593,
+  "readiness_after_preparation_seconds": 31.95299999997951,
+  "initial_kafka_offsets": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+  },
+  "preparation_seconds": 33.60999999998603,
+  "preparation_finished_utc": "2026-12-30T02:10:02.238375+00:00",
+  "demonstration_started_utc": "2026-12-30T02:10:02.238375+00:00",
+  "demonstration_start_monotonic": 579298.25,
+  "producer_finished_after_demo_seconds": 6.342999999993481,
+  "producer_namespace": "0025a7cb4cae41259fb48e1d5795c9db",
+  "final_kafka_offsets": {
+    "0": 34,
+    "1": 44,
+    "2": 42
+  },
+  "kafka_offsets_observed_after_demo_seconds": 9.71799999999348,
+  "demonstration_observables_complete_seconds": 19.01500000001397,
+  "silver_rows": 49,
+  "new_silver_sample_rows": [
+    "|0025a7cb4cae41259fb48e1d5795c9db-ORD-0000001|CREATED|Casablanca|2026-12-30 02:10:02|",
+    "|0025a7cb4cae41259fb48e1d5795c9db-ORD-0000023|CREATED|Casablanca|2026-12-30 02:10:03|",
+    "|0025a7cb4cae41259fb48e1d5795c9db-ORD-0000036|CREATED|Casablanca|2026-12-30 02:10:04|",
+    "|0025a7cb4cae41259fb48e1d5795c9db-ORD-0000043|CREATED|Casablanca|2026-12-30 02:10:04|",
+    "|0025a7cb4cae41259fb48e1d5795c9db-ORD-0000005|CREATED|Casablanca|2026-12-30 02:10:02|"
+  ],
+  "progress": [
+    {
+      "id": "694087b1-ccbe-4671-a2ef-c8dc7db0e286",
+      "runId": "daaea2c3-ad7a-4b6a-8494-f78d3386f0e6",
+      "name": "part6_silver",
+      "timestamp": "2026-12-30T02:10:05.000Z",
+      "batchId": 1,
+      "numInputRows": 49,
+      "inputRowsPerSecond": 9.8,
+      "processedRowsPerSecond": 7.8013055245979945,
+      "durationMs": {
+        "addBatch": 5882,
+        "commitOffsets": 141,
+        "getBatch": 1,
+        "latestOffset": 11,
+        "queryPlanning": 96,
+        "triggerExecution": 6281,
+        "walCommit": 137
+      },
+      "eventTime": {
+        "avg": "2026-12-30T02:10:03.183Z",
+        "max": "2026-12-30T02:10:04.000Z",
+        "min": "2026-12-30T02:10:02.000Z",
+        "watermark": "1970-01-01T00:00:00.000Z"
+      },
+      "stateOperators": [
+        {
+          "operatorName": "dedupe",
+          "numRowsTotal": 49,
+          "numRowsUpdated": 49,
+          "allUpdatesTimeMs": 825,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 0,
+          "commitTimeMs": 1445,
+          "memoryUsedBytes": 15392,
+          "numRowsDroppedByWatermark": 0,
+          "numShufflePartitions": 8,
+          "numStateStoreInstances": 8,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 8,
+            "loadedMapCacheMissCount": 0,
+            "numDroppedDuplicateRows": 0,
+            "stateOnCurrentVersionSizeBytes": 12960
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[soutenance-d3cffddf89324a53a7777c17f3dd3a2a]]",
+          "startOffset": {
+            "soutenance-d3cffddf89324a53a7777c17f3dd3a2a": {
+              "2": 0,
+              "1": 0,
+              "0": 0
+            }
+          },
+          "endOffset": {
+            "soutenance-d3cffddf89324a53a7777c17f3dd3a2a": {
+              "2": 14,
+              "1": 20,
+              "0": 15
+            }
+          },
+          "latestOffset": {
+            "soutenance-d3cffddf89324a53a7777c17f3dd3a2a": {
+              "2": 14,
+              "1": 20,
+              "0": 15
+            }
+          },
+          "numInputRows": 49,
+          "inputRowsPerSecond": 9.8,
+          "processedRowsPerSecond": 7.8013055245979945,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "FileSink[s3a://lake/demonstrations/soutenance/soutenance-d3cffddf89324a53a7777c17f3dd3a2a/silver/orders_clean]",
+        "numOutputRows": -1
+      }
+    }
+  ],
+  "observed_seconds_from_demo_start": {
+    "progress": 10.39000000001397,
+    "silver": 12.34299999999348,
+    "sample": 15.937000000034459
+  },
+  "demonstration_finished_utc": "2026-12-30T02:10:21.252845+00:00",
+  "gold_not_required_in_short_slot": true,
+  "clean_stop_started_utc": "2026-12-30T02:10:21.254441+00:00",
+  "driver_exit_code": 0,
+  "clean_stop_seconds": 2.047000000020489,
+  "existing_lake_listing_unchanged": true,
+  "new_isolated_listing_entries": 116,
+  "protected_140_artifacts_unchanged": true,
+  "active_spark_applications_after_stop": 0,
+  "finished_utc": "2026-12-30T02:10:26.976892+00:00",
+  "live_ingestion_observables_within_slot": true,
+  "initial_harness_status_superseded": "PASS",
+  "blocker": "KPI queries initialized on empty partitioned Silver; sessions/sliding terminated with schema/codegen/ClassCastException errors before the requested stop. Driver exit 0 alone did not prove all four queries healthy.",
+  "failure_evidence": "driver-output.txt",
+  "correction": "Delay start_kpis until committed Silver files exist; require DEMO_KPIS_READY and check query exceptions before final exit."
+}

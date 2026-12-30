@@ -1,0 +1,35 @@
+[
+  {
+    "courier_id": "L-TEST-1",
+    "session_start": "2026-12-30 12:00:00",
+    "session_end": "2026-12-30 12:11:00",
+    "first_event_time": "2026-12-30 12:00:00",
+    "last_event_time": "2026-12-30 12:06:00",
+    "event_count": 4,
+    "observed_duration_seconds": 360,
+    "inactivity_gap_seconds": 300,
+    "session_span_seconds": 660
+  },
+  {
+    "courier_id": "L-TEST-1",
+    "session_start": "2026-12-30 12:12:00",
+    "session_end": "2026-12-30 12:18:00",
+    "first_event_time": "2026-12-30 12:12:00",
+    "last_event_time": "2026-12-30 12:13:00",
+    "event_count": 2,
+    "observed_duration_seconds": 60,
+    "inactivity_gap_seconds": 300,
+    "session_span_seconds": 360
+  },
+  {
+    "courier_id": "L-TEST-2",
+    "session_start": "2026-12-30 12:01:00",
+    "session_end": "2026-12-30 12:12:00",
+    "first_event_time": "2026-12-30 12:01:00",
+    "last_event_time": "2026-12-30 12:07:00",
+    "event_count": 4,
+    "observed_duration_seconds": 360,
+    "inactivity_gap_seconds": 300,
+    "session_span_seconds": 660
+  }
+]

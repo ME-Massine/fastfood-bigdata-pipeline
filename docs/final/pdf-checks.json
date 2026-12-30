@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "source": "docs/rapport-final.html",
+  "pages": 10,
+  "paper": "A4",
+  "cover_included": true,
+  "images": 12,
+  "checked_facts": 30,
+  "checked_local_links": 22,
+  "portable_relative_pdf_annotations": 25,
+  "layout": [
+    {
+      "page": 1,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 2,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 3,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 4,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 5,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 6,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 7,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 8,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 9,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    },
+    {
+      "page": 10,
+      "height": 971,
+      "scroll": 971,
+      "overflow": []
+    }
+  ],
+  "pdf_sha256": "67b3c84318adb3ab8cafabfa8f28b8327383fd4a9be6883ffc9225de3815936b",
+  "source_sha256": "a1c1280fd9706fcad7fbe21314afb7cc204bcd9acbf01921abf2c0619f08e348",
+  "source_results": {
+    "notebooks/results/part2.json": "6f2569fc224fefea30ac0b0b3959e053541b05e562db71bc0b2c03b5c4a916db",
+    "notebooks/results/part3.json": "e40c222b6fd4823cfe7dc66744887b28d54e5b414324999024be5dc146ae3672",
+    "notebooks/results/part4.json": "ea6f4385cd039b25591b5a9dbcdb85843b0fbc1b35fdede2b75d632589515c7a",
+    "notebooks/results/part5/validation.json": "a1e3634803f5002bb1c560979e147579e445b6b52d1a5cc8ec2cc9b4ded0b392",
+    "notebooks/results/phase4/recovery-a/phase4-summary.json": "8b25b790c2baa26a80be54bcf50a46f6bdda73215fa8212bf794ae7ce2488b13",
+    "notebooks/results/phase4/recovery-a/validation.json": "8fa28474b8066d664d18b2fb6f2de3a4fe64d9ca9d5f167760174c7bce302cc3",
+    "notebooks/results/phase4/recovery-a/persistence.json": "562edca2eee151c6a5f65141e04eee577b427e7670392f9e2e874fbc18389f21",
+    "notebooks/results/phase4/recovery-a/sliding-rows.json": "0364ce2dbfe4c6b4eca73cd2589c7834c8d1a8b64cac2439632e43b4c9208545",
+    "notebooks/results/phase4/recovery-a/sessions-rows.json": "bf30f5de33e485625e10d5bf2d647d6d92f9dd6a81eb57475134c0c5c1c2cfd6"
+  }
+}

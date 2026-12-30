@@ -1,0 +1,127 @@
+[
+  {
+    "partition": 0,
+    "offset": 0,
+    "payload": "{\"order_id\": \"A\", \"event_time\": \"2026-12-30T12:00:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 1,
+    "payload": "{\"order_id\": \"A\", \"event_time\": \"2026-12-30T12:04:00Z\", \"status\": \"DELIVERED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 2,
+    "payload": "{\"order_id\": \"B\", \"event_time\": \"2026-12-30T12:02:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 70, \"items_count\": 1, \"distance_km\": 2, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 3,
+    "payload": "{\"order_id\": \"B\", \"event_time\": \"2026-12-30T12:06:00Z\", \"status\": \"CANCELLED\", \"city\": \"Casablanca\", \"amount_mad\": 70, \"items_count\": 1, \"distance_km\": 2, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 4,
+    "payload": "{\"order_id\": \"C\", \"event_time\": \"2026-12-30T12:12:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 50, \"items_count\": 1, \"distance_km\": 5, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 5,
+    "payload": "{\"order_id\": \"C\", \"event_time\": \"2026-12-30T12:13:00Z\", \"status\": \"DELIVERED\", \"city\": \"Casablanca\", \"amount_mad\": 50, \"items_count\": 1, \"distance_km\": 5, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 6,
+    "payload": "{\"order_id\": \"D\", \"event_time\": \"2026-12-30T12:01:00Z\", \"status\": \"CREATED\", \"city\": \"Rabat\", \"amount_mad\": 80, \"items_count\": 1, \"distance_km\": 5.1, \"courier_id\": \"L-TEST-2\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-071\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 7,
+    "payload": "{\"order_id\": \"D\", \"event_time\": \"2026-12-30T12:03:00Z\", \"status\": \"DELIVERED\", \"city\": \"Rabat\", \"amount_mad\": 80, \"items_count\": 1, \"distance_km\": 5.1, \"courier_id\": \"L-TEST-2\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-071\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 8,
+    "payload": "{\"order_id\": \"E\", \"event_time\": \"2026-12-30T12:05:00Z\", \"status\": \"CREATED\", \"city\": \"Rabat\", \"amount_mad\": 40, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-2\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-071\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 9,
+    "payload": "{\"order_id\": \"E\", \"event_time\": \"2026-12-30T12:07:00Z\", \"status\": \"CANCELLED\", \"city\": \"Rabat\", \"amount_mad\": 40, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-2\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-071\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 10,
+    "payload": "{\"order_id\": \"UNKNOWN\", \"event_time\": \"2026-12-30T12:09:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": null, \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-MISSING\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 11,
+    "payload": "{\"order_id\": \"A\", \"event_time\": \"2026-12-30T12:04:00Z\", \"status\": \"DELIVERED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 12,
+    "payload": "{\"order_id\": \"C\", \"event_time\": \"2026-12-30T12:12:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 50, \"items_count\": 1, \"distance_km\": 5, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 13,
+    "payload": "{broken-json"
+  },
+  {
+    "partition": 0,
+    "offset": 14,
+    "payload": "{\"order_id\": \"BAD-TIME\", \"event_time\": null, \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 15,
+    "payload": "{\"order_id\": \"BAD-AMOUNT\", \"event_time\": \"2026-12-30T12:00:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": -1, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 16,
+    "payload": "{\"order_id\": \" \", \"event_time\": \"2026-12-30T12:00:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 17,
+    "payload": "{\"order_id\": \"BAD-DISTANCE\", \"event_time\": \"2026-12-30T12:00:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": -1, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 18,
+    "payload": "{\"order_id\": \"BAD-STATUS\", \"event_time\": \"2026-12-30T12:00:00Z\", \"status\": \"BOGUS\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 19,
+    "payload": "{\"order_id\": \"BAD-CITY\", \"event_time\": \"2026-12-30T12:00:00Z\", \"status\": \"CREATED\", \"city\": \"unknown\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-071\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 20,
+    "payload": "{\"order_id\": \"BAD-ITEMS\", \"event_time\": \"2026-12-30T12:00:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 0, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 21,
+    "payload": "{\"order_id\": \"ADVANCE\", \"event_time\": \"2026-12-30T12:40:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-CLOCK\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 22,
+    "payload": "{\"order_id\": \"TOO-LATE\", \"event_time\": \"2026-12-30T12:25:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 23,
+    "payload": "{\"order_id\": \"WITHIN\", \"event_time\": \"2026-12-30T12:35:00Z\", \"status\": \"CREATED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  },
+  {
+    "partition": 0,
+    "offset": 24,
+    "payload": "{\"order_id\": \"A\", \"event_time\": \"2026-12-30T12:36:00Z\", \"status\": \"DELIVERED\", \"city\": \"Casablanca\", \"amount_mad\": 100, \"items_count\": 1, \"distance_km\": 1.9, \"courier_id\": \"L-TEST-1\", \"customer_id\": \"C-TEST\", \"restaurant_id\": \"R-001\"}"
+  }
+]

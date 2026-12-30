@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-30T02:20:00.505955+00:00",
+  "final_run": "soutenance-73e03291e950419c991e6cafb7203e38",
+  "final_result": "docs/final/live-rehearsal/soutenance-73e03291e950419c991e6cafb7203e38/result.json",
+  "preparation_seconds": 31.984000000054948,
+  "live_observables_seconds": 31.030999999959022,
+  "clean_stop_seconds": 3.312999999965541,
+  "slot_seconds": 120,
+  "kafka_messages": 120,
+  "kafka_final_offsets": {
+    "0": 45,
+    "1": 40,
+    "2": 35
+  },
+  "spark_committed_offsets": {
+    "2": 35,
+    "1": 40,
+    "0": 45
+  },
+  "first_silver_snapshot_rows": 48,
+  "all_three_kpi_readers_completed_with_120_input_rows": true,
+  "earlier_attempts": [
+    {
+      "id": "soutenance-d3cffddf89324a53a7777c17f3dd3a2a",
+      "status": "FAIL_KPI_EMPTY_SILVER_STARTUP"
+    },
+    {
+      "id": "soutenance-71d8f8f140ac400cb4f5f96c7c286961",
+      "status": "FAIL_PROGRESS_MARKER"
+    }
+  ],
+  "production_source_modified": false,
+  "full_recovery_repeated": false,
+  "unrelated_tests_run": false,
+  "remaining_demo_blockers": [],
+  "git_publication": "NOT_PERFORMED"
+}

@@ -1,0 +1,20 @@
+UTC 2026-12-30T00:40:08.407947+00:00
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --group phase4-observer-8ae839c066b04ed9a76b13c2f622c680 --describe
+
+Consumer group 'phase4-observer-8ae839c066b04ed9a76b13c2f622c680' has no active members.
+
+GROUP                                            TOPIC                                   PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 0          394             1369            975             -               -               -
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 1          368             1355            987             -               -               -
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 2          404             1385            981             -               -               -
+EXIT 0
+UTC 2026-12-30T00:40:10.470963+00:00
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --all-groups --describe
+
+Consumer group 'phase4-observer-8ae839c066b04ed9a76b13c2f622c680' has no active members.
+
+GROUP                                            TOPIC                                   PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 0          394             1369            975             -               -               -
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 1          368             1355            987             -               -               -
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 2          404             1385            981             -               -               -
+EXIT 0

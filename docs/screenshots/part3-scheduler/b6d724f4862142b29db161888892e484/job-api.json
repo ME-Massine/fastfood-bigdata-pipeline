@@ -1,0 +1,28 @@
+{
+  "jobId": 5,
+  "name": "collect at /workspace/notebooks/validate_part3_scheduler.py:82",
+  "description": "P3 ORIGINAL - delivered dedup + restaurants join + CA city/category",
+  "submissionTime": "2026-12-30T01:59:29.547GMT",
+  "completionTime": "2026-12-30T01:59:29.652GMT",
+  "stageIds": [
+    12,
+    13,
+    10,
+    11
+  ],
+  "jobGroup": "P3-SCHEDULER-b6d724f4862142b29db161888892e484",
+  "jobTags": [],
+  "status": "SUCCEEDED",
+  "numTasks": 6,
+  "numActiveTasks": 0,
+  "numCompletedTasks": 1,
+  "numSkippedTasks": 5,
+  "numFailedTasks": 0,
+  "numKilledTasks": 0,
+  "numCompletedIndices": 1,
+  "numActiveStages": 0,
+  "numCompletedStages": 1,
+  "numSkippedStages": 3,
+  "numFailedStages": 0,
+  "killedTasksSummary": {}
+}

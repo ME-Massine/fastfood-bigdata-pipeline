@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "scope": "Only the three P2 findings of the final independent review",
+  "finished_utc": "2026-12-30T01:53:46.485539+00:00",
+  "p2_1": {
+    "status": "PASS",
+    "reference_commit": "ce22c36b113d08e4aa8c6cb62a8a3cebe5ce445f",
+    "git_blob_files": 64,
+    "post_baseline_references": 76,
+    "legacy_false_positives_eliminated": 47,
+    "original_manifest_and_all_140_input_bytes_unchanged": true,
+    "binary_comparison": "exact bytes",
+    "text_comparison": "UTF-8, CRLF -> LF only",
+    "portable_full_verifier_checkouts": [
+      "LF",
+      "CRLF"
+    ]
+  },
+  "p2_2": {
+    "status": "PASS_VISIBLE_SQL_CODEGEN_STAGE",
+    "pages_including_cover": 10,
+    "visible_identifier": "WholeStageCodegen (4)",
+    "scheduler_stage_ids_available_in_source": false,
+    "original_screenshot_unchanged": true,
+    "rendered_pages": 10,
+    "visually_inspected_pages": [
+      3,
+      4,
+      5
+    ],
+    "layout_overflow": false,
+    "pdf_repaired": false,
+    "pdf_sha256": "b194c295fd8b415f39897dbce6ddd7dbd99c6a66944e56bf4437c99b7fbb8b3d"
+  },
+  "p2_3": {
+    "status": "PASS_DOCUMENTATION_AND_STATIC_CHECKS",
+    "total_defense_seconds": 600,
+    "live_slot_seconds": [
+      240,
+      360
+    ],
+    "driver_prepared_before_defense": true,
+    "isolated_topic_sinks_and_checkpoints": true,
+    "powershell_blocks_parsed": 3,
+    "python_blocks_parsed": 2,
+    "production_api_calls_checked": 7,
+    "cli_help_checked": [
+      "production_producer.py",
+      "kafka-topics.sh",
+      "kafka-get-offsets.sh"
+    ],
+    "streaming_executed": false
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "tests_run": 24,
+    "targeted_new_tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 14.453,
+    "spark_executed": false
+  },
+  "markdown_links_checked": 49,
+  "portable_pdf_links": 24,
+  "bound_facts_checked": 30,
+  "runtime_tests_repeated": false,
+  "production_implementation_changed": false,
+  "remaining_limitations": [
+    "Preserved Part 3 image exposes SQL codegen stage IDs, not scheduler stage IDs.",
+    "New defense sequence validated statically; not run live during this correction.",
+    "Gold append output requires event-time watermark advancement.",
+    "Historical Jalon 1 lake unavailable; earlier recovery and exactly-once scope unchanged."
+  ],
+  "git_publication": "NOT_PERFORMED"
+}

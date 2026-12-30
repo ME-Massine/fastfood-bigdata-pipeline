@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "run_id": "b81e61c7f130489fb4ed32140de983cd",
+  "topic": "part6-b81e61c7f130489fb4ed32140de983cd",
+  "root": "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd",
+  "started_utc": "2026-12-30T00:21:56.473377+00:00",
+  "phase4_recovery": "NOT_RUN",
+  "stages": [
+    {
+      "label": "initial",
+      "silver_rows": 11,
+      "watermarks": [
+        "1970-01-01T00:00:00.000Z",
+        "2026-12-30T12:03:00.000Z"
+      ],
+      "dedup_state": [
+        {
+          "operatorName": "dedupe",
+          "numRowsTotal": 11,
+          "numRowsUpdated": 11,
+          "allUpdatesTimeMs": 873,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 0,
+          "commitTimeMs": 1117,
+          "memoryUsedBytes": 4352,
+          "numRowsDroppedByWatermark": 0,
+          "numShufflePartitions": 8,
+          "numStateStoreInstances": 8,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 0,
+            "loadedMapCacheMissCount": 0,
+            "numDroppedDuplicateRows": 2,
+            "stateOnCurrentVersionSizeBytes": 3200
+          }
+        },
+        {
+          "operatorName": "dedupe",
+          "numRowsTotal": 11,
+          "numRowsUpdated": 0,
+          "allUpdatesTimeMs": 485,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 0,
+          "commitTimeMs": 1775,
+          "memoryUsedBytes": 6336,
+          "numRowsDroppedByWatermark": 0,
+          "numShufflePartitions": 8,
+          "numStateStoreInstances": 8,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 8,
+            "loadedMapCacheMissCount": 0,
+            "numDroppedDuplicateRows": 0,
+            "stateOnCurrentVersionSizeBytes": 3232
+          }
+        }
+      ]
+    },
+    {
+      "label": "advance_1240",
+      "silver_rows": 12,
+      "watermarks": [
+        "2026-12-30T12:03:00.000Z",
+        "2026-12-30T12:30:00.000Z"
+      ],
+      "dedup_state": [
+        {
+          "operatorName": "dedupe",
+          "numRowsTotal": 12,
+          "numRowsUpdated": 1,
+          "allUpdatesTimeMs": 212,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 0,
+          "commitTimeMs": 1040,
+          "memoryUsedBytes": 6472,
+          "numRowsDroppedByWatermark": 0,
+          "numShufflePartitions": 8,
+          "numStateStoreInstances": 8,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 0,
+            "loadedMapCacheMissCount": 8,
+            "numDroppedDuplicateRows": 0,
+            "stateOnCurrentVersionSizeBytes": 3432
+          }
+        },
+        {
+          "operatorName": "dedupe",
+          "numRowsTotal": 12,
+          "numRowsUpdated": 0,
+          "allUpdatesTimeMs": 111,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 0,
+          "commitTimeMs": 1007,
+          "memoryUsedBytes": 6600,
+          "numRowsDroppedByWatermark": 0,
+          "numShufflePartitions": 8,
+          "numStateStoreInstances": 8,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 8,
+            "loadedMapCacheMissCount": 8,
+            "numDroppedDuplicateRows": 0,
+            "stateOnCurrentVersionSizeBytes": 3432
+          }
+        }
+      ]
+    },
+    {
+      "label": "late_and_repeated_key",
+      "silver_rows": 13,
+      "watermarks": [
+        "2026-12-30T12:30:00.000Z"
+      ],
+      "dedup_state": [
+        {
+          "operatorName": "dedupe",
+          "numRowsTotal": 13,
+          "numRowsUpdated": 1,
+          "allUpdatesTimeMs": 330,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 0,
+          "commitTimeMs": 966,
+          "memoryUsedBytes": 6704,
+          "numRowsDroppedByWatermark": 1,
+          "numShufflePartitions": 8,
+          "numStateStoreInstances": 8,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 0,
+            "loadedMapCacheMissCount": 8,
+            "numDroppedDuplicateRows": 1,
+            "stateOnCurrentVersionSizeBytes": 3632
+          }
+        }
+      ]
+    }
+  ],
+  "spark": "3.5.3",
+  "workers": [
+    "spark-worker-1",
+    "spark-worker-2"
+  ],
+  "initial_kafka_rows": 21,
+  "initial_valid_unique_rows": 11,
+  "initial_invalid_rows": 8,
+  "initial_duplicates": 2,
+  "final_silver_rows": 13,
+  "gold_rows": 3,
+  "sliding_rows": 7,
+  "session_rows": 3,
+  "revenue_mad": 230,
+  "checkpoints": {
+    "silver": "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/cp/part6_silver",
+    "tumbling_gold": "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/cp/part6_tumbling_gold",
+    "sliding": "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/cp/part6_sliding",
+    "sessions": "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/cp/part6_sessions"
+  },
+  "dedup_evicted_rows": 0,
+  "late_dropped_rows": 1,
+  "metrics": "orders=CREATED; revenue=DELIVERED; cancellations/terminal events",
+  "isolated_test_paths": true,
+  "finished_utc": "2026-12-30T00:23:26.098949+00:00"
+}

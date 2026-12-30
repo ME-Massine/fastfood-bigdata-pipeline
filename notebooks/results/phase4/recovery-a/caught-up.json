@@ -1,0 +1,63 @@
+{
+  "label": "caught-up",
+  "utc": "2026-12-30T00:35:42.842255+00:00",
+  "kafka_end_offsets": {
+    "0": 1294,
+    "1": 1289,
+    "2": 1281
+  },
+  "checkpoint": {
+    "path": "s3a://lake/validation/phase4/8ae839c066b04ed9a76b13c2f622c680/checkpoints/part6_silver",
+    "metadata": {
+      "id": "afa48fdf-6452-4673-805d-9c531ae428da"
+    },
+    "commits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "offset_batches": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "last_committed_batch": 14,
+    "last_committed_offset_text": "v1\n{\"batchWatermarkMs\":1798590211000,\"batchTimestampMs\":1798590940021,\"conf\":{\"spark.sql.streaming.stateStore.providerClass\":\"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider\",\"spark.sql.streaming.join.stateFormatVersion\":\"2\",\"spark.sql.streaming.stateStore.compression.codec\":\"lz4\",\"spark.sql.streaming.stateStore.rocksdb.formatVersion\":\"5\",\"spark.sql.streaming.statefulOperator.useStrictDistribution\":\"true\",\"spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion\":\"2\",\"spark.sql.streaming.multipleWatermarkPolicy\":\"min\",\"spark.sql.streaming.aggregation.stateFormatVersion\":\"2\",\"spark.sql.shuffle.partitions\":\"8\"}}\n{\"phase4-8ae839c066b04ed9a76b13c2f622c680\":{\"2\":1271,\"1\":1262,\"0\":1277}}",
+    "source_offsets": {
+      "phase4-8ae839c066b04ed9a76b13c2f622c680": {
+        "2": 1271,
+        "1": 1262,
+        "0": 1277
+      }
+    },
+    "last_commit_text": "v1\n{\"nextBatchWatermarkMs\":1798590339000}",
+    "state_present": true
+  },
+  "silver_rows": 3741,
+  "gold_rows": 2,
+  "producer_alive": true
+}

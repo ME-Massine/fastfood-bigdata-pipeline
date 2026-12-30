@@ -1,0 +1,13 @@
+Name      : restaurants.json
+Date      : 2026-12-30 00:20:06 UTC 
+Size      : 29 KiB 
+ETag      : 19131f41073588d68079b3505d1f230d 
+Type      : file 
+Metadata  :
+  Content-Type: application/json 
+
+ Container minio Running 
+ Container minio Waiting 
+ Container minio Healthy 
+ Container fastfood-bigdata-pipeline-mc-run-4378db8f10cc Creating 
+ Container fastfood-bigdata-pipeline-mc-run-4378db8f10cc Created 

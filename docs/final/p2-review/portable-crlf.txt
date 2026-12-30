@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "pdf_pages": 10,
+  "cover_counted": true,
+  "required_figures": 10,
+  "protected_inputs_unchanged": 140,
+  "preservation": {
+    "baseline_revision": "ce22c36b113d08e4aa8c6cb62a8a3cebe5ce445f",
+    "protected_file_count": 140,
+    "git_blob_files": 64,
+    "supplemental_files": 76,
+    "legacy_false_positives_eliminated": 47,
+    "protected_content_unchanged": true
+  },
+  "local_markdown_links": 49,
+  "portable_pdf_links": 24,
+  "script_targets_syntax_checked": [
+    "part5_streaming.py",
+    "part6_pipeline.py",
+    "producer/producer.py",
+    "producer/production_producer.py",
+    "scripts/build_final_report.py",
+    "scripts/collect_phase4_evidence.py",
+    "scripts/verify_final_deliverables.py",
+    "scripts/verify_part5_evidence.py",
+    "validate_part6.py",
+    "validate_phase4.py"
+  ],
+  "documented_cli_option_checks": 18,
+  "defense_python_commands_parsed": 2,
+  "defense_commands": {
+    "python_blocks_parsed": 2,
+    "production_api_calls_checked": [
+      "get_streaming_spark",
+      "restaurant_reference",
+      "stop_queries",
+      "start_silver",
+      "start_kpis",
+      "get_streaming_spark",
+      "inspect_gold"
+    ],
+    "schedule_seconds": 600,
+    "streaming_executed": false
+  },
+  "historical_and_recovery_tables_match_json": true,
+  "phase3_phase4_distinguished": true,
+  "runtime_tests_repeated": false
+}
+
+STDERR

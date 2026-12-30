@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "counts": [
+    {
+      "process": "producer-first",
+      "reported_publications": 3984,
+      "observed_kafka_records": 3984
+    },
+    {
+      "process": "producer-restarted",
+      "reported_publications": 120,
+      "observed_kafka_records": 120
+    }
+  ]
+}

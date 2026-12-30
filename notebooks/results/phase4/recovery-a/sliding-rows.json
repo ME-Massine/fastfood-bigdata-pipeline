@@ -1,0 +1,130 @@
+[
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-29 23:55:00",
+    "window_end": "2026-12-30 00:05:00",
+    "cancelled_count": 0,
+    "terminal_count": 1,
+    "cancellation_rate": 0.0
+  },
+  {
+    "city": "Rabat",
+    "window_start": "2026-12-29 23:55:00",
+    "window_end": "2026-12-30 00:05:00",
+    "cancelled_count": 1,
+    "terminal_count": 1,
+    "cancellation_rate": 1.0
+  },
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-30 00:00:00",
+    "window_end": "2026-12-30 00:10:00",
+    "cancelled_count": 0,
+    "terminal_count": 1,
+    "cancellation_rate": 0.0
+  },
+  {
+    "city": "Rabat",
+    "window_start": "2026-12-30 00:00:00",
+    "window_end": "2026-12-30 00:10:00",
+    "cancelled_count": 1,
+    "terminal_count": 1,
+    "cancellation_rate": 1.0
+  },
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-30 00:25:00",
+    "window_end": "2026-12-30 00:35:00",
+    "cancelled_count": 34,
+    "terminal_count": 376,
+    "cancellation_rate": 0.09042553191489362
+  },
+  {
+    "city": "Marrakech",
+    "window_start": "2026-12-30 00:25:00",
+    "window_end": "2026-12-30 00:35:00",
+    "cancelled_count": 16,
+    "terminal_count": 196,
+    "cancellation_rate": 0.08163265306122448
+  },
+  {
+    "city": "Rabat",
+    "window_start": "2026-12-30 00:25:00",
+    "window_end": "2026-12-30 00:35:00",
+    "cancelled_count": 20,
+    "terminal_count": 241,
+    "cancellation_rate": 0.08298755186721991
+  },
+  {
+    "city": "Tanger",
+    "window_start": "2026-12-30 00:25:00",
+    "window_end": "2026-12-30 00:35:00",
+    "cancelled_count": 20,
+    "terminal_count": 195,
+    "cancellation_rate": 0.10256410256410256
+  },
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-30 00:30:00",
+    "window_end": "2026-12-30 00:40:00",
+    "cancelled_count": 43,
+    "terminal_count": 518,
+    "cancellation_rate": 0.08301158301158301
+  },
+  {
+    "city": "Marrakech",
+    "window_start": "2026-12-30 00:30:00",
+    "window_end": "2026-12-30 00:40:00",
+    "cancelled_count": 21,
+    "terminal_count": 260,
+    "cancellation_rate": 0.08076923076923077
+  },
+  {
+    "city": "Rabat",
+    "window_start": "2026-12-30 00:30:00",
+    "window_end": "2026-12-30 00:40:00",
+    "cancelled_count": 29,
+    "terminal_count": 325,
+    "cancellation_rate": 0.08923076923076922
+  },
+  {
+    "city": "Tanger",
+    "window_start": "2026-12-30 00:30:00",
+    "window_end": "2026-12-30 00:40:00",
+    "cancelled_count": 25,
+    "terminal_count": 267,
+    "cancellation_rate": 0.09363295880149813
+  },
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-30 00:35:00",
+    "window_end": "2026-12-30 00:45:00",
+    "cancelled_count": 9,
+    "terminal_count": 142,
+    "cancellation_rate": 0.06338028169014084
+  },
+  {
+    "city": "Marrakech",
+    "window_start": "2026-12-30 00:35:00",
+    "window_end": "2026-12-30 00:45:00",
+    "cancelled_count": 5,
+    "terminal_count": 64,
+    "cancellation_rate": 0.078125
+  },
+  {
+    "city": "Rabat",
+    "window_start": "2026-12-30 00:35:00",
+    "window_end": "2026-12-30 00:45:00",
+    "cancelled_count": 9,
+    "terminal_count": 84,
+    "cancellation_rate": 0.10714285714285714
+  },
+  {
+    "city": "Tanger",
+    "window_start": "2026-12-30 00:35:00",
+    "window_end": "2026-12-30 00:45:00",
+    "cancelled_count": 5,
+    "terminal_count": 72,
+    "cancellation_rate": 0.06944444444444445
+  }
+]

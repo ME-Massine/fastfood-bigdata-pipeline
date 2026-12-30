@@ -1,0 +1,200 @@
+{"restaurant_id": "R-001", "name": "Dar Tajine Gauthier", "city": "Casablanca", "category": "marocain", "latitude": 33.602086, "longitude": -7.620413}
+{"restaurant_id": "R-002", "name": "Pizza Napoli Oulfa", "city": "Casablanca", "category": "pizza", "latitude": 33.594304, "longitude": -7.542738}
+{"restaurant_id": "R-003", "name": "Pizza Express Derb Sultan", "city": "Casablanca", "category": "pizza", "latitude": 33.516914, "longitude": -7.638557}
+{"restaurant_id": "R-004", "name": "French Tacos Derb Sultan", "city": "Casablanca", "category": "tacos", "latitude": 33.516284, "longitude": -7.625939}
+{"restaurant_id": "R-005", "name": "Riad Saveurs Hay Hassani", "city": "Casablanca", "category": "marocain", "latitude": 33.563442, "longitude": -7.595895}
+{"restaurant_id": "R-006", "name": "Tacos de Lyon Maarif", "city": "Casablanca", "category": "tacos", "latitude": 33.604157, "longitude": -7.630641}
+{"restaurant_id": "R-007", "name": "Smash Burger Anfa", "city": "Casablanca", "category": "burger", "latitude": 33.531758, "longitude": -7.534934}
+{"restaurant_id": "R-008", "name": "Tacos de Lyon Oulfa", "city": "Casablanca", "category": "tacos", "latitude": 33.558691, "longitude": -7.606722}
+{"restaurant_id": "R-009", "name": "Smash Burger Oulfa", "city": "Casablanca", "category": "burger", "latitude": 33.609955, "longitude": -7.562232}
+{"restaurant_id": "R-010", "name": "Couscous Royal Hay Hassani", "city": "Casablanca", "category": "marocain", "latitude": 33.522556, "longitude": -7.614619}
+{"restaurant_id": "R-011", "name": "Couscous Royal Sidi Maarouf", "city": "Casablanca", "category": "marocain", "latitude": 33.582382, "longitude": -7.565251}
+{"restaurant_id": "R-012", "name": "Pizzeria Roma Hay Hassani", "city": "Casablanca", "category": "pizza", "latitude": 33.605868, "longitude": -7.531573}
+{"restaurant_id": "R-013", "name": "Poulet Braise Oulfa", "city": "Casablanca", "category": "poulet", "latitude": 33.558715, "longitude": -7.595391}
+{"restaurant_id": "R-014", "name": "Chicken Grill Gauthier", "city": "Casablanca", "category": "poulet", "latitude": 33.557522, "longitude": -7.624659}
+{"restaurant_id": "R-015", "name": "Tacos Avenue Oulfa", "city": "Casablanca", "category": "tacos", "latitude": 33.590864, "longitude": -7.576704}
+{"restaurant_id": "R-016", "name": "Pizza Fiorentina Ain Sebaa", "city": "Casablanca", "category": "pizza", "latitude": 33.542477, "longitude": -7.594329}
+{"restaurant_id": "R-017", "name": "Tacos Avenue Bourgogne", "city": "Casablanca", "category": "tacos", "latitude": 33.595679, "longitude": -7.623446}
+{"restaurant_id": "R-018", "name": "Tacos de Lyon Sidi Maarouf", "city": "Casablanca", "category": "tacos", "latitude": 33.540586, "longitude": -7.645948}
+{"restaurant_id": "R-019", "name": "Tacos Factory Maarif", "city": "Casablanca", "category": "tacos", "latitude": 33.521043, "longitude": -7.540224}
+{"restaurant_id": "R-020", "name": "Tanjia Bladi Ain Sebaa", "city": "Casablanca", "category": "marocain", "latitude": 33.550861, "longitude": -7.571147}
+{"restaurant_id": "R-021", "name": "Grill & Burger Bourgogne", "city": "Casablanca", "category": "burger", "latitude": 33.568162, "longitude": -7.618014}
+{"restaurant_id": "R-022", "name": "Tacos Avenue Maarif", "city": "Casablanca", "category": "tacos", "latitude": 33.577777, "longitude": -7.560158}
+{"restaurant_id": "R-023", "name": "Burger Lab Ain Sebaa", "city": "Casablanca", "category": "burger", "latitude": 33.561028, "longitude": -7.623482}
+{"restaurant_id": "R-024", "name": "Vita Bowl Ain Diab", "city": "Casablanca", "category": "healthy", "latitude": 33.572322, "longitude": -7.559106}
+{"restaurant_id": "R-025", "name": "Chicken Grill Maarif", "city": "Casablanca", "category": "poulet", "latitude": 33.588394, "longitude": -7.55475}
+{"restaurant_id": "R-026", "name": "Burger House Sidi Maarouf", "city": "Casablanca", "category": "burger", "latitude": 33.559272, "longitude": -7.578293}
+{"restaurant_id": "R-027", "name": "Smash Burger Ain Sebaa", "city": "Casablanca", "category": "burger", "latitude": 33.629629, "longitude": -7.546506}
+{"restaurant_id": "R-028", "name": "Pizza Napoli Derb Sultan", "city": "Casablanca", "category": "pizza", "latitude": 33.594905, "longitude": -7.585364}
+{"restaurant_id": "R-029", "name": "Tacos Avenue Ain Sebaa", "city": "Casablanca", "category": "tacos", "latitude": 33.553921, "longitude": -7.61458}
+{"restaurant_id": "R-030", "name": "Pizza Napoli Maarif", "city": "Casablanca", "category": "pizza", "latitude": 33.627558, "longitude": -7.544698}
+{"restaurant_id": "R-031", "name": "French Tacos Oulfa", "city": "Casablanca", "category": "tacos", "latitude": 33.604535, "longitude": -7.588878}
+{"restaurant_id": "R-032", "name": "Pizza Fiorentina Hay Hassani", "city": "Casablanca", "category": "pizza", "latitude": 33.548913, "longitude": -7.573126}
+{"restaurant_id": "R-033", "name": "Chez Lalla Maarif", "city": "Casablanca", "category": "marocain", "latitude": 33.55797, "longitude": -7.630414}
+{"restaurant_id": "R-034", "name": "Vita Bowl Sidi Maarouf", "city": "Casablanca", "category": "healthy", "latitude": 33.623319, "longitude": -7.577927}
+{"restaurant_id": "R-035", "name": "Dar Tajine Derb Sultan", "city": "Casablanca", "category": "marocain", "latitude": 33.624592, "longitude": -7.544353}
+{"restaurant_id": "R-036", "name": "Crispy Chicken Ain Diab", "city": "Casablanca", "category": "poulet", "latitude": 33.541834, "longitude": -7.620895}
+{"restaurant_id": "R-037", "name": "Dar Tajine Oulfa", "city": "Casablanca", "category": "marocain", "latitude": 33.523378, "longitude": -7.591481}
+{"restaurant_id": "R-038", "name": "Bella Pizza Ain Sebaa", "city": "Casablanca", "category": "pizza", "latitude": 33.605, "longitude": -7.634393}
+{"restaurant_id": "R-039", "name": "Grill & Burger Maarif", "city": "Casablanca", "category": "burger", "latitude": 33.532915, "longitude": -7.586479}
+{"restaurant_id": "R-040", "name": "Chez Lalla Anfa", "city": "Casablanca", "category": "marocain", "latitude": 33.62457, "longitude": -7.559168}
+{"restaurant_id": "R-041", "name": "Maki Bar Hay Hassani", "city": "Casablanca", "category": "sushi", "latitude": 33.550506, "longitude": -7.530382}
+{"restaurant_id": "R-042", "name": "Riad Saveurs Oulfa", "city": "Casablanca", "category": "marocain", "latitude": 33.621054, "longitude": -7.595622}
+{"restaurant_id": "R-043", "name": "Tacos de Lyon Anfa", "city": "Casablanca", "category": "tacos", "latitude": 33.55367, "longitude": -7.579203}
+{"restaurant_id": "R-044", "name": "O'Tacos Derb Sultan", "city": "Casablanca", "category": "tacos", "latitude": 33.513963, "longitude": -7.564859}
+{"restaurant_id": "R-045", "name": "Pizza Napoli Hay Hassani", "city": "Casablanca", "category": "pizza", "latitude": 33.62175, "longitude": -7.546644}
+{"restaurant_id": "R-046", "name": "Pizza Express Maarif", "city": "Casablanca", "category": "pizza", "latitude": 33.546517, "longitude": -7.59155}
+{"restaurant_id": "R-047", "name": "Tanjia Bladi Hay Hassani", "city": "Casablanca", "category": "marocain", "latitude": 33.582245, "longitude": -7.62064}
+{"restaurant_id": "R-048", "name": "Burger Lab Maarif", "city": "Casablanca", "category": "burger", "latitude": 33.535949, "longitude": -7.638168}
+{"restaurant_id": "R-049", "name": "Burger Lab Ain Diab", "city": "Casablanca", "category": "burger", "latitude": 33.562432, "longitude": -7.54614}
+{"restaurant_id": "R-050", "name": "Pizzeria Roma Maarif", "city": "Casablanca", "category": "pizza", "latitude": 33.520374, "longitude": -7.562414}
+{"restaurant_id": "R-051", "name": "Poulet Braise Anfa", "city": "Casablanca", "category": "poulet", "latitude": 33.542939, "longitude": -7.626975}
+{"restaurant_id": "R-052", "name": "Burger Lab Bourgogne", "city": "Casablanca", "category": "burger", "latitude": 33.535119, "longitude": -7.594285}
+{"restaurant_id": "R-053", "name": "Poulet Braise Sidi Maarouf", "city": "Casablanca", "category": "poulet", "latitude": 33.566276, "longitude": -7.546438}
+{"restaurant_id": "R-054", "name": "Dar Tajine Sidi Maarouf", "city": "Casablanca", "category": "marocain", "latitude": 33.591357, "longitude": -7.584929}
+{"restaurant_id": "R-055", "name": "Pizza Napoli Ain Sebaa", "city": "Casablanca", "category": "pizza", "latitude": 33.624264, "longitude": -7.547957}
+{"restaurant_id": "R-056", "name": "Pizza Fiorentina Gauthier", "city": "Casablanca", "category": "pizza", "latitude": 33.570863, "longitude": -7.546042}
+{"restaurant_id": "R-057", "name": "Fresh & Co Maarif", "city": "Casablanca", "category": "healthy", "latitude": 33.558577, "longitude": -7.531563}
+{"restaurant_id": "R-058", "name": "French Tacos Hay Hassani", "city": "Casablanca", "category": "tacos", "latitude": 33.54733, "longitude": -7.566209}
+{"restaurant_id": "R-059", "name": "Sakura Hay Hassani", "city": "Casablanca", "category": "sushi", "latitude": 33.592525, "longitude": -7.591399}
+{"restaurant_id": "R-060", "name": "O'Tacos Anfa", "city": "Casablanca", "category": "tacos", "latitude": 33.629345, "longitude": -7.580298}
+{"restaurant_id": "R-061", "name": "Couscous Royal Derb Sultan", "city": "Casablanca", "category": "marocain", "latitude": 33.51996, "longitude": -7.579699}
+{"restaurant_id": "R-062", "name": "Tanjia Bladi Sidi Maarouf", "city": "Casablanca", "category": "marocain", "latitude": 33.531992, "longitude": -7.534507}
+{"restaurant_id": "R-063", "name": "Pizzeria Roma Derb Sultan", "city": "Casablanca", "category": "pizza", "latitude": 33.521323, "longitude": -7.641645}
+{"restaurant_id": "R-064", "name": "Rotisserie Atlas Gauthier", "city": "Casablanca", "category": "poulet", "latitude": 33.527486, "longitude": -7.542966}
+{"restaurant_id": "R-065", "name": "Tacos de Lyon Bourgogne", "city": "Casablanca", "category": "tacos", "latitude": 33.587426, "longitude": -7.599493}
+{"restaurant_id": "R-066", "name": "Tanjia Bladi Oulfa", "city": "Casablanca", "category": "marocain", "latitude": 33.551064, "longitude": -7.618508}
+{"restaurant_id": "R-067", "name": "Wasabi Maarif", "city": "Casablanca", "category": "sushi", "latitude": 33.541742, "longitude": -7.602306}
+{"restaurant_id": "R-068", "name": "Tokyo Sushi Ain Sebaa", "city": "Casablanca", "category": "sushi", "latitude": 33.567967, "longitude": -7.538318}
+{"restaurant_id": "R-069", "name": "Green Bowl Maarif", "city": "Casablanca", "category": "healthy", "latitude": 33.568094, "longitude": -7.529985}
+{"restaurant_id": "R-070", "name": "Green Bowl Hay Hassani", "city": "Casablanca", "category": "healthy", "latitude": 33.577616, "longitude": -7.589094}
+{"restaurant_id": "R-071", "name": "Pizzeria Roma Yacoub El Mansour", "city": "Rabat", "category": "pizza", "latitude": 34.066604, "longitude": -6.796088}
+{"restaurant_id": "R-072", "name": "Burger House Yacoub El Mansour", "city": "Rabat", "category": "burger", "latitude": 34.013482, "longitude": -6.836414}
+{"restaurant_id": "R-073", "name": "Tacos Avenue Hassan", "city": "Rabat", "category": "tacos", "latitude": 34.039377, "longitude": -6.900661}
+{"restaurant_id": "R-074", "name": "Chicken Grill Souissi", "city": "Rabat", "category": "poulet", "latitude": 34.072711, "longitude": -6.88917}
+{"restaurant_id": "R-075", "name": "Chicken Grill Hay Riad", "city": "Rabat", "category": "poulet", "latitude": 33.974751, "longitude": -6.888756}
+{"restaurant_id": "R-076", "name": "Chez Lalla Hay Riad", "city": "Rabat", "category": "marocain", "latitude": 33.994711, "longitude": -6.876324}
+{"restaurant_id": "R-077", "name": "Burger Lab Ocean", "city": "Rabat", "category": "burger", "latitude": 34.037009, "longitude": -6.869922}
+{"restaurant_id": "R-078", "name": "Tanjia Bladi Yacoub El Mansour", "city": "Rabat", "category": "marocain", "latitude": 34.069879, "longitude": -6.895504}
+{"restaurant_id": "R-079", "name": "Tanjia Bladi Souissi", "city": "Rabat", "category": "marocain", "latitude": 33.994102, "longitude": -6.901175}
+{"restaurant_id": "R-080", "name": "Rotisserie Atlas Ocean", "city": "Rabat", "category": "poulet", "latitude": 34.078476, "longitude": -6.88221}
+{"restaurant_id": "R-081", "name": "Grill & Burger Agdal", "city": "Rabat", "category": "burger", "latitude": 34.012222, "longitude": -6.90044}
+{"restaurant_id": "R-082", "name": "Pizza Fiorentina Yacoub El Mansour", "city": "Rabat", "category": "pizza", "latitude": 34.043822, "longitude": -6.883713}
+{"restaurant_id": "R-083", "name": "Pizza Express Agdal", "city": "Rabat", "category": "pizza", "latitude": 34.030801, "longitude": -6.883829}
+{"restaurant_id": "R-084", "name": "Pizzeria Roma Souissi", "city": "Rabat", "category": "pizza", "latitude": 34.004658, "longitude": -6.789629}
+{"restaurant_id": "R-085", "name": "Green Bowl Hassan", "city": "Rabat", "category": "healthy", "latitude": 34.068771, "longitude": -6.876391}
+{"restaurant_id": "R-086", "name": "Tacos de Lyon Souissi", "city": "Rabat", "category": "tacos", "latitude": 34.003341, "longitude": -6.834414}
+{"restaurant_id": "R-087", "name": "Rotisserie Atlas Souissi", "city": "Rabat", "category": "poulet", "latitude": 34.050837, "longitude": -6.790508}
+{"restaurant_id": "R-088", "name": "O'Tacos Agdal", "city": "Rabat", "category": "tacos", "latitude": 34.078045, "longitude": -6.804307}
+{"restaurant_id": "R-089", "name": "Poulet Braise Agdal", "city": "Rabat", "category": "poulet", "latitude": 33.982423, "longitude": -6.790662}
+{"restaurant_id": "R-090", "name": "Crispy Chicken Ocean", "city": "Rabat", "category": "poulet", "latitude": 34.057168, "longitude": -6.797912}
+{"restaurant_id": "R-091", "name": "Chicken Grill Yacoub El Mansour", "city": "Rabat", "category": "poulet", "latitude": 33.980004, "longitude": -6.817447}
+{"restaurant_id": "R-092", "name": "Burger House Hassan", "city": "Rabat", "category": "burger", "latitude": 34.063931, "longitude": -6.874908}
+{"restaurant_id": "R-093", "name": "Rotisserie Atlas Hassan", "city": "Rabat", "category": "poulet", "latitude": 34.002859, "longitude": -6.803136}
+{"restaurant_id": "R-094", "name": "Chicken Grill Ocean", "city": "Rabat", "category": "poulet", "latitude": 33.96374, "longitude": -6.878424}
+{"restaurant_id": "R-095", "name": "Tacos de Lyon Hay Riad", "city": "Rabat", "category": "tacos", "latitude": 34.076927, "longitude": -6.868105}
+{"restaurant_id": "R-096", "name": "Couscous Royal Hassan", "city": "Rabat", "category": "marocain", "latitude": 34.042442, "longitude": -6.800361}
+{"restaurant_id": "R-097", "name": "Tacos de Lyon Agdal", "city": "Rabat", "category": "tacos", "latitude": 33.974741, "longitude": -6.785152}
+{"restaurant_id": "R-098", "name": "Pizzeria Roma Hay Riad", "city": "Rabat", "category": "pizza", "latitude": 33.965491, "longitude": -6.830011}
+{"restaurant_id": "R-099", "name": "Grill & Burger Yacoub El Mansour", "city": "Rabat", "category": "burger", "latitude": 33.998541, "longitude": -6.828855}
+{"restaurant_id": "R-100", "name": "Couscous Royal Hay Riad", "city": "Rabat", "category": "marocain", "latitude": 34.068841, "longitude": -6.878791}
+{"restaurant_id": "R-101", "name": "Pizza Express Yacoub El Mansour", "city": "Rabat", "category": "pizza", "latitude": 33.961103, "longitude": -6.790531}
+{"restaurant_id": "R-102", "name": "Tanjia Bladi Hay Riad", "city": "Rabat", "category": "marocain", "latitude": 34.073732, "longitude": -6.813155}
+{"restaurant_id": "R-103", "name": "Tacos Factory Yacoub El Mansour", "city": "Rabat", "category": "tacos", "latitude": 33.969297, "longitude": -6.821891}
+{"restaurant_id": "R-104", "name": "Tacos Factory Hay Riad", "city": "Rabat", "category": "tacos", "latitude": 34.040506, "longitude": -6.886645}
+{"restaurant_id": "R-105", "name": "Salad Bar Yacoub El Mansour", "city": "Rabat", "category": "healthy", "latitude": 33.998014, "longitude": -6.852593}
+{"restaurant_id": "R-106", "name": "Smash Burger Yacoub El Mansour", "city": "Rabat", "category": "burger", "latitude": 34.027429, "longitude": -6.878579}
+{"restaurant_id": "R-107", "name": "Wasabi Agdal", "city": "Rabat", "category": "sushi", "latitude": 34.042178, "longitude": -6.793263}
+{"restaurant_id": "R-108", "name": "Chez Lalla Ocean", "city": "Rabat", "category": "marocain", "latitude": 34.009629, "longitude": -6.801553}
+{"restaurant_id": "R-109", "name": "O'Tacos Ocean", "city": "Rabat", "category": "tacos", "latitude": 34.012487, "longitude": -6.832002}
+{"restaurant_id": "R-110", "name": "Riad Saveurs Agdal", "city": "Rabat", "category": "marocain", "latitude": 34.013914, "longitude": -6.820525}
+{"restaurant_id": "R-111", "name": "Dar Tajine Yacoub El Mansour", "city": "Rabat", "category": "marocain", "latitude": 34.039962, "longitude": -6.867546}
+{"restaurant_id": "R-112", "name": "Sakura Hay Riad", "city": "Rabat", "category": "sushi", "latitude": 34.001123, "longitude": -6.803389}
+{"restaurant_id": "R-113", "name": "Sakura Yacoub El Mansour", "city": "Rabat", "category": "sushi", "latitude": 33.99815, "longitude": -6.804812}
+{"restaurant_id": "R-114", "name": "Pizza Napoli Hassan", "city": "Rabat", "category": "pizza", "latitude": 33.990281, "longitude": -6.844584}
+{"restaurant_id": "R-115", "name": "Poulet Braise Souissi", "city": "Rabat", "category": "poulet", "latitude": 34.01555, "longitude": -6.795264}
+{"restaurant_id": "R-116", "name": "Couscous Royal Yacoub El Mansour", "city": "Rabat", "category": "marocain", "latitude": 34.020225, "longitude": -6.872322}
+{"restaurant_id": "R-117", "name": "Dar Tajine Agdal", "city": "Rabat", "category": "marocain", "latitude": 34.068019, "longitude": -6.798347}
+{"restaurant_id": "R-118", "name": "Rotisserie Atlas Yacoub El Mansour", "city": "Rabat", "category": "poulet", "latitude": 33.987161, "longitude": -6.805107}
+{"restaurant_id": "R-119", "name": "Wasabi Souissi", "city": "Rabat", "category": "sushi", "latitude": 33.966926, "longitude": -6.871696}
+{"restaurant_id": "R-120", "name": "Poulet d'Or Hassan", "city": "Rabat", "category": "poulet", "latitude": 33.976901, "longitude": -6.845843}
+{"restaurant_id": "R-121", "name": "Couscous Royal Massira", "city": "Marrakech", "category": "marocain", "latitude": 31.640954, "longitude": -7.927095}
+{"restaurant_id": "R-122", "name": "Rotisserie Atlas Hivernage", "city": "Marrakech", "category": "poulet", "latitude": 31.667301, "longitude": -7.934058}
+{"restaurant_id": "R-123", "name": "Grill & Burger Massira", "city": "Marrakech", "category": "burger", "latitude": 31.635245, "longitude": -7.933435}
+{"restaurant_id": "R-124", "name": "Wasabi Daoudiate", "city": "Marrakech", "category": "sushi", "latitude": 31.623508, "longitude": -7.950887}
+{"restaurant_id": "R-125", "name": "Chicken Grill Medina", "city": "Marrakech", "category": "poulet", "latitude": 31.661398, "longitude": -7.978544}
+{"restaurant_id": "R-126", "name": "Chez Lalla Medina", "city": "Marrakech", "category": "marocain", "latitude": 31.622285, "longitude": -7.955475}
+{"restaurant_id": "R-127", "name": "O'Tacos Targa", "city": "Marrakech", "category": "tacos", "latitude": 31.607865, "longitude": -7.976282}
+{"restaurant_id": "R-128", "name": "Pizzeria Roma Hivernage", "city": "Marrakech", "category": "pizza", "latitude": 31.615464, "longitude": -8.022763}
+{"restaurant_id": "R-129", "name": "Tacos Factory Medina", "city": "Marrakech", "category": "tacos", "latitude": 31.618412, "longitude": -7.975987}
+{"restaurant_id": "R-130", "name": "Smash Burger Gueliz", "city": "Marrakech", "category": "burger", "latitude": 31.669447, "longitude": -7.994363}
+{"restaurant_id": "R-131", "name": "Poulet d'Or Gueliz", "city": "Marrakech", "category": "poulet", "latitude": 31.571844, "longitude": -7.935421}
+{"restaurant_id": "R-132", "name": "Couscous Royal Targa", "city": "Marrakech", "category": "marocain", "latitude": 31.570208, "longitude": -7.998889}
+{"restaurant_id": "R-133", "name": "Maki Bar Targa", "city": "Marrakech", "category": "sushi", "latitude": 31.676497, "longitude": -7.940813}
+{"restaurant_id": "R-134", "name": "Tanjia Bladi Medina", "city": "Marrakech", "category": "marocain", "latitude": 31.635036, "longitude": -7.96871}
+{"restaurant_id": "R-135", "name": "O'Tacos Hivernage", "city": "Marrakech", "category": "tacos", "latitude": 31.602252, "longitude": -7.982823}
+{"restaurant_id": "R-136", "name": "Burger Lab Targa", "city": "Marrakech", "category": "burger", "latitude": 31.650997, "longitude": -7.992582}
+{"restaurant_id": "R-137", "name": "Pizza Express Daoudiate", "city": "Marrakech", "category": "pizza", "latitude": 31.679845, "longitude": -7.923413}
+{"restaurant_id": "R-138", "name": "Couscous Royal Hivernage", "city": "Marrakech", "category": "marocain", "latitude": 31.640527, "longitude": -7.96154}
+{"restaurant_id": "R-139", "name": "Pizza Express Medina", "city": "Marrakech", "category": "pizza", "latitude": 31.585784, "longitude": -7.985696}
+{"restaurant_id": "R-140", "name": "Pizza Express Hivernage", "city": "Marrakech", "category": "pizza", "latitude": 31.608782, "longitude": -7.986536}
+{"restaurant_id": "R-141", "name": "Tacos Factory Daoudiate", "city": "Marrakech", "category": "tacos", "latitude": 31.602891, "longitude": -7.926956}
+{"restaurant_id": "R-142", "name": "Grill & Burger Targa", "city": "Marrakech", "category": "burger", "latitude": 31.579329, "longitude": -8.038774}
+{"restaurant_id": "R-143", "name": "Couscous Royal Gueliz", "city": "Marrakech", "category": "marocain", "latitude": 31.596407, "longitude": -8.032866}
+{"restaurant_id": "R-144", "name": "Green Bowl Hivernage", "city": "Marrakech", "category": "healthy", "latitude": 31.660008, "longitude": -7.927147}
+{"restaurant_id": "R-145", "name": "Tacos de Lyon Gueliz", "city": "Marrakech", "category": "tacos", "latitude": 31.64406, "longitude": -8.012475}
+{"restaurant_id": "R-146", "name": "Burger House Daoudiate", "city": "Marrakech", "category": "burger", "latitude": 31.637176, "longitude": -8.014944}
+{"restaurant_id": "R-147", "name": "Maki Bar Hivernage", "city": "Marrakech", "category": "sushi", "latitude": 31.613767, "longitude": -7.968393}
+{"restaurant_id": "R-148", "name": "Vita Bowl Massira", "city": "Marrakech", "category": "healthy", "latitude": 31.583244, "longitude": -7.942784}
+{"restaurant_id": "R-149", "name": "Green Bowl Targa", "city": "Marrakech", "category": "healthy", "latitude": 31.638942, "longitude": -7.929634}
+{"restaurant_id": "R-150", "name": "Couscous Royal Daoudiate", "city": "Marrakech", "category": "marocain", "latitude": 31.617099, "longitude": -7.955298}
+{"restaurant_id": "R-151", "name": "Pizza Fiorentina Medina", "city": "Marrakech", "category": "pizza", "latitude": 31.669169, "longitude": -8.011958}
+{"restaurant_id": "R-152", "name": "Tokyo Sushi Daoudiate", "city": "Marrakech", "category": "sushi", "latitude": 31.671535, "longitude": -7.969051}
+{"restaurant_id": "R-153", "name": "Bella Pizza Targa", "city": "Marrakech", "category": "pizza", "latitude": 31.663416, "longitude": -7.999436}
+{"restaurant_id": "R-154", "name": "Big Bite Hivernage", "city": "Marrakech", "category": "burger", "latitude": 31.577775, "longitude": -7.963395}
+{"restaurant_id": "R-155", "name": "Pizza Express Massira", "city": "Marrakech", "category": "pizza", "latitude": 31.66818, "longitude": -8.028435}
+{"restaurant_id": "R-156", "name": "Vita Bowl Targa", "city": "Marrakech", "category": "healthy", "latitude": 31.676489, "longitude": -7.985931}
+{"restaurant_id": "R-157", "name": "Pizza Napoli Massira", "city": "Marrakech", "category": "pizza", "latitude": 31.657555, "longitude": -7.925243}
+{"restaurant_id": "R-158", "name": "French Tacos Targa", "city": "Marrakech", "category": "tacos", "latitude": 31.662457, "longitude": -7.985315}
+{"restaurant_id": "R-159", "name": "Rotisserie Atlas Medina", "city": "Marrakech", "category": "poulet", "latitude": 31.601707, "longitude": -7.938894}
+{"restaurant_id": "R-160", "name": "Poulet Braise Medina", "city": "Marrakech", "category": "poulet", "latitude": 31.602971, "longitude": -7.987004}
+{"restaurant_id": "R-161", "name": "Sakura Medina", "city": "Marrakech", "category": "sushi", "latitude": 31.64274, "longitude": -7.995621}
+{"restaurant_id": "R-162", "name": "Pizza Express Gueliz", "city": "Marrakech", "category": "pizza", "latitude": 31.591321, "longitude": -8.015646}
+{"restaurant_id": "R-163", "name": "Crispy Chicken Gueliz", "city": "Marrakech", "category": "poulet", "latitude": 31.603059, "longitude": -7.969561}
+{"restaurant_id": "R-164", "name": "Rotisserie Atlas Targa", "city": "Marrakech", "category": "poulet", "latitude": 31.570718, "longitude": -7.927332}
+{"restaurant_id": "R-165", "name": "Bella Pizza Medina", "city": "Marrakech", "category": "pizza", "latitude": 31.628129, "longitude": -7.95012}
+{"restaurant_id": "R-166", "name": "Maki Bar Malabata", "city": "Tanger", "category": "sushi", "latitude": 35.784921, "longitude": -5.840219}
+{"restaurant_id": "R-167", "name": "Pizzeria Roma Centre Ville", "city": "Tanger", "category": "pizza", "latitude": 35.726092, "longitude": -5.810986}
+{"restaurant_id": "R-168", "name": "French Tacos Boukhalef", "city": "Tanger", "category": "tacos", "latitude": 35.743782, "longitude": -5.827583}
+{"restaurant_id": "R-169", "name": "Grill & Burger Boukhalef", "city": "Tanger", "category": "burger", "latitude": 35.765547, "longitude": -5.851783}
+{"restaurant_id": "R-170", "name": "Smash Burger Centre Ville", "city": "Tanger", "category": "burger", "latitude": 35.729668, "longitude": -5.879521}
+{"restaurant_id": "R-171", "name": "Tacos de Lyon Boukhalef", "city": "Tanger", "category": "tacos", "latitude": 35.788646, "longitude": -5.779895}
+{"restaurant_id": "R-172", "name": "Tokyo Sushi Marchan", "city": "Tanger", "category": "sushi", "latitude": 35.725466, "longitude": -5.835896}
+{"restaurant_id": "R-173", "name": "Sakura Iberia", "city": "Tanger", "category": "sushi", "latitude": 35.771115, "longitude": -5.776339}
+{"restaurant_id": "R-174", "name": "Chicken Grill Centre Ville", "city": "Tanger", "category": "poulet", "latitude": 35.726798, "longitude": -5.872467}
+{"restaurant_id": "R-175", "name": "Bella Pizza Boukhalef", "city": "Tanger", "category": "pizza", "latitude": 35.71469, "longitude": -5.888538}
+{"restaurant_id": "R-176", "name": "Pizza Express Malabata", "city": "Tanger", "category": "pizza", "latitude": 35.78319, "longitude": -5.878846}
+{"restaurant_id": "R-177", "name": "Rotisserie Atlas Marchan", "city": "Tanger", "category": "poulet", "latitude": 35.711811, "longitude": -5.892528}
+{"restaurant_id": "R-178", "name": "French Tacos Marchan", "city": "Tanger", "category": "tacos", "latitude": 35.752356, "longitude": -5.871876}
+{"restaurant_id": "R-179", "name": "Bella Pizza Iberia", "city": "Tanger", "category": "pizza", "latitude": 35.71319, "longitude": -5.886159}
+{"restaurant_id": "R-180", "name": "Riad Saveurs Boukhalef", "city": "Tanger", "category": "marocain", "latitude": 35.775033, "longitude": -5.887567}
+{"restaurant_id": "R-181", "name": "Pizza Fiorentina Iberia", "city": "Tanger", "category": "pizza", "latitude": 35.813395, "longitude": -5.883778}
+{"restaurant_id": "R-182", "name": "Tacos Avenue Malabata", "city": "Tanger", "category": "tacos", "latitude": 35.791233, "longitude": -5.821242}
+{"restaurant_id": "R-183", "name": "Chicken Grill Iberia", "city": "Tanger", "category": "poulet", "latitude": 35.792583, "longitude": -5.848355}
+{"restaurant_id": "R-184", "name": "Fresh & Co Centre Ville", "city": "Tanger", "category": "healthy", "latitude": 35.80272, "longitude": -5.775196}
+{"restaurant_id": "R-185", "name": "Tacos Avenue Boukhalef", "city": "Tanger", "category": "tacos", "latitude": 35.706728, "longitude": -5.778787}
+{"restaurant_id": "R-186", "name": "Pizzeria Roma Marchan", "city": "Tanger", "category": "pizza", "latitude": 35.774562, "longitude": -5.862242}
+{"restaurant_id": "R-187", "name": "Pizzeria Roma Boukhalef", "city": "Tanger", "category": "pizza", "latitude": 35.720358, "longitude": -5.884992}
+{"restaurant_id": "R-188", "name": "Pizza Fiorentina Malabata", "city": "Tanger", "category": "pizza", "latitude": 35.782225, "longitude": -5.837611}
+{"restaurant_id": "R-189", "name": "Pizza Express Boukhalef", "city": "Tanger", "category": "pizza", "latitude": 35.784335, "longitude": -5.809641}
+{"restaurant_id": "R-190", "name": "Grill & Burger Iberia", "city": "Tanger", "category": "burger", "latitude": 35.727511, "longitude": -5.862253}
+{"restaurant_id": "R-191", "name": "Poulet d'Or Marchan", "city": "Tanger", "category": "poulet", "latitude": 35.778842, "longitude": -5.78196}
+{"restaurant_id": "R-192", "name": "Burger Lab Boukhalef", "city": "Tanger", "category": "burger", "latitude": 35.726477, "longitude": -5.876121}
+{"restaurant_id": "R-193", "name": "O'Tacos Malabata", "city": "Tanger", "category": "tacos", "latitude": 35.708069, "longitude": -5.874089}
+{"restaurant_id": "R-194", "name": "Tacos Avenue Centre Ville", "city": "Tanger", "category": "tacos", "latitude": 35.810043, "longitude": -5.841302}
+{"restaurant_id": "R-195", "name": "Big Bite Malabata", "city": "Tanger", "category": "burger", "latitude": 35.783468, "longitude": -5.780879}
+{"restaurant_id": "R-196", "name": "Riad Saveurs Malabata", "city": "Tanger", "category": "marocain", "latitude": 35.752031, "longitude": -5.822236}
+{"restaurant_id": "R-197", "name": "Crispy Chicken Iberia", "city": "Tanger", "category": "poulet", "latitude": 35.771946, "longitude": -5.890896}
+{"restaurant_id": "R-198", "name": "Tacos de Lyon Malabata", "city": "Tanger", "category": "tacos", "latitude": 35.819449, "longitude": -5.813326}
+{"restaurant_id": "R-199", "name": "Tacos de Lyon Iberia", "city": "Tanger", "category": "tacos", "latitude": 35.791073, "longitude": -5.872977}
+{"restaurant_id": "R-200", "name": "Couscous Royal Centre Ville", "city": "Tanger", "category": "marocain", "latitude": 35.809429, "longitude": -5.872221}

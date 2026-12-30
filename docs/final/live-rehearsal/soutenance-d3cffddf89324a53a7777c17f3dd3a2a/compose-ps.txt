@@ -1,0 +1,8 @@
+NAME                                IMAGE                           COMMAND                  SERVICE          CREATED       STATUS                  PORTS
+fastfood-bigdata-pipeline-kafka-1   apache/kafka:3.8.1              "/__cacert_entrypoin…"   kafka            4 hours ago   Up 2 hours (healthy)    0.0.0.0:9094->9094/tcp, [::]:9094->9094/tcp
+jupyter                             fastfood/spark:3.5.3            "/opt/entrypoint.sh …"   jupyter          4 hours ago   Up 2 hours              0.0.0.0:4040-4041->4040-4041/tcp, [::]:4040-4041->4040-4041/tcp, 0.0.0.0:8888->8888/tcp, [::]:8888->8888/tcp
+kafka-init                          apache/kafka:3.8.1              "/bin/bash -c '/opt/…"   kafka-init       4 hours ago   Up Less than a second   9092/tcp
+minio                               bitnamilegacy/minio:2025.4.22   "/opt/bitnami/script…"   minio            4 hours ago   Up 2 hours (healthy)    0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+spark-master                        fastfood/spark:3.5.3            "/opt/entrypoint.sh …"   spark-master     4 hours ago   Up 2 hours              0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+spark-worker-1                      fastfood/spark:3.5.3            "/opt/entrypoint.sh …"   spark-worker-1   4 hours ago   Up 2 hours              0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+spark-worker-2                      fastfood/spark:3.5.3            "/opt/entrypoint.sh …"   spark-worker-2   4 hours ago   Up 2 hours              0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp

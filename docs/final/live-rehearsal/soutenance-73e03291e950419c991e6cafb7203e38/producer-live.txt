@@ -1,0 +1,3 @@
+Production run namespace: 3e530f46263a47fea432aec60af2e67b
+Publishing to kafka:9092 topic 'soutenance-73e03291e950419c991e6cafb7203e38' at 20.0 events/s (time scale x10, Ctrl+C to stop)
+Stopped after 120 events.

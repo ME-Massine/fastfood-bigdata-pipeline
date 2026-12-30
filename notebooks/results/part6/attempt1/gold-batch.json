@@ -1,0 +1,29 @@
+[
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-30 12:00:00",
+    "window_end": "2026-12-30 12:10:00",
+    "order_count": 3,
+    "event_count": 5,
+    "delivered_count": 1,
+    "revenue_mad": "100.00"
+  },
+  {
+    "city": "Rabat",
+    "window_start": "2026-12-30 12:00:00",
+    "window_end": "2026-12-30 12:10:00",
+    "order_count": 2,
+    "event_count": 4,
+    "delivered_count": 1,
+    "revenue_mad": "80.00"
+  },
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-30 12:10:00",
+    "window_end": "2026-12-30 12:20:00",
+    "order_count": 1,
+    "event_count": 2,
+    "delivered_count": 1,
+    "revenue_mad": "50.00"
+  }
+]

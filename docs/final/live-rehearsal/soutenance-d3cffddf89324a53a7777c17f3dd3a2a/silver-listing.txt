@@ -1,0 +1,62 @@
+[2026-12-30 02:09:59 UTC]     2B STANDARD _spark_metadata/0
+[2026-12-30 02:10:11 UTC] 7.9KiB STANDARD _spark_metadata/1
+[2026-12-30 02:10:14 UTC] 8.9KiB STANDARD _spark_metadata/2
+[2026-12-30 02:10:19 UTC]     2B STANDARD _spark_metadata/3
+[2026-12-30 02:10:09 UTC] 7.2KiB STANDARD city=Casablanca/date=2026-12-30/part-00000-cdb35d38-b5ad-47d4-af90-b50317a46a3c.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.9KiB STANDARD city=Casablanca/date=2026-12-30/part-00000-f617bf4a-3de5-4e02-b31e-bbebf3d3b037.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 6.7KiB STANDARD city=Casablanca/date=2026-12-30/part-00001-536dc84e-7f4a-414e-b575-fcd559d016e6.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.8KiB STANDARD city=Casablanca/date=2026-12-30/part-00001-ca8a657b-b675-4ac0-9895-00b3a1a25578.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.9KiB STANDARD city=Casablanca/date=2026-12-30/part-00002-30b09bbf-e27a-41e2-9b7a-3b2e78ff5538.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.8KiB STANDARD city=Casablanca/date=2026-12-30/part-00003-64266024-eb72-4a84-a25a-57825718188d.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 6.5KiB STANDARD city=Casablanca/date=2026-12-30/part-00003-8a1f2c4b-9711-4016-89e3-cf303164e7dd.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.9KiB STANDARD city=Casablanca/date=2026-12-30/part-00004-9cd82fb0-5909-46d9-82cb-392bce550df6.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 7.0KiB STANDARD city=Casablanca/date=2026-12-30/part-00004-cd0fd13a-557d-4991-8219-3a3913272555.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.6KiB STANDARD city=Casablanca/date=2026-12-30/part-00005-7c40d72c-4c1a-43d1-8405-643536d75b03.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 6.5KiB STANDARD city=Casablanca/date=2026-12-30/part-00006-5ce48d9b-42f9-4057-b539-1aa26a958f3f.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 7.1KiB STANDARD city=Casablanca/date=2026-12-30/part-00006-b2036994-d8e4-480a-8cff-9b3805eaa40d.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 6.6KiB STANDARD city=Casablanca/date=2026-12-30/part-00007-43fa6f22-2e41-4d03-9cdf-dcbf35cbe0bc.c000.snappy.parquet
+[2026-12-30 02:10:14 UTC] 7.0KiB STANDARD city=Casablanca/date=2026-12-30/part-00007-c3cfdd36-2fdf-4e99-9127-7ad4770437cb.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 6.7KiB STANDARD city=Marrakech/date=2026-12-30/part-00000-abba187e-4a0b-463b-8441-f97e2a31c789.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.6KiB STANDARD city=Marrakech/date=2026-12-30/part-00000-c8e661cb-16e8-4c01-8738-ad10de8a0166.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.9KiB STANDARD city=Marrakech/date=2026-12-30/part-00001-d5c23f38-f2a2-405f-af25-405321c94ad7.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 7.0KiB STANDARD city=Marrakech/date=2026-12-30/part-00002-2227b71f-6417-4ea4-b176-495f1170ba1d.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.7KiB STANDARD city=Marrakech/date=2026-12-30/part-00002-8d4dca64-7d28-48ae-a946-6457900a3b3f.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.5KiB STANDARD city=Marrakech/date=2026-12-30/part-00003-37cd6233-4c25-408f-b1ed-c92ff7b8fbc7.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 7.0KiB STANDARD city=Marrakech/date=2026-12-30/part-00003-7470a790-3f86-46d4-a210-02543404c7d2.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.6KiB STANDARD city=Marrakech/date=2026-12-30/part-00004-109fba08-f8b2-4399-9be7-b096a5b7d23b.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 7.0KiB STANDARD city=Marrakech/date=2026-12-30/part-00004-12fa44f9-aa89-4a86-95be-ccf035c3a5c2.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 7.0KiB STANDARD city=Marrakech/date=2026-12-30/part-00005-8b937136-4a50-42a1-bf54-12c5ace216d5.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.5KiB STANDARD city=Marrakech/date=2026-12-30/part-00005-cd65a7b5-d311-4a8b-a2e2-d537d79cb926.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 6.6KiB STANDARD city=Marrakech/date=2026-12-30/part-00006-00220531-3332-4f82-8bc3-ae4723a033eb.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.5KiB STANDARD city=Rabat/date=2026-12-30/part-00000-0c2f14f1-fc8d-48b9-b49f-651119ebe00a.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 6.7KiB STANDARD city=Rabat/date=2026-12-30/part-00000-da4a1202-8fd3-4a12-8f8a-02715308f1e4.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 7.0KiB STANDARD city=Rabat/date=2026-12-30/part-00001-7c9564cf-194d-4f88-8683-9474c878ac30.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.5KiB STANDARD city=Rabat/date=2026-12-30/part-00001-b3f8e13e-fa35-4cff-9d9b-6853d3e4c005.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 7.0KiB STANDARD city=Rabat/date=2026-12-30/part-00002-538ad88f-f2c5-4646-afd9-94e8dc9919cf.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 6.9KiB STANDARD city=Rabat/date=2026-12-30/part-00002-eb646be8-5f82-4fcc-95b1-5e8fba0da65b.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 7.0KiB STANDARD city=Rabat/date=2026-12-30/part-00003-907ab3a6-6739-46b3-8a4d-3a25f137a147.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.5KiB STANDARD city=Rabat/date=2026-12-30/part-00004-7d93b513-c1de-4182-b4af-08575426af2b.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 6.7KiB STANDARD city=Rabat/date=2026-12-30/part-00004-9b9a551e-432f-4197-91d4-83c5479c0af5.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 7.0KiB STANDARD city=Rabat/date=2026-12-30/part-00005-d101afc6-2105-43d5-9102-ef8eeffd9cbb.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 6.8KiB STANDARD city=Rabat/date=2026-12-30/part-00006-42381858-f741-4545-97cb-0496929bbf52.c000.snappy.parquet
+[2026-12-30 02:10:14 UTC] 6.7KiB STANDARD city=Rabat/date=2026-12-30/part-00006-5e493ba3-0939-4913-b60d-e2fd0261c957.c000.snappy.parquet
+[2026-12-30 02:10:14 UTC] 6.8KiB STANDARD city=Rabat/date=2026-12-30/part-00007-42db82dd-f722-47c7-999b-bb3a62ce7ce0.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.8KiB STANDARD city=Tanger/date=2026-12-30/part-00000-6ab4dd6d-0f5f-413a-8673-f458fcd46c31.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 6.5KiB STANDARD city=Tanger/date=2026-12-30/part-00000-a40d7c07-6905-4a20-9fef-65a14097a500.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 7.0KiB STANDARD city=Tanger/date=2026-12-30/part-00001-8b1f6b6d-5ebc-4db1-be32-d5ec1cfbd6d0.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.6KiB STANDARD city=Tanger/date=2026-12-30/part-00001-9947ea13-d125-4af6-8c9f-daab9e7ad734.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.6KiB STANDARD city=Tanger/date=2026-12-30/part-00002-7203e43c-951c-4b58-921b-10ffb9cc6bbe.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 7.0KiB STANDARD city=Tanger/date=2026-12-30/part-00002-96d7eb82-821b-4e02-a3dd-37ade597189b.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.6KiB STANDARD city=Tanger/date=2026-12-30/part-00003-255b52a0-e1fc-4cc8-90f9-7624a55c53e2.c000.snappy.parquet
+[2026-12-30 02:10:09 UTC] 6.8KiB STANDARD city=Tanger/date=2026-12-30/part-00003-cd848c8e-8245-4447-801b-5b82d41a04d0.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 7.0KiB STANDARD city=Tanger/date=2026-12-30/part-00004-27edc99f-1551-44b1-bb5f-bd2554c3c7f9.c000.snappy.parquet
+[2026-12-30 02:10:13 UTC] 6.5KiB STANDARD city=Tanger/date=2026-12-30/part-00005-54946d23-ec8d-4b31-b426-8f1d3ac4837c.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 7.0KiB STANDARD city=Tanger/date=2026-12-30/part-00005-6ef1ae57-02af-475c-be97-463afca91398.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 6.5KiB STANDARD city=Tanger/date=2026-12-30/part-00006-ad81f20c-7f1b-4671-a115-c727162b6809.c000.snappy.parquet
+[2026-12-30 02:10:10 UTC] 7.0KiB STANDARD city=Tanger/date=2026-12-30/part-00007-2780a8eb-aec7-40e6-8fd6-c700d7e242da.c000.snappy.parquet
+[2026-12-30 02:10:14 UTC] 6.8KiB STANDARD city=Tanger/date=2026-12-30/part-00007-6779d24d-85e0-42ac-b40b-c9b607248270.c000.snappy.parquet
+ Container minio Running 
+ Container minio Waiting 
+ Container minio Healthy 
+ Container fastfood-bigdata-pipeline-mc-run-682415c76ccd Creating 
+ Container fastfood-bigdata-pipeline-mc-run-682415c76ccd Created 

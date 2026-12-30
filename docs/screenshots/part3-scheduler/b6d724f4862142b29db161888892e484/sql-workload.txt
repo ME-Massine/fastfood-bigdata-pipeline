@@ -1,0 +1,195 @@
+ 3.5.3
+Jobs
+Stages
+Storage
+Environment
+Executors
+SQL / DataFrame
+FastFood-P3-Scheduler-b6d724f486... application UI
+Details for Query 0
+Submitted Time: 2026/12/30 01:59:21
+Duration: 8 s
+Succeeded Jobs: 0 1 2 3 4 5 
+ Show the Stage ID and Task ID that corresponds to the max metric
+WholeStageCodegen (6) duration: 23 ms
+WholeStageCodegen (5) duration: total (min, med, max )54 ms (26 ms, 28 ms, 28 ms )
+WholeStageCodegen (4) duration: 196 ms
+WholeStageCodegen (3) duration: 444 ms
+WholeStageCodegen (1) duration: total (min, med, max )10.2 s (3.2 s, 3.5 s, 3.5 s )
+WholeStageCodegen (2) duration: 2.3 s
+
+AdaptiveSparkPlan
+
+
+Sort
+
+sort time: 0 ms
+peak memory: 16.1 MiB
+spill size: 0.0 B
+AQEShuffleRead
+
+number of partitions: 1
+partition data size: 1410.0 B
+number of coalesced partitions: 1
+Exchange
+
+shuffle records written: 28
+local merged chunks fetched: 0
+shuffle write time: 7 ms
+remote merged bytes read: 0.0 B
+local merged blocks fetched: 0
+corrupt merged block chunks: 0
+remote merged reqs duration: 0 ms
+remote merged blocks fetched: 0
+records read: 28
+local bytes read: 1362.0 B
+fetch wait time: 0 ms
+remote bytes read: 0.0 B
+merged fetch fallback count: 0
+local blocks read: 1
+remote merged chunks fetched: 0
+remote blocks read: 0
+data size: 1680.0 B
+local merged bytes read: 0.0 B
+number of partitions: 8
+remote reqs duration: 0 ms
+remote bytes read to disk: 0.0 B
+shuffle bytes written: 1362.0 B
+HashAggregate
+
+spill size: 0.0 B
+time in aggregation build total (min, med, max )
+2 ms (1 ms, 1 ms, 1 ms )
+peak memory total (min, med, max )
+32.5 MiB (16.2 MiB, 16.2 MiB, 16.2 MiB )
+number of output rows: 56
+number of sort fallback tasks: 0
+avg hash probes per key (min, med, max ):
+(1, 1, 1 )
+AQEShuffleRead
+
+number of partitions: 1
+partition data size: 1606.0 B
+number of coalesced partitions: 1
+Exchange
+
+shuffle records written: 28
+local merged chunks fetched: 0
+shuffle write time: 7 ms
+remote merged bytes read: 0.0 B
+local merged blocks fetched: 0
+corrupt merged block chunks: 0
+remote merged reqs duration: 0 ms
+remote merged blocks fetched: 0
+records read: 56
+local bytes read total (min, med, max )
+3.0 KiB (1511.0 B, 1511.0 B, 1511.0 B )
+fetch wait time total (min, med, max )
+0 ms (0 ms, 0 ms, 0 ms )
+remote bytes read: 0.0 B
+merged fetch fallback count: 0
+local blocks read: 2
+remote merged chunks fetched: 0
+remote blocks read: 0
+data size: 1680.0 B
+local merged bytes read: 0.0 B
+number of partitions: 8
+remote reqs duration: 0 ms
+remote bytes read to disk: 0.0 B
+shuffle bytes written: 1511.0 B
+HashAggregate
+
+spill size: 0.0 B
+time in aggregation build: 79 ms
+peak memory: 256.0 KiB
+number of output rows: 28
+number of sort fallback tasks: 0
+avg hash probes per key: 0
+
+Project
+
+
+BroadcastHashJoin
+
+number of output rows: 15,511
+Filter
+
+number of output rows: 15,511
+SortAggregate
+
+number of output rows: 15,511
+Sort
+
+sort time: 42 ms
+peak memory: 16.5 MiB
+spill size: 0.0 B
+AQEShuffleRead
+
+number of partitions: 1
+partition data size: 386.7 KiB
+number of coalesced partitions: 1
+Exchange
+
+shuffle records written: 15,511
+local merged chunks fetched: 0
+shuffle write time total (min, med, max )
+79 ms (19 ms, 19 ms, 39 ms )
+remote merged bytes read: 0.0 B
+local merged blocks fetched: 0
+corrupt merged block chunks: 0
+remote merged reqs duration: 0 ms
+remote merged blocks fetched: 0
+records read: 15,511
+local bytes read: 126.0 KiB
+fetch wait time: 0 ms
+remote bytes read: 244.1 KiB
+merged fetch fallback count: 0
+local blocks read: 1
+remote merged chunks fetched: 0
+remote blocks read: 2
+data size total (min, med, max )
+1885.5 KiB (598.4 KiB, 643.0 KiB, 644.1 KiB )
+local merged bytes read: 0.0 B
+number of partitions: 8
+remote reqs duration: 41 ms
+remote bytes read to disk: 0.0 B
+shuffle bytes written total (min, med, max )
+370.2 KiB (118.0 KiB, 126.0 KiB, 126.1 KiB )
+SortAggregate
+
+number of output rows: 15,511
+Sort
+
+sort time total (min, med, max )
+156 ms (38 ms, 59 ms, 59 ms )
+peak memory total (min, med, max )
+48.4 MiB (16.1 MiB, 16.1 MiB, 16.1 MiB )
+spill size total (min, med, max )
+0.0 B (0.0 B, 0.0 B, 0.0 B )
+Filter
+
+number of output rows: 15,808
+Scan json
+
+number of output rows: 15,808
+number of files read: 1
+metadata time: 6 ms
+size of files read: 11.7 MiB
+BroadcastExchange
+
+time to broadcast: 14 ms
+time to build: 96 ms
+time to collect: 5.0 s
+number of output rows: 200
+data size: 4.0 MiB
+Filter
+
+number of output rows: 200
+Scan json
+
+number of output rows: 200
+number of files read: 1
+metadata time: 6 ms
+size of files read: 29.2 KiB
+ Details
+

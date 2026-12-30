@@ -1,0 +1,63 @@
+{
+  "status": "READY_FOR_UI_CAPTURE",
+  "run_id": "b6d724f4862142b29db161888892e484",
+  "started_utc": "2026-12-30T01:59:08.280976+00:00",
+  "workload_completed_utc": "2026-12-30T01:59:30.061093+00:00",
+  "scenario": "New validation run; historical Jalon 1 input unavailable. Not a historical regression or benchmark.",
+  "generator_command": [
+    "python",
+    "/workspace/producer/producer.py",
+    "--mode",
+    "file",
+    "--n",
+    "50000",
+    "--seed",
+    "2026",
+    "--days",
+    "30",
+    "--restaurants",
+    "/workspace/data/restaurants.json",
+    "--output",
+    "results/part3-scheduler/b6d724f4862142b29db161888892e484/orders_history.jsonl"
+  ],
+  "input_events": 50000,
+  "generator_log": "50000 events written to results/part3-scheduler/b6d724f4862142b29db161888892e484/orders_history.jsonl\n  period: 2026-11-30T00:00:00Z -> 2026-12-30T00:00:00Z\n  by status: {'CREATED': 17106, 'PICKED_UP': 15827, 'DELIVERED': 15808, 'CANCELLED': 1259}\n  duplicates (order_id, status): 950\n  out-of-order events: 2371\n",
+  "isolated_root": "s3a://lake/validation/part3-scheduler/b6d724f4862142b29db161888892e484",
+  "application_id": "app-20261230015914-0004",
+  "spark_version": "3.5.3",
+  "master": "spark://spark-master:7077",
+  "ui_url": "http://localhost:4040",
+  "job_description": "P3 ORIGINAL - delivered dedup + restaurants join + CA city/category",
+  "job_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scheduler_stage_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "category_city_groups": 28,
+  "source_notebook_sha256": "7b6a34dc2fd6fca9ceaffb216bc3f202c92cc980d80dba68ae86951fd2fd844e",
+  "input_sha256": {
+    "orders_history.jsonl": "75b77084eaa9d2d0db6b8335bb08845089efb801365147f550322d7974791bda",
+    "restaurants.json": "e7e335ddf8182b75d0f4751224cbb3ac4b441198b593382d808e58d983cbda3b"
+  },
+  "streaming_started": false,
+  "historical_outputs_overwritten": false
+}

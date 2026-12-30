@@ -1,4 +1,139 @@
-# Passation Jalon 2 — fin de contribution après la phase 2
+# Passation Jalon 2 — livrables finaux consolidés
+
+## État actuel — Phase 5 terminée
+
+Suivi de revue P2 : vérification finale portable contre `ce22c36` et référence
+figée des ajouts, 47 faux positifs CRLF/LF éliminés ; **24 tests passent**.
+PDF reconstruit en dix pages ; complément P2-2 : véritable stage scheduler 13
+visible en page 5, job 5 / SQL 0, nouvelle validation batch isolée `b6d724f4…`.
+DAG et explain historiques conservés ; six stages terminés corroborés par
+Spark UI, API et event log. Ce run ne remplace pas les résultats Jalon 1.
+Soutenance : live obligatoire 4:00–6:00,
+driver préparé avant le passage, topic/sorties/checkpoints de démonstration
+isolés. Commandes de soutenance contrôlées statiquement ; aucune nouvelle
+exécution streaming ni reprise de 120 s. Seule la requête batch Partie 3 est
+réexécutée pour compléter la preuve manquante du scheduler.
+Résultats et limites : [vérification finale](verification-finale.md),
+`docs/final/p2-review/`. Les bilans initiaux ci-dessous restent historiques.
+
+**Rapport final français de 10 pages, couverture comprise**, regroupant les
+six parties et les dix figures de preuve. Livrables :
+[PDF](rapport-final.pdf), [source HTML/CSS éditable](rapport-final.html),
+[README](../README.md), [guide de soutenance de dix minutes](soutenance-10-min.md)
+et [matrice de conformité](verification-finale.md).
+
+La compilation et l'inspection des dix pages confirment la pagination, les
+captures lisibles et l'absence de débordement. Les valeurs balisées sont
+confrontées aux JSON réels ; les tableaux Jalon 1 et Gold sont rapprochés des
+preuves. Les liens locaux du PDF sont relatifs au dépôt et n'incluent plus de
+chemin absolu propre à la machine. Contrôles sous `docs/final/`.
+
+Les **15 tests unitaires existants passent** (3,627 s, journal conservé), sans
+nouvelle exécution des scénarios Spark ou de reprise de 120 s. Les **140 fichiers
+sources/preuves protégés au début de cette phase restent identiques** ; les
+rapports individuels Jalon 1 et Partie 5, leurs sources, l'implémentation et les
+captures originales sont conservés. Aucun volume/checkpoint n'est modifié.
+
+Les divergences de temps entre le vieux PDF Jalon 1 et la série JSON sont
+signalées : le rapport final cite les JSON conservés, sans inventer de nouvelle
+mesure. Fixtures Phase 3 et reprise Phase 4 sont séparées. Les limites historiques,
+le caractère contrôlé de l'interruption, l'état de déduplication non borné et les
+garanties propres aux sinks figurent dans le rapport et le guide.
+
+La soutenance reste à présenter par le binôme ; aucune publication Git n'est
+effectuée ici. Aucun AGENTS.md, commit, push, PR ni merge créé. Les sections
+ci-dessous conservent la passation historique des phases précédentes.
+
+## État historique — fin de Phase 4, 30 décembre 2026
+
+**PASS : reprise réelle, persistance et IDs entre processus qualifiés**, sur
+le pipeline Phase 3 inchangé et des chemins dédiés. Aucun test Phase 3 déjà
+réussi n'est relancé ; les preuves antérieures sont conservées.
+
+Run **8ae839c066b04ed9a76b13c2f622c680** : ingestion arrêtée **120,287 secondes**
+pendant que le producteur publie **2 400** nouveaux messages. Même checkpoint,
+même query ID après reprise. Offsets Spark p0/p1/p2 : **394/368/404 →
+1369/1355/1385** ; Silver **1 151 → 4 039** lignes. Réconciliation finale :
+**4 109** messages Kafka, **70** doublons métier, **4 039** événements uniques ;
+**zéro** perte/duplication involontaire. Gold **2 → 6** lignes, CA livré final
+**248 147,81 MAD**, **16** sliding et **64** sessions. Deux vrais processus
+producteurs avec même seed ont des IDs complets disjoints. Les seeds et le
+marqueur futur de finalisation sont explicitement enregistrés.
+
+Kafka et MinIO sont redémarrés sans retirer de volumes ; un driver neuf reprend
+les quatre checkpoints, avec les mêmes query IDs et zéro nouvelle entrée. Les
+hashes des quatre tables sont inchangés ; les **1 608** fichiers inventoriés
+avant redémarrage restent présents à la même taille. Cette vérification ne
+constitue pas un hash de tous les fichiers d'état ni une panne brutale simulée.
+
+Commandes consumer groups effectivement exécutées. Le groupe
+`phase4-observer-<UUID>` est un **observateur séparé**, committé une seule fois
+aux offsets initiaux pour illustrer son lag ; il n'est pas le groupe de commits
+Spark. La reprise Spark suit les journaux du checkpoint.
+
+Ajouts Phase 4 : `notebooks/validate_phase4.py`,
+`scripts/collect_phase4_evidence.py`, `scripts/capture_phase4_evidence.py`.
+Preuves : `notebooks/results/phase4/recovery-a/`, journaux runtime dans
+`notebooks/results/phase4/`, captures sous
+`docs/screenshots/phase4/8ae839c066b04ed9a76b13c2f622c680/`.
+Voir `jalon2-validation.md` pour les tableaux avant/après et
+`partie6-production-pipeline.md` pour les garanties et limites exactly-once.
+
+**Prêt pour Phase 5, sur demande uniquement** : les captures et résultats sont
+disponibles pour la synthèse du rapport de dix pages et la soutenance. Ne pas
+relancer les scripts avec les mêmes dossiers (création exclusive des preuves).
+Les sorties de qualification restent sous `lake/validation/phase4/<UUID>/` ;
+les destinations métier et checkpoints précédents ne sont pas modifiés.
+L'historique Jalon 1 reste absent. Crash brutal, rétention Kafka expirée,
+corruption, panne réseau durable, multi-driver MinIO et croissance longue de
+l'état de déduplication ne sont pas qualifiés. Aucun AGENTS.md, commit, push,
+PR, merge ou consolidation Phase 5 effectué.
+
+## État historique — fin de Phase 3
+
+Reprise depuis le merge Partie 5 **`ce22c36`**, branche
+`feature/jalon2-part6-production-pipeline`. **Phase 3 / Partie 6 implémentée et
+validée**, sans commit/push/PR/merge. Les sections Partie 5 ci-dessous sont
+conservées comme passation historique ; leurs mentions « non implémentée »
+décrivent la fin de Phase 2 et sont remplacées par ce nouvel état.
+
+- `notebooks/part6_pipeline.py` : Kafka avec schéma explicite, nettoyage,
+  watermark dix minutes, API exacte `dropDuplicates(["order_id", "status"])`,
+  enrichissement restaurants, distances, Silver Parquet ville/date ; trois
+  lecteurs Silver indépendants pour tumbling dix minutes vers Gold Delta,
+  sliding dix minutes/pas cinq minutes et sessions livreur gap cinq minutes.
+- Checkpoints stables `part6_silver`, `part6_tumbling_gold`, `part6_sliding`,
+  `part6_sessions` sous `s3a://lake/checkpoints/jalon2/`, distincts de Partie 5.
+- `producer/production_producer.py` : UUID par lancement, mêmes IDs pour un
+  cycle et ses doublons ; producteur original/default/file inchangé.
+- `notebooks/validate_part6.py` : fixtures déterministes, chemins/topics uniques,
+  Silver et les trois fenêtres réellement exécutés, batch Delta et historique.
+- `docs/partie6-production-pipeline.md` : commandes, définitions, décisions,
+  garanties et limite d'état non borné de la déduplication exigée.
+
+Run **b81e61c7f130489fb4ed32140de983cd : PASS**, sortie 0, deux workers.
+**11** événements uniques Silver initiaux (21 entrants, 8 invalides, 2 doublons),
+**3** lignes Gold / **230 MAD** livrés, **7** fenêtres sliding, **3** sessions.
+Un événement tardif rejeté, un événement dans le watermark accepté ; Silver
+final **13** lignes. Quatre checkpoints durables vérifiés. **15 tests Python
+passent**. Résultats et logs réels : `notebooks/results/part6/attempt1/`,
+`notebooks/results/part6/runtime-attempt1.txt`. Détail : `jalon2-validation.md`.
+
+Le référentiel canonique, absent au contrôle, est maintenant copié dans MinIO à
+`lake/bronze/reference/restaurants.json`. Les tests utilisent leur propre copie
+isolée à deux restaurants. Les chemins métier Silver/Gold restent disponibles
+pour une première exécution ; les résultats de qualification sont isolés. Aucun
+volume/checkpoint supprimé. Les 25 fichiers protégés Jalon 1 et les preuves
+Partie 5 sont conservés ; données historiques Jalon 1 toujours absentes.
+
+**Prochaine étape : Phase 4 uniquement, sur demande.** Aucun blocage local
+observé. Qualifier l'arrêt/reprise avec production pendant deux minutes et les
+offsets/comptages, puis comparer aux consumer groups Kafka. Cette démonstration
+et l'affirmation d'exactly-once après panne restent ouvertes. La consolidation
+du rapport de dix pages appartient à la Phase 5. Ne pas réutiliser un checkpoint
+Partie 5 pour un plan Partie 6 ; ne supprimer aucun checkpoint ni volume.
+
+## Passation historique — fin de Phase 2
 
 État au 29 décembre 2026 : phases 0 et 1 approuvées ; **phase 2 / Partie 5
 réalisée et validée**. Les phases 3–5 reviennent au prochain contributeur.

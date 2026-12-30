@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "scope": "P2-2 scheduler evidence only",
+  "checked_utc": "2026-12-30T02:05:50.529252+00:00",
+  "run_id": "b6d724f4862142b29db161888892e484",
+  "application_id": "app-20261230015914-0004",
+  "new_generated_input_run": true,
+  "input_events": 50000,
+  "delivered_events": 15808,
+  "unique_delivered_orders": 15511,
+  "category_city_groups": 28,
+  "result_matches_independent_input_oracle": true,
+  "exact_original_notebook_ast_assignments": 4,
+  "sql_execution_id": 0,
+  "jobs_succeeded": 6,
+  "scheduler_stages_completed": [
+    0,
+    1,
+    3,
+    6,
+    9,
+    13
+  ],
+  "scheduler_stage_entries_skipped": [
+    2,
+    4,
+    5,
+    7,
+    8,
+    10,
+    11,
+    12
+  ],
+  "job_5_stage_ids": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "event_log_links_jobs_to_sql_execution_and_group": true,
+  "event_log_finalized": true,
+  "native_ui_capture_hashes_match": true,
+  "ui_dom_css_modified": false,
+  "pdf_pages_including_cover": 10,
+  "pdf_images": 12,
+  "figures": 10,
+  "bound_facts": 30,
+  "portable_pdf_links": 25,
+  "layout_overflow": false,
+  "pdf_repaired": false,
+  "pdf_pages_rendered": 10,
+  "visually_inspected_pages": [
+    1,
+    4,
+    5
+  ],
+  "pdf_sha256": "67b3c84318adb3ab8cafabfa8f28b8327383fd4a9be6883ffc9225de3815936b",
+  "source_html_sha256": "a1c1280fd9706fcad7fbe21314afb7cc204bcd9acbf01921abf2c0619f08e348",
+  "original_140_protected_artifacts_byte_identical": true,
+  "streaming_or_recovery_repeated": false,
+  "existing_checkpoints_modified": false,
+  "driver_stopped_cleanly": true,
+  "first_attempt": {
+    "run_id": "a32480491da54715849c947f93e96538",
+    "status": "FAILED_HARNESS_AFTER_QUERY",
+    "error": "AttributeError: 'SparkContext' object has no attribute 'clearJobGroup'",
+    "artifacts_preserved": true
+  },
+  "evidence_paths": {
+    "runtime": "notebooks/results/part3-scheduler/b6d724f4862142b29db161888892e484",
+    "screenshots": "docs/screenshots/part3-scheduler/b6d724f4862142b29db161888892e484"
+  },
+  "remaining_limitations": [
+    "Historical Jalon 1 lake input unavailable; this is a new validation, not a historical regression or new benchmark."
+  ],
+  "portable_final_verifier": "PASS",
+  "git_publication": "NOT_PERFORMED",
+  "portable_verifier_exit_code": 0,
+  "markdown_links_checked": 56,
+  "script_targets_syntax_checked": 11,
+  "documented_cli_option_checks": 19,
+  "final_checked_utc": "2026-12-30T02:06:44.992230+00:00",
+  "final_event_log_sha256": {
+    "app-20261230015914-0004": "62cefc5e49f1acb612215d2b8e1d13f01dd6a739e9fe1db4cab967db6bae10d3"
+  },
+  "harness_sha256": {
+    "notebooks/validate_part3_scheduler.py": "a7de753f7a7df7ee0486360f98cabd1a78f6d6817539240359c820c46554929b",
+    "scripts/capture_part3_scheduler.py": "e307c51c253d35c3bb88cd35a9911a3ca620edadafd8cd5bd017633d397f3be8"
+  }
+}

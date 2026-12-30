@@ -1,0 +1,24 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><style>body{font:15px Arial,sans-serif;margin:28px;color:#17242e}h1{font-size:25px}h2{font-size:19px}pre{font:12px Consolas,monospace;line-height:1.45;background:#f1f4f6;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;margin:16px 0;font-size:13px}th,td{padding:8px;border:1px solid #bac6ce;text-align:left}th{background:#e7eef3}p{line-height:1.5}.source{color:#435866}</style><h1>Interruption réelle et rattrapage du checkpoint</h1><p class='source'>Run 8ae839c066b04ed9a76b13c2f622c680<br>Sources : validation.json / stopped-before.json / caught-up.json / final.json</p><p>Capture navigateur d'une vue des preuves réellement enregistrées. Les sorties de commandes sont reproduites telles quelles ; aucune interface d'exploitation n'est simulée.</p><pre>{
+  &quot;stop_requested_utc&quot;: &quot;2026-12-30T00:33:34.915881+00:00&quot;,
+  &quot;stopped_utc&quot;: &quot;2026-12-30T00:33:34.957059+00:00&quot;,
+  &quot;restart_requested_utc&quot;: &quot;2026-12-30T00:35:35.240823+00:00&quot;,
+  &quot;inactive_seconds_before_restart_request&quot;: 120.28703689500003,
+  &quot;restart_started_utc&quot;: &quot;2026-12-30T00:35:35.492060+00:00&quot;,
+  &quot;paused_kafka_end_offsets&quot;: {
+    &quot;0&quot;: 1246,
+    &quot;1&quot;: 1232,
+    &quot;2&quot;: 1232
+  },
+  &quot;checkpoint_unchanged_while_stopped&quot;: true,
+  &quot;producer_alive_entire_interval&quot;: true,
+  &quot;new_kafka_records_during_pause&quot;: 2400,
+  &quot;same_query_id&quot;: &quot;afa48fdf-6452-4673-805d-9c531ae428da&quot;,
+  &quot;new_run_id&quot;: &quot;a334ebe7-2c53-43c7-84cf-514f0d0b73f0&quot;
+}</pre><table><thead><tr><th>étape</th><th>UTC</th><th>Kafka fins exclusives p0/p1/p2</th><th>Spark offsets committés p0/p1/p2</th><th>batch</th><th>Silver</th><th>Gold</th></tr></thead><tbody><tr><td>stopped-before</td><td>2026-12-30T00:33:35.182879+00:00</td><td>444/410/456</td><td>394/368/404</td><td>12</td><td>1151</td><td>2</td></tr><tr><td>caught-up</td><td>2026-12-30T00:35:42.842255+00:00</td><td>1294/1289/1281</td><td>1277/1262/1271</td><td>14</td><td>3741</td><td>2</td></tr><tr><td>after-catchup</td><td>2026-12-30T00:36:26.514681+00:00</td><td>1369/1355/1384</td><td>1369/1355/1384</td><td>19</td><td>4038</td><td>2</td></tr><tr><td>final</td><td>2026-12-30T00:37:06.375941+00:00</td><td>1369/1355/1385</td><td>1369/1355/1385</td><td>21</td><td>4039</td><td>6</td></tr></tbody></table><pre>{
+  &quot;kafka_rows&quot;: 4109,
+  &quot;unique_valid_events&quot;: 4039,
+  &quot;business_duplicates&quot;: 70,
+  &quot;silver_rows&quot;: 4039,
+  &quot;unintended_missing_events&quot;: 0,
+  &quot;unintended_duplicate_events&quot;: 0
+}</pre></html>

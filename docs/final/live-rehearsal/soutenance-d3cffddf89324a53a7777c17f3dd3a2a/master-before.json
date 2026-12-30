@@ -1,0 +1,128 @@
+{
+  "url": "spark://spark-master:7077",
+  "workers": [
+    {
+      "id": "worker-20261230001630-172.24.0.6-34135",
+      "host": "172.24.0.6",
+      "port": 34135,
+      "webuiaddress": "http://172.24.0.6:8082",
+      "cores": 2,
+      "coresused": 0,
+      "coresfree": 2,
+      "memory": 2048,
+      "memoryused": 0,
+      "memoryfree": 2048,
+      "resources": {},
+      "resourcesused": {},
+      "resourcesfree": {},
+      "state": "ALIVE",
+      "lastheartbeat": 1798596559165
+    },
+    {
+      "id": "worker-20261230001630-172.24.0.5-38259",
+      "host": "172.24.0.5",
+      "port": 38259,
+      "webuiaddress": "http://172.24.0.5:8081",
+      "cores": 2,
+      "coresused": 0,
+      "coresfree": 2,
+      "memory": 2048,
+      "memoryused": 0,
+      "memoryfree": 2048,
+      "resources": {},
+      "resourcesused": {},
+      "resourcesfree": {},
+      "state": "ALIVE",
+      "lastheartbeat": 1798596559170
+    }
+  ],
+  "aliveworkers": 2,
+  "cores": 4,
+  "coresused": 0,
+  "memory": 4096,
+  "memoryused": 0,
+  "resources": [
+    {},
+    {}
+  ],
+  "resourcesused": [
+    {},
+    {}
+  ],
+  "activeapps": [],
+  "completedapps": [
+    {
+      "id": "app-20261230002202-0000",
+      "starttime": 1798590122361,
+      "name": "FastFood-Partie6-validation",
+      "cores": 4,
+      "user": "spark",
+      "memoryperexecutor": 1536,
+      "memoryperslave": 1536,
+      "resourcesperexecutor": [],
+      "resourcesperslave": [],
+      "submitdate": "Wed Dec 30 00:22:02 UTC 2026",
+      "state": "FINISHED",
+      "duration": 83873
+    },
+    {
+      "id": "app-20261230003202-0001",
+      "starttime": 1798590722142,
+      "name": "FastFood-Phase4-recovery",
+      "cores": 4,
+      "user": "spark",
+      "memoryperexecutor": 1536,
+      "memoryperslave": 1536,
+      "resourcesperexecutor": [],
+      "resourcesperslave": [],
+      "submitdate": "Wed Dec 30 00:32:02 UTC 2026",
+      "state": "FINISHED",
+      "duration": 322755
+    },
+    {
+      "id": "app-20261230003812-0002",
+      "starttime": 1798591092383,
+      "name": "FastFood-Phase4-persistence-fresh-driver",
+      "cores": 4,
+      "user": "spark",
+      "memoryperexecutor": 1536,
+      "memoryperslave": 1536,
+      "resourcesperexecutor": [],
+      "resourcesperslave": [],
+      "submitdate": "Wed Dec 30 00:38:12 UTC 2026",
+      "state": "FINISHED",
+      "duration": 47549
+    },
+    {
+      "id": "app-20261230015839-0003",
+      "starttime": 1798595919325,
+      "name": "FastFood-P3-Scheduler-a32480491da54715849c947f93e96538",
+      "cores": 4,
+      "user": "spark",
+      "memoryperexecutor": 1536,
+      "memoryperslave": 1536,
+      "resourcesperexecutor": [],
+      "resourcesperslave": [],
+      "submitdate": "Wed Dec 30 01:58:39 UTC 2026",
+      "state": "FINISHED",
+      "duration": 16107
+    },
+    {
+      "id": "app-20261230015914-0004",
+      "starttime": 1798595954015,
+      "name": "FastFood-P3-Scheduler-b6d724f4862142b29db161888892e484",
+      "cores": 4,
+      "user": "spark",
+      "memoryperexecutor": 1536,
+      "memoryperslave": 1536,
+      "resourcesperexecutor": [],
+      "resourcesperslave": [],
+      "submitdate": "Wed Dec 30 01:59:14 UTC 2026",
+      "state": "FINISHED",
+      "duration": 142387
+    }
+  ],
+  "activedrivers": [],
+  "completeddrivers": [],
+  "status": "ALIVE"
+}

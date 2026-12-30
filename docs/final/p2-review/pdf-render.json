@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "pages": 10,
+  "is_repaired": false,
+  "affected_pages": [
+    3,
+    4,
+    5
+  ],
+  "rendered_pages": [
+    "docs\\final\\pdf-render\\page-01.png",
+    "docs\\final\\pdf-render\\page-02.png",
+    "docs\\final\\pdf-render\\page-03.png",
+    "docs\\final\\pdf-render\\page-04.png",
+    "docs\\final\\pdf-render\\page-05.png",
+    "docs\\final\\pdf-render\\page-06.png",
+    "docs\\final\\pdf-render\\page-07.png",
+    "docs\\final\\pdf-render\\page-08.png",
+    "docs\\final\\pdf-render\\page-09.png",
+    "docs\\final\\pdf-render\\page-10.png"
+  ],
+  "original_p3_screenshot_sha256": "a2cdf0954103b8ebac512f89276a2cabbdab856ad441d5653ea27421d47e325f",
+  "pdf_sha256": "b194c295fd8b415f39897dbce6ddd7dbd99c6a66944e56bf4437c99b7fbb8b3d"
+}

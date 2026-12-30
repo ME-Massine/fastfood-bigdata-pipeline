@@ -1,0 +1,41 @@
+{
+  "run_id": "8ae839c066b04ed9a76b13c2f622c680",
+  "artifacts": {
+    "docs/screenshots/phase4/8ae839c066b04ed9a76b13c2f622c680/additional/lake-layers-listing.html": "ec612281f7d588d64ff99c6b5f8edcf6e09fbc2d7096b127015802eb8e629f72",
+    "docs/screenshots/phase4/8ae839c066b04ed9a76b13c2f622c680/additional/lake-layers-listing.png": "b56658b17020bfc995da2d5ec46ff47094075fc15934b1cb1586262dadacc937"
+  },
+  "sources": {
+    "notebooks/results/phase4/recovery-a/after-catchup.json": "27b69ca5cd32964868db52e7c7c248b13817d91abc748525165159f7990637f6",
+    "notebooks/results/phase4/recovery-a/caught-up.json": "6a1abb1afc067cde821ff8f0086274a6349fed08d2732dc6141f34feb4ffdf10",
+    "notebooks/results/phase4/recovery-a/checkpoints-listing.txt": "32f6ad3c9c9dc242a41a169eae1b4941a420fda0a2b6bba4124e37dcdfde7932",
+    "notebooks/results/phase4/recovery-a/consumer-groups-during-pause.txt": "8ed34b7cacf4a0df59a34ee5594978901bbc532b0971ea50b38a3f3758a9f47f",
+    "notebooks/results/phase4/recovery-a/consumer-groups.txt": "43dc8838c01280b85110e59d71f0f86db08c54b395b666cbd32a228e073df368",
+    "notebooks/results/phase4/recovery-a/delta-history.json": "e11011dff04594870efb80e4e7357bbf1562b73d1f91ebea472b24dc19bbf043",
+    "notebooks/results/phase4/recovery-a/durable-before-restart.json": "690a15da437ab68253c6e226b20d1b32adf4acb6c31a8d54b676496b189582a9",
+    "notebooks/results/phase4/recovery-a/explicit-fixtures.json": "6da930f086642e8fb14f8fcb85ee8f23c368c278b0822ea9a7e8b3cff81e1b9f",
+    "notebooks/results/phase4/recovery-a/final.json": "596f39904ef21a0526a0e827b7a7939263aa8e0d050daec597f39120063931e1",
+    "notebooks/results/phase4/recovery-a/gold-listing.txt": "47de7966f70579d5742d0feed0696cadb120682f4c7be100506c960071fc522e",
+    "notebooks/results/phase4/recovery-a/gold-rows.json": "f9accaca2f0a7b291c7d0034f6307f42179053efd4e01ceba6b9e0fe04f69e23",
+    "notebooks/results/phase4/recovery-a/infra-restart.txt": "587b9b37e81cd1dd3ebfbbf2a26a18843ce926cdc188a01dac851c1321cf4dc1",
+    "notebooks/results/phase4/recovery-a/interruption-samples.json": "b69c7f30e20f5ca429903faf3b8b4533f4dd3cf1c657d6b9c34a762d083e59fd",
+    "notebooks/results/phase4/recovery-a/kafka-before-clock.jsonl": "22fb1d5dbf512ef79eae6d92bce074b03dd78c1f46e2a8853b2a3dc38310289e",
+    "notebooks/results/phase4/recovery-a/kafka-final.jsonl": "5eb06c40459a6ba4927916cbeb4d46a6b3d1dc68f984bcccc8cc003782c02d5c",
+    "notebooks/results/phase4/recovery-a/lake-listing.txt": "c30bf3ed1da1e6e0468b093b7698a0aa48775d926c8146cd8918290e137f9dd4",
+    "notebooks/results/phase4/recovery-a/live-before-stop.json": "b7b619063ea9395e6776f25d243a830c20df85d70b351cc5f6326926095027b6",
+    "notebooks/results/phase4/recovery-a/observer-commit.json": "8cf7c98d643e5113b58eb08b87422e27e679d93f50f1cc00d7d0410b8f10a68d",
+    "notebooks/results/phase4/recovery-a/offset-reconciliation.json": "65b64761e9084e31ea7361e96c1d24b929b05756fdc88ddf795690c66bfe4571",
+    "notebooks/results/phase4/recovery-a/persistence-history.json": "e11011dff04594870efb80e4e7357bbf1562b73d1f91ebea472b24dc19bbf043",
+    "notebooks/results/phase4/recovery-a/persistence.json": "562edca2eee151c6a5f65141e04eee577b427e7670392f9e2e874fbc18389f21",
+    "notebooks/results/phase4/recovery-a/producer-first.txt": "256d746105a92bfbbfd53e780472f2f9837a7a7838cfc36ba6a3b4603618c387",
+    "notebooks/results/phase4/recovery-a/producer-publication-audit.json": "7105ef4968064fa659671e587f544ee11c2629a80a849004824ba1559e2b00b5",
+    "notebooks/results/phase4/recovery-a/producer-restart.json": "773a8ccddd17b5ca6f4d12325d9ee6c1bc3b767caa69e972a896d93eb631552a",
+    "notebooks/results/phase4/recovery-a/producer-restarted.txt": "c36c4ae8c3f9171e0180343ed98b526df805ccd6a30231494e8dff3d91e743b1",
+    "notebooks/results/phase4/recovery-a/query-progress.json": "ab9a94f6c18dad1f4f40836d60cb35e1ce070822c7cfd7c3fd0ca0fe49138a47",
+    "notebooks/results/phase4/recovery-a/sessions-rows.json": "bf30f5de33e485625e10d5bf2d647d6d92f9dd6a81eb57475134c0c5c1c2cfd6",
+    "notebooks/results/phase4/recovery-a/silver-listing.txt": "90a44f79559385b99184f3920412a69a706bce1bc7b0365874af80fff8df0a1d",
+    "notebooks/results/phase4/recovery-a/sliding-rows.json": "0364ce2dbfe4c6b4eca73cd2589c7834c8d1a8b64cac2439632e43b4c9208545",
+    "notebooks/results/phase4/recovery-a/stopped-before.json": "12cdd90a6edccc59a969096f040d6f097ec33b14578f48ec7255e2f01b2aef04",
+    "notebooks/results/phase4/recovery-a/validation.json": "8fa28474b8066d664d18b2fb6f2de3a4fe64d9ca9d5f167760174c7bce302cc3",
+    "notebooks/results/phase4/runtime-recovery-a.txt": "df03d1c0e9f0beb630d7613e2426da92abeb992a158ef835445f1dfee3f336fc"
+  }
+}
