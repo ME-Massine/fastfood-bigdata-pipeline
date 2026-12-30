@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "phase": 5,
+  "finished_utc": "2026-12-30T02:06:44.992230+00:00",
+  "deliverables": {
+    "report_pdf": "docs/rapport-final.pdf",
+    "editable_source": "docs/rapport-final.html",
+    "readme": "README.md",
+    "defense_guide": "docs/soutenance-10-min.md",
+    "requirement_matrix": "docs/verification-finale.md"
+  },
+  "pdf_pages_including_cover": 10,
+  "required_figures": 10,
+  "bound_facts_checked": 30,
+  "portable_pdf_links": 25,
+  "markdown_links_checked": 56,
+  "cli_option_checks": 19,
+  "unit_tests_passed": 24,
+  "unit_tests_seconds": 14.453,
+  "preserved_input_files": 140,
+  "independent_pdf_render_inspected": true,
+  "runtime_tests_repeated": false,
+  "pipeline_functionality_changed": false,
+  "pdf_sha256": "67b3c84318adb3ab8cafabfa8f28b8327383fd4a9be6883ffc9225de3815936b",
+  "remaining_limitations": [
+    "Historical Jalon 1 lake unavailable for regression",
+    "Controlled interruption, not abrupt crash",
+    "Unbounded required deduplication state",
+    "Exactly-once conditional on source/checkpoint/sink",
+    "Part 3 scheduler evidence uses a newly generated isolated validation, not the unavailable historical lake input or new benchmark.",
+    "Short live rehearsal passed on a warm cluster; cold-start timing and Gold window finalization were not requalified."
+  ],
+  "git_publication": "NOT_PERFORMED",
+  "initial_delivery": {
+    "finished_utc": "2026-12-30T01:30:12.341623+00:00",
+    "unit_tests_passed": 15,
+    "unit_tests_seconds": 3.627,
+    "pdf_sha256": "40807f1799deb5730eaa00cf3fa3dfc9c18d36c296ab659786309df6cff20f0a",
+    "markdown_links_checked": 46,
+    "cli_option_checks": 19
+  },
+  "p2_review": "docs/final/p2-review/validation.json",
+  "portable_lf_crlf_full_verification": "PASS",
+  "legacy_false_positives_eliminated": 47,
+  "live_defense_commands_runtime_executed": true,
+  "p2_2_scheduler_completion": "docs/final/p2-2-scheduler/validation.json",
+  "p2_2_scheduler_evidence_status": "PASS",
+  "part3_isolated_batch_validation_executed": true,
+  "live_rehearsal": "docs/final/live-rehearsal/summary.json"
+}

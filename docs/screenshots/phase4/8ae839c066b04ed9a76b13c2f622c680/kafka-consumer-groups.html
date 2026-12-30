@@ -1,0 +1,21 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><style>body{font:15px Arial,sans-serif;margin:28px;color:#17242e}h1{font-size:25px}h2{font-size:19px}pre{font:12px Consolas,monospace;line-height:1.45;background:#f1f4f6;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;margin:16px 0;font-size:13px}th,td{padding:8px;border:1px solid #bac6ce;text-align:left}th{background:#e7eef3}p{line-height:1.5}.source{color:#435866}</style><h1>Kafka consumer groups — offsets du groupe d&#x27;observation</h1><p class='source'>Run 8ae839c066b04ed9a76b13c2f622c680<br>Sources : consumer-groups.txt / observer-commit.json</p><p>Capture navigateur d'une vue des preuves réellement enregistrées. Les sorties de commandes sont reproduites telles quelles ; aucune interface d'exploitation n'est simulée.</p><p>Ce groupe est un observateur séparé. Ses commits ne sont pas les offsets Spark.</p><pre>UTC 2026-12-30T00:40:08.407947+00:00
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --group phase4-observer-8ae839c066b04ed9a76b13c2f622c680 --describe
+
+Consumer group &#x27;phase4-observer-8ae839c066b04ed9a76b13c2f622c680&#x27; has no active members.
+
+GROUP                                            TOPIC                                   PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 0          394             1369            975             -               -               -
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 1          368             1355            987             -               -               -
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 2          404             1385            981             -               -               -
+EXIT 0
+UTC 2026-12-30T00:40:10.470963+00:00
+$ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --all-groups --describe
+
+Consumer group &#x27;phase4-observer-8ae839c066b04ed9a76b13c2f622c680&#x27; has no active members.
+
+GROUP                                            TOPIC                                   PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 0          394             1369            975             -               -               -
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 1          368             1355            987             -               -               -
+phase4-observer-8ae839c066b04ed9a76b13c2f622c680 phase4-8ae839c066b04ed9a76b13c2f622c680 2          404             1385            981             -               -               -
+EXIT 0
+</pre></html>

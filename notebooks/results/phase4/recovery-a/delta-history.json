@@ -1,0 +1,418 @@
+[
+  {
+    "version": 0,
+    "timestamp": "2026-12-30 00:32:42",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "0",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": null,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 1,
+    "timestamp": "2026-12-30 00:33:02",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "1",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 0,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 2,
+    "timestamp": "2026-12-30 00:33:12",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "2",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 1,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "2",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "2",
+      "numOutputBytes": "5331"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 3,
+    "timestamp": "2026-12-30 00:33:19",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "3",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 2,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 4,
+    "timestamp": "2026-12-30 00:33:29",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "4",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 3,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 5,
+    "timestamp": "2026-12-30 00:33:37",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "5",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 4,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 6,
+    "timestamp": "2026-12-30 00:33:41",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "6",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 5,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 7,
+    "timestamp": "2026-12-30 00:33:44",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "7",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 6,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 8,
+    "timestamp": "2026-12-30 00:35:46",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "8",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 7,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 9,
+    "timestamp": "2026-12-30 00:35:51",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "9",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 8,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 10,
+    "timestamp": "2026-12-30 00:35:55",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "10",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 9,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 11,
+    "timestamp": "2026-12-30 00:36:03",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "11",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 10,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 12,
+    "timestamp": "2026-12-30 00:36:07",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "12",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 11,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 13,
+    "timestamp": "2026-12-30 00:36:12",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "13",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 12,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 14,
+    "timestamp": "2026-12-30 00:36:47",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "14",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 13,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "0",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "0",
+      "numOutputBytes": "880"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  },
+  {
+    "version": 15,
+    "timestamp": "2026-12-30 00:36:52",
+    "userId": null,
+    "userName": null,
+    "operation": "STREAMING UPDATE",
+    "operationParameters": {
+      "epochId": "15",
+      "outputMode": "Append",
+      "queryId": "62f67c47-3d64-4890-8496-33ec207d275c"
+    },
+    "job": null,
+    "notebook": null,
+    "clusterId": null,
+    "readVersion": 14,
+    "isolationLevel": "Serializable",
+    "isBlindAppend": true,
+    "operationMetrics": {
+      "numOutputRows": "4",
+      "numRemovedFiles": "0",
+      "numAddedFiles": "3",
+      "numOutputBytes": "7570"
+    },
+    "userMetadata": null,
+    "engineInfo": "Apache-Spark/3.5.3 Delta-Lake/3.3.0"
+  }
+]

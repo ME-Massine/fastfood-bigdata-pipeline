@@ -1,0 +1,5 @@
+50000 events written to results/part3-scheduler/b6d724f4862142b29db161888892e484/orders_history.jsonl
+  period: 2026-11-30T00:00:00Z -> 2026-12-30T00:00:00Z
+  by status: {'CREATED': 17106, 'PICKED_UP': 15827, 'DELIVERED': 15808, 'CANCELLED': 1259}
+  duplicates (order_id, status): 950
+  out-of-order events: 2371

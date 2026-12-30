@@ -1,0 +1,16 @@
+{
+  "python_blocks_parsed": 2,
+  "production_api_calls_checked": [
+    "get_streaming_spark",
+    "restaurant_reference",
+    "stop_queries",
+    "start_silver",
+    "start_kpis",
+    "get_streaming_spark",
+    "inspect_gold"
+  ],
+  "schedule_seconds": 600,
+  "streaming_executed": false,
+  "status": "PASS",
+  "scope": "Static checks of the corrected guide; actual runtime results are in summary.json."
+}

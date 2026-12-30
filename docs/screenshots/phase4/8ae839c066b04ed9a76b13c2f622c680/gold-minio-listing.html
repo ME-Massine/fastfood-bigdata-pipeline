@@ -1,0 +1,66 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><style>body{font:15px Arial,sans-serif;margin:28px;color:#17242e}h1{font-size:25px}h2{font-size:19px}pre{font:12px Consolas,monospace;line-height:1.45;background:#f1f4f6;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;margin:16px 0;font-size:13px}th,td{padding:8px;border:1px solid #bac6ce;text-align:left}th{background:#e7eef3}p{line-height:1.5}.source{color:#435866}</style><h1>Gold Delta — fichiers et journal transactionnel</h1><p class='source'>Run 8ae839c066b04ed9a76b13c2f622c680<br>Sources : gold-listing.txt</p><p>Capture navigateur d'une vue des preuves réellement enregistrées. Les sorties de commandes sont reproduites telles quelles ; aucune interface d'exploitation n'est simulée.</p><pre>UTC 2026-12-30T00:40:14.144251+00:00
+$ docker compose run --rm mc ls --recursive local/lake/validation/phase4/8ae839c066b04ed9a76b13c2f622c680/gold/kpi_city_10min/
+ Container minio Running 
+ Container minio Waiting 
+ Container minio Healthy 
+ Container fastfood-bigdata-pipeline-mc-run-ccc9f1334bef Creating 
+ Container fastfood-bigdata-pipeline-mc-run-ccc9f1334bef Created 
+[2026-12-30 00:32:46 UTC] 1.1KiB STANDARD _delta_log/00000000000000000000.crc
+[2026-12-30 00:32:42 UTC] 1.4KiB STANDARD _delta_log/00000000000000000000.json
+[2026-12-30 00:33:02 UTC] 1.1KiB STANDARD _delta_log/00000000000000000001.crc
+[2026-12-30 00:33:02 UTC]   553B STANDARD _delta_log/00000000000000000001.json
+[2026-12-30 00:33:12 UTC] 2.5KiB STANDARD _delta_log/00000000000000000002.crc
+[2026-12-30 00:33:12 UTC] 2.0KiB STANDARD _delta_log/00000000000000000002.json
+[2026-12-30 00:33:20 UTC] 2.5KiB STANDARD _delta_log/00000000000000000003.crc
+[2026-12-30 00:33:19 UTC]   553B STANDARD _delta_log/00000000000000000003.json
+[2026-12-30 00:33:29 UTC] 2.5KiB STANDARD _delta_log/00000000000000000004.crc
+[2026-12-30 00:33:29 UTC]   553B STANDARD _delta_log/00000000000000000004.json
+[2026-12-30 00:33:37 UTC] 2.5KiB STANDARD _delta_log/00000000000000000005.crc
+[2026-12-30 00:33:37 UTC]   553B STANDARD _delta_log/00000000000000000005.json
+[2026-12-30 00:33:41 UTC] 2.5KiB STANDARD _delta_log/00000000000000000006.crc
+[2026-12-30 00:33:41 UTC]   553B STANDARD _delta_log/00000000000000000006.json
+[2026-12-30 00:33:44 UTC] 2.5KiB STANDARD _delta_log/00000000000000000007.crc
+[2026-12-30 00:33:44 UTC]   553B STANDARD _delta_log/00000000000000000007.json
+[2026-12-30 00:35:46 UTC] 2.5KiB STANDARD _delta_log/00000000000000000008.crc
+[2026-12-30 00:35:46 UTC]   553B STANDARD _delta_log/00000000000000000008.json
+[2026-12-30 00:35:51 UTC] 2.5KiB STANDARD _delta_log/00000000000000000009.crc
+[2026-12-30 00:35:51 UTC]   553B STANDARD _delta_log/00000000000000000009.json
+[2026-12-30 00:35:59 UTC]  19KiB STANDARD _delta_log/00000000000000000010.checkpoint.parquet
+[2026-12-30 00:35:57 UTC] 2.5KiB STANDARD _delta_log/00000000000000000010.crc
+[2026-12-30 00:35:55 UTC]   555B STANDARD _delta_log/00000000000000000010.json
+[2026-12-30 00:36:03 UTC] 2.5KiB STANDARD _delta_log/00000000000000000011.crc
+[2026-12-30 00:36:03 UTC]   556B STANDARD _delta_log/00000000000000000011.json
+[2026-12-30 00:36:07 UTC] 2.5KiB STANDARD _delta_log/00000000000000000012.crc
+[2026-12-30 00:36:07 UTC]   556B STANDARD _delta_log/00000000000000000012.json
+[2026-12-30 00:36:12 UTC] 2.5KiB STANDARD _delta_log/00000000000000000013.crc
+[2026-12-30 00:36:12 UTC]   556B STANDARD _delta_log/00000000000000000013.json
+[2026-12-30 00:36:47 UTC] 2.5KiB STANDARD _delta_log/00000000000000000014.crc
+[2026-12-30 00:36:47 UTC]   556B STANDARD _delta_log/00000000000000000014.json
+[2026-12-30 00:36:52 UTC] 4.8KiB STANDARD _delta_log/00000000000000000015.crc
+[2026-12-30 00:36:52 UTC] 2.8KiB STANDARD _delta_log/00000000000000000015.json
+[2026-12-30 00:32:42 UTC]     0B STANDARD _delta_log/_commits/
+[2026-12-30 00:35:59 UTC] 4.7KiB STANDARD _delta_log/_last_checkpoint
+[2026-12-30 00:35:45 UTC]   880B STANDARD part-00000-0e1447ad-4fca-478e-96c3-6a8ecf49dd1c-c000.snappy.parquet
+[2026-12-30 00:33:19 UTC]   880B STANDARD part-00000-18ba1683-f3d7-4742-b896-86c9833b2658-c000.snappy.parquet
+[2026-12-30 00:36:46 UTC]   880B STANDARD part-00000-2989f4ad-12e2-4ec3-8896-0e8fc3ca776b-c000.snappy.parquet
+[2026-12-30 00:35:54 UTC]   880B STANDARD part-00000-2f9ae899-97e3-472d-bcc1-626bb8b1b6a9-c000.snappy.parquet
+[2026-12-30 00:33:44 UTC]   880B STANDARD part-00000-3fdeda41-f354-4509-b2d6-b2bddd0ec6b2-c000.snappy.parquet
+[2026-12-30 00:33:28 UTC]   880B STANDARD part-00000-3fe85044-591f-47e2-9eeb-f87f80942755-c000.snappy.parquet
+[2026-12-30 00:32:39 UTC]   880B STANDARD part-00000-48bd7ad1-c597-4ef6-b32e-be01142538c2-c000.snappy.parquet
+[2026-12-30 00:33:02 UTC]   880B STANDARD part-00000-5bb46662-4722-4250-a0e4-1f8eabfc21ea-c000.snappy.parquet
+[2026-12-30 00:33:41 UTC]   880B STANDARD part-00000-5fba818d-50c8-41fc-83f2-2ef61471ef92-c000.snappy.parquet
+[2026-12-30 00:36:07 UTC]   880B STANDARD part-00000-73843693-44ed-40c1-863a-8f38bb22a9fe-c000.snappy.parquet
+[2026-12-30 00:35:51 UTC]   880B STANDARD part-00000-79915b11-54e8-4c0f-b4df-ded2b588d8e5-c000.snappy.parquet
+[2026-12-30 00:36:51 UTC]   880B STANDARD part-00000-7f4af173-af0b-4b50-9309-c08763891b57-c000.snappy.parquet
+[2026-12-30 00:33:12 UTC]   880B STANDARD part-00000-aaf53230-f9d9-4a87-b1f1-3f2e2de41f6b-c000.snappy.parquet
+[2026-12-30 00:36:03 UTC]   880B STANDARD part-00000-bd959b96-a353-4502-9cd0-6b36bf55c51c-c000.snappy.parquet
+[2026-12-30 00:33:37 UTC]   880B STANDARD part-00000-ca3e1113-8ae9-4ab1-a01f-4fab860ab5fe-c000.snappy.parquet
+[2026-12-30 00:36:12 UTC]   880B STANDARD part-00000-ddcc65d9-3b1e-483e-80a2-e42f91c1874c-c000.snappy.parquet
+[2026-12-30 00:33:11 UTC] 2.2KiB STANDARD part-00001-ba5a1d4b-ac41-4497-8c35-3d2c9940cec7-c000.snappy.parquet
+[2026-12-30 00:36:52 UTC] 2.2KiB STANDARD part-00003-0f5c2fe7-f149-46a5-b723-bbab51c33d72-c000.snappy.parquet
+[2026-12-30 00:36:52 UTC] 2.2KiB STANDARD part-00005-244c7468-9d8f-482e-99b2-514cf49c9b06-c000.snappy.parquet
+[2026-12-30 00:33:12 UTC] 2.2KiB STANDARD part-00005-efa79bf3-f0a3-43f0-a3ff-4455735d92f2-c000.snappy.parquet
+[2026-12-30 00:36:52 UTC] 2.2KiB STANDARD part-00006-13e68224-e705-47ae-b18f-3f222fb80640-c000.snappy.parquet
+
+EXIT 0
+</pre></html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><style>body{font:15px Arial,sans-serif;margin:28px;color:#17242e}h1{font-size:25px}h2{font-size:19px}pre{font:12px Consolas,monospace;line-height:1.45;background:#f1f4f6;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;margin:16px 0;font-size:13px}th,td{padding:8px;border:1px solid #bac6ce;text-align:left}th{background:#e7eef3}p{line-height:1.5}.source{color:#435866}</style><h1>Lake — Bronze conservé et Silver/Gold isolés</h1><p class='source'>Run 8ae839c066b04ed9a76b13c2f622c680<br>Sources : lake-listing.txt</p><p>Capture navigateur d'une vue des preuves réellement enregistrées. Les sorties de commandes sont reproduites telles quelles ; aucune interface d'exploitation n'est simulée.</p><p>Extrait exact : trois premières lignes de chacune des trois couches. Le listing intégral est conservé dans le fichier source.</p><pre>UTC 2026-12-30T00:40:17.532133+00:00
+$ docker compose run --rm mc ls --recursive local/lake/
+[2026-12-29 22:21:33 UTC]   213B STANDARD bronze/orders_raw/_spark_metadata/0
+[2026-12-29 22:21:42 UTC]   647B STANDARD bronze/orders_raw/_spark_metadata/1
+[2026-12-29 22:21:45 UTC]   647B STANDARD bronze/orders_raw/_spark_metadata/2
+[2026-12-30 00:32:26 UTC] 1.2KiB STANDARD validation/phase4/8ae839c066b04ed9a76b13c2f622c680/silver/orders_clean/_spark_metadata/0
+[2026-12-30 00:32:28 UTC]     2B STANDARD validation/phase4/8ae839c066b04ed9a76b13c2f622c680/silver/orders_clean/_spark_metadata/1
+[2026-12-30 00:33:24 UTC] 9.6KiB STANDARD validation/phase4/8ae839c066b04ed9a76b13c2f622c680/silver/orders_clean/_spark_metadata/10
+[2026-12-30 00:32:33 UTC]   289B STANDARD validation/phase4/8ae839c066b04ed9a76b13c2f622c680/gold/cancellation_city_sliding/_spark_metadata/0
+[2026-12-30 00:32:40 UTC]   289B STANDARD validation/phase4/8ae839c066b04ed9a76b13c2f622c680/gold/cancellation_city_sliding/_spark_metadata/1
+[2026-12-30 00:33:23 UTC]   289B STANDARD validation/phase4/8ae839c066b04ed9a76b13c2f622c680/gold/cancellation_city_sliding/_spark_metadata/10</pre></html>

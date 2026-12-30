@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source_offsets_contiguous": true,
+  "source_identities_unique": 4109,
+  "before_committed_kafka_records": 1166,
+  "before_unique_events": 1151,
+  "before_business_duplicates": 15,
+  "final_unique_events": 4039,
+  "final_business_duplicates": 70
+}

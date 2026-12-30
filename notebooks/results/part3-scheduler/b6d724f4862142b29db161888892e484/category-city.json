@@ -1,0 +1,170 @@
+[
+  {
+    "city": "Casablanca",
+    "category": "marocain",
+    "ca_mad": 313455.85,
+    "nb_commandes": 1335
+  },
+  {
+    "city": "Casablanca",
+    "category": "pizza",
+    "ca_mad": 178793.24,
+    "nb_commandes": 893
+  },
+  {
+    "city": "Casablanca",
+    "category": "burger",
+    "ca_mad": 144325.26,
+    "nb_commandes": 919
+  },
+  {
+    "city": "Casablanca",
+    "category": "sushi",
+    "ca_mad": 140970.44,
+    "nb_commandes": 466
+  },
+  {
+    "city": "Casablanca",
+    "category": "poulet",
+    "ca_mad": 133965.19,
+    "nb_commandes": 771
+  },
+  {
+    "city": "Casablanca",
+    "category": "tacos",
+    "ca_mad": 132995.71,
+    "nb_commandes": 993
+  },
+  {
+    "city": "Casablanca",
+    "category": "healthy",
+    "ca_mad": 120869.95,
+    "nb_commandes": 558
+  },
+  {
+    "city": "Marrakech",
+    "category": "marocain",
+    "ca_mad": 148824.99,
+    "nb_commandes": 654
+  },
+  {
+    "city": "Marrakech",
+    "category": "sushi",
+    "ca_mad": 130798.22,
+    "nb_commandes": 423
+  },
+  {
+    "city": "Marrakech",
+    "category": "pizza",
+    "ca_mad": 84727.76,
+    "nb_commandes": 416
+  },
+  {
+    "city": "Marrakech",
+    "category": "poulet",
+    "ca_mad": 70683.41,
+    "nb_commandes": 398
+  },
+  {
+    "city": "Marrakech",
+    "category": "burger",
+    "ca_mad": 56718.16,
+    "nb_commandes": 332
+  },
+  {
+    "city": "Marrakech",
+    "category": "healthy",
+    "ca_mad": 47402.31,
+    "nb_commandes": 231
+  },
+  {
+    "city": "Marrakech",
+    "category": "tacos",
+    "ca_mad": 39581.05,
+    "nb_commandes": 292
+  },
+  {
+    "city": "Rabat",
+    "category": "poulet",
+    "ca_mad": 136173.86,
+    "nb_commandes": 790
+  },
+  {
+    "city": "Rabat",
+    "category": "pizza",
+    "ca_mad": 134625.05,
+    "nb_commandes": 679
+  },
+  {
+    "city": "Rabat",
+    "category": "burger",
+    "ca_mad": 110985.05,
+    "nb_commandes": 694
+  },
+  {
+    "city": "Rabat",
+    "category": "marocain",
+    "ca_mad": 105305.57,
+    "nb_commandes": 447
+  },
+  {
+    "city": "Rabat",
+    "category": "sushi",
+    "ca_mad": 97030.72,
+    "nb_commandes": 312
+  },
+  {
+    "city": "Rabat",
+    "category": "tacos",
+    "ca_mad": 66015.77,
+    "nb_commandes": 478
+  },
+  {
+    "city": "Rabat",
+    "category": "healthy",
+    "ca_mad": 42401.94,
+    "nb_commandes": 199
+  },
+  {
+    "city": "Tanger",
+    "category": "pizza",
+    "ca_mad": 233543.07,
+    "nb_commandes": 1167
+  },
+  {
+    "city": "Tanger",
+    "category": "tacos",
+    "ca_mad": 87501.11,
+    "nb_commandes": 627
+  },
+  {
+    "city": "Tanger",
+    "category": "sushi",
+    "ca_mad": 85389.14,
+    "nb_commandes": 279
+  },
+  {
+    "city": "Tanger",
+    "category": "poulet",
+    "ca_mad": 76876.72,
+    "nb_commandes": 441
+  },
+  {
+    "city": "Tanger",
+    "category": "marocain",
+    "ca_mad": 60708.0,
+    "nb_commandes": 252
+  },
+  {
+    "city": "Tanger",
+    "category": "burger",
+    "ca_mad": 60424.06,
+    "nb_commandes": 348
+  },
+  {
+    "city": "Tanger",
+    "category": "healthy",
+    "ca_mad": 27349.12,
+    "nb_commandes": 117
+  }
+]

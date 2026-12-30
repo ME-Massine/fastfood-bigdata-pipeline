@@ -1,0 +1,1430 @@
+[
+  {
+    "name": "part6_silver",
+    "id": "377490e8-2dbe-454f-a6a8-fcd93a3c9e49",
+    "run_id": "1bdd784c-0074-4c4d-bfe5-a7b08f4dae11",
+    "progress": [
+      {
+        "id": "377490e8-2dbe-454f-a6a8-fcd93a3c9e49",
+        "runId": "1bdd784c-0074-4c4d-bfe5-a7b08f4dae11",
+        "name": "part6_silver",
+        "timestamp": "2026-12-30T00:22:22.894Z",
+        "batchId": 0,
+        "numInputRows": 21,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 2.4740810556079174,
+        "durationMs": {
+          "addBatch": 7860,
+          "commitOffsets": 126,
+          "getBatch": 31,
+          "latestOffset": 52,
+          "queryPlanning": 256,
+          "triggerExecution": 8487,
+          "walCommit": 113
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:06:00.000Z",
+          "max": "2026-12-30T12:13:00.000Z",
+          "min": "2026-12-30T12:00:00.000Z",
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "dedupe",
+            "numRowsTotal": 11,
+            "numRowsUpdated": 11,
+            "allUpdatesTimeMs": 873,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 0,
+            "commitTimeMs": 1117,
+            "memoryUsedBytes": 4352,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 0,
+              "numDroppedDuplicateRows": 2,
+              "stateOnCurrentVersionSizeBytes": 3200
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[part6-b81e61c7f130489fb4ed32140de983cd]]",
+            "startOffset": null,
+            "endOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 21
+              }
+            },
+            "latestOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 21
+              }
+            },
+            "numInputRows": 21,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 2.4740810556079174,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "377490e8-2dbe-454f-a6a8-fcd93a3c9e49",
+        "runId": "1bdd784c-0074-4c4d-bfe5-a7b08f4dae11",
+        "name": "part6_silver",
+        "timestamp": "2026-12-30T00:22:31.399Z",
+        "batchId": 1,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 1261,
+          "commitOffsets": 116,
+          "getBatch": 0,
+          "latestOffset": 2,
+          "queryPlanning": 71,
+          "triggerExecution": 1572,
+          "walCommit": 106
+        },
+        "eventTime": {
+          "watermark": "2026-12-30T12:03:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "dedupe",
+            "numRowsTotal": 11,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 485,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 0,
+            "commitTimeMs": 1775,
+            "memoryUsedBytes": 6336,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 0,
+              "numDroppedDuplicateRows": 0,
+              "stateOnCurrentVersionSizeBytes": 3232
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[part6-b81e61c7f130489fb4ed32140de983cd]]",
+            "startOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 21
+              }
+            },
+            "endOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 21
+              }
+            },
+            "latestOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 21
+              }
+            },
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_tumbling_gold",
+    "id": "c4a8dbf2-c34f-49a5-b5b8-cee34e1794cc",
+    "run_id": "2d39dea0-97a7-4f3c-9553-90c65ea729ec",
+    "progress": [
+      {
+        "id": "c4a8dbf2-c34f-49a5-b5b8-cee34e1794cc",
+        "runId": "2d39dea0-97a7-4f3c-9553-90c65ea729ec",
+        "name": "part6_tumbling_gold",
+        "timestamp": "2026-12-30T00:22:33.937Z",
+        "batchId": 0,
+        "numInputRows": 11,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.7878527431600058,
+        "durationMs": {
+          "addBatch": 13372,
+          "commitOffsets": 99,
+          "getBatch": 113,
+          "latestOffset": 101,
+          "queryPlanning": 104,
+          "triggerExecution": 13961,
+          "walCommit": 143
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:05:38.181Z",
+          "max": "2026-12-30T12:13:00.000Z",
+          "min": "2026-12-30T12:00:00.000Z",
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 3,
+            "numRowsUpdated": 3,
+            "allUpdatesTimeMs": 292,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 1097,
+            "commitTimeMs": 1222,
+            "memoryUsedBytes": 2968,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 1816
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": null,
+            "endOffset": {
+              "logOffset": 0
+            },
+            "latestOffset": null,
+            "numInputRows": 11,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.7878527431600058
+          }
+        ],
+        "sink": {
+          "description": "DeltaSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/gold]",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "c4a8dbf2-c34f-49a5-b5b8-cee34e1794cc",
+        "runId": "2d39dea0-97a7-4f3c-9553-90c65ea729ec",
+        "name": "part6_tumbling_gold",
+        "timestamp": "2026-12-30T00:22:47.900Z",
+        "batchId": 1,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 7581,
+          "commitOffsets": 70,
+          "getBatch": 0,
+          "latestOffset": 1,
+          "queryPlanning": 43,
+          "triggerExecution": 7797,
+          "walCommit": 98
+        },
+        "eventTime": {
+          "watermark": "2026-12-30T12:03:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 3,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 65,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 282,
+            "commitTimeMs": 1768,
+            "memoryUsedBytes": 4536,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 16,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 1768
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 0
+            },
+            "endOffset": {
+              "logOffset": 0
+            },
+            "latestOffset": null,
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0
+          }
+        ],
+        "sink": {
+          "description": "DeltaSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/gold]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_sliding",
+    "id": "acd92179-c27c-4eba-8404-206c614184fb",
+    "run_id": "51ebb742-8603-429f-8e9f-dabfec1c5499",
+    "progress": [
+      {
+        "id": "acd92179-c27c-4eba-8404-206c614184fb",
+        "runId": "51ebb742-8603-429f-8e9f-dabfec1c5499",
+        "name": "part6_sliding",
+        "timestamp": "2026-12-30T00:22:34.407Z",
+        "batchId": 0,
+        "numInputRows": 11,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 1.639344262295082,
+        "durationMs": {
+          "addBatch": 5948,
+          "commitOffsets": 181,
+          "getBatch": 107,
+          "latestOffset": 183,
+          "queryPlanning": 73,
+          "triggerExecution": 6710,
+          "walCommit": 165
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:05:38.181Z",
+          "max": "2026-12-30T12:13:00.000Z",
+          "min": "2026-12-30T12:00:00.000Z",
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 7,
+            "numRowsUpdated": 7,
+            "allUpdatesTimeMs": 660,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 392,
+            "commitTimeMs": 1515,
+            "memoryUsedBytes": 3920,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 2768
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": null,
+            "endOffset": {
+              "logOffset": 0
+            },
+            "latestOffset": null,
+            "numInputRows": 11,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 1.639344262295082
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sliding]",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "acd92179-c27c-4eba-8404-206c614184fb",
+        "runId": "51ebb742-8603-429f-8e9f-dabfec1c5499",
+        "name": "part6_sliding",
+        "timestamp": "2026-12-30T00:22:41.124Z",
+        "batchId": 1,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 4042,
+          "commitOffsets": 119,
+          "getBatch": 1,
+          "latestOffset": 0,
+          "queryPlanning": 94,
+          "triggerExecution": 4540,
+          "walCommit": 273
+        },
+        "eventTime": {
+          "watermark": "2026-12-30T12:03:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 7,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 103,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 279,
+            "commitTimeMs": 1485,
+            "memoryUsedBytes": 5672,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 16,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 2616
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 0
+            },
+            "endOffset": {
+              "logOffset": 0
+            },
+            "latestOffset": null,
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sliding]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_sessions",
+    "id": "48fa0e9c-fc41-46ed-8bb0-168fe2416efe",
+    "run_id": "1e1452de-d71c-42e9-9c49-1135b218f7a7",
+    "progress": [
+      {
+        "id": "48fa0e9c-fc41-46ed-8bb0-168fe2416efe",
+        "runId": "1e1452de-d71c-42e9-9c49-1135b218f7a7",
+        "name": "part6_sessions",
+        "timestamp": "2026-12-30T00:22:35.116Z",
+        "batchId": 0,
+        "numInputRows": 10,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 1.5525539512498059,
+        "durationMs": {
+          "addBatch": 5658,
+          "commitOffsets": 195,
+          "getBatch": 96,
+          "latestOffset": 117,
+          "queryPlanning": 182,
+          "triggerExecution": 6441,
+          "walCommit": 157
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:05:18.000Z",
+          "max": "2026-12-30T12:13:00.000Z",
+          "min": "2026-12-30T12:00:00.000Z",
+          "watermark": "1970-01-01T00:00:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 3,
+            "numRowsUpdated": 3,
+            "allUpdatesTimeMs": 318,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 726,
+            "commitTimeMs": 2110,
+            "memoryUsedBytes": 8080,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 6928
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": null,
+            "endOffset": {
+              "logOffset": 0
+            },
+            "latestOffset": null,
+            "numInputRows": 10,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 1.5525539512498059
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sessions]",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "48fa0e9c-fc41-46ed-8bb0-168fe2416efe",
+        "runId": "1e1452de-d71c-42e9-9c49-1135b218f7a7",
+        "name": "part6_sessions",
+        "timestamp": "2026-12-30T00:22:41.567Z",
+        "batchId": 1,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 4236,
+          "commitOffsets": 109,
+          "getBatch": 1,
+          "latestOffset": 1,
+          "queryPlanning": 167,
+          "triggerExecution": 4707,
+          "walCommit": 187
+        },
+        "eventTime": {
+          "watermark": "2026-12-30T12:03:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 3,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 0,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 200,
+            "commitTimeMs": 1121,
+            "memoryUsedBytes": 13336,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 16,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 6984
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 0
+            },
+            "endOffset": {
+              "logOffset": 0
+            },
+            "latestOffset": null,
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sessions]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_silver",
+    "id": "377490e8-2dbe-454f-a6a8-fcd93a3c9e49",
+    "run_id": "4b66fa45-79f6-4eef-a81b-0137b3c17720",
+    "progress": [
+      {
+        "id": "377490e8-2dbe-454f-a6a8-fcd93a3c9e49",
+        "runId": "4b66fa45-79f6-4eef-a81b-0137b3c17720",
+        "name": "part6_silver",
+        "timestamp": "2026-12-30T00:22:59.263Z",
+        "batchId": 2,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.5717552887364208,
+        "durationMs": {
+          "addBatch": 1454,
+          "commitOffsets": 84,
+          "getBatch": 0,
+          "latestOffset": 1,
+          "queryPlanning": 79,
+          "triggerExecution": 1749,
+          "walCommit": 77
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:40:00.000Z",
+          "max": "2026-12-30T12:40:00.000Z",
+          "min": "2026-12-30T12:40:00.000Z",
+          "watermark": "2026-12-30T12:03:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "dedupe",
+            "numRowsTotal": 12,
+            "numRowsUpdated": 1,
+            "allUpdatesTimeMs": 212,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 0,
+            "commitTimeMs": 1040,
+            "memoryUsedBytes": 6472,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 8,
+              "numDroppedDuplicateRows": 0,
+              "stateOnCurrentVersionSizeBytes": 3432
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[part6-b81e61c7f130489fb4ed32140de983cd]]",
+            "startOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 21
+              }
+            },
+            "endOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 22
+              }
+            },
+            "latestOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 22
+              }
+            },
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.5717552887364208,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "377490e8-2dbe-454f-a6a8-fcd93a3c9e49",
+        "runId": "4b66fa45-79f6-4eef-a81b-0137b3c17720",
+        "name": "part6_silver",
+        "timestamp": "2026-12-30T00:23:01.013Z",
+        "batchId": 3,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 623,
+          "commitOffsets": 103,
+          "getBatch": 0,
+          "latestOffset": 1,
+          "queryPlanning": 35,
+          "triggerExecution": 860,
+          "walCommit": 95
+        },
+        "eventTime": {
+          "watermark": "2026-12-30T12:30:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "dedupe",
+            "numRowsTotal": 12,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 111,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 0,
+            "commitTimeMs": 1007,
+            "memoryUsedBytes": 6600,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 8,
+              "numDroppedDuplicateRows": 0,
+              "stateOnCurrentVersionSizeBytes": 3432
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[part6-b81e61c7f130489fb4ed32140de983cd]]",
+            "startOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 22
+              }
+            },
+            "endOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 22
+              }
+            },
+            "latestOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 22
+              }
+            },
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_tumbling_gold",
+    "id": "c4a8dbf2-c34f-49a5-b5b8-cee34e1794cc",
+    "run_id": "216834ec-a018-477c-9659-c86f81c320aa",
+    "progress": [
+      {
+        "id": "c4a8dbf2-c34f-49a5-b5b8-cee34e1794cc",
+        "runId": "216834ec-a018-477c-9659-c86f81c320aa",
+        "name": "part6_tumbling_gold",
+        "timestamp": "2026-12-30T00:23:02.206Z",
+        "batchId": 2,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.15239256324291373,
+        "durationMs": {
+          "addBatch": 6126,
+          "commitOffsets": 69,
+          "getBatch": 42,
+          "latestOffset": 87,
+          "queryPlanning": 87,
+          "triggerExecution": 6562,
+          "walCommit": 92
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:40:00.000Z",
+          "max": "2026-12-30T12:40:00.000Z",
+          "min": "2026-12-30T12:40:00.000Z",
+          "watermark": "2026-12-30T12:03:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 4,
+            "numRowsUpdated": 1,
+            "allUpdatesTimeMs": 101,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 161,
+            "commitTimeMs": 1245,
+            "memoryUsedBytes": 4768,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 2048
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 0
+            },
+            "endOffset": {
+              "logOffset": 1
+            },
+            "latestOffset": null,
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.15239256324291373
+          }
+        ],
+        "sink": {
+          "description": "DeltaSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/gold]",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "c4a8dbf2-c34f-49a5-b5b8-cee34e1794cc",
+        "runId": "216834ec-a018-477c-9659-c86f81c320aa",
+        "name": "part6_tumbling_gold",
+        "timestamp": "2026-12-30T00:23:08.769Z",
+        "batchId": 3,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 2371,
+          "commitOffsets": 88,
+          "getBatch": 0,
+          "latestOffset": 0,
+          "queryPlanning": 19,
+          "triggerExecution": 2557,
+          "walCommit": 76
+        },
+        "eventTime": {
+          "watermark": "2026-12-30T12:30:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 1,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 27,
+            "numRowsRemoved": 3,
+            "allRemovalsTimeMs": 144,
+            "commitTimeMs": 825,
+            "memoryUsedBytes": 4728,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 24,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 1256
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 1
+            },
+            "endOffset": {
+              "logOffset": 1
+            },
+            "latestOffset": null,
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0
+          }
+        ],
+        "sink": {
+          "description": "DeltaSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/gold]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_sliding",
+    "id": "acd92179-c27c-4eba-8404-206c614184fb",
+    "run_id": "420672e9-7587-4684-9d82-5a666705a10b",
+    "progress": [
+      {
+        "id": "acd92179-c27c-4eba-8404-206c614184fb",
+        "runId": "420672e9-7587-4684-9d82-5a666705a10b",
+        "name": "part6_sliding",
+        "timestamp": "2026-12-30T00:23:02.414Z",
+        "batchId": 2,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.5608524957936063,
+        "durationMs": {
+          "addBatch": 1137,
+          "commitOffsets": 116,
+          "getBatch": 31,
+          "latestOffset": 218,
+          "queryPlanning": 52,
+          "triggerExecution": 1783,
+          "walCommit": 159
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:40:00.000Z",
+          "max": "2026-12-30T12:40:00.000Z",
+          "min": "2026-12-30T12:40:00.000Z",
+          "watermark": "2026-12-30T12:03:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 9,
+            "numRowsUpdated": 2,
+            "allUpdatesTimeMs": 159,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 108,
+            "commitTimeMs": 1088,
+            "memoryUsedBytes": 5968,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 3096
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 0
+            },
+            "endOffset": {
+              "logOffset": 1
+            },
+            "latestOffset": null,
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.5608524957936063
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sliding]",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "acd92179-c27c-4eba-8404-206c614184fb",
+        "runId": "420672e9-7587-4684-9d82-5a666705a10b",
+        "name": "part6_sliding",
+        "timestamp": "2026-12-30T00:23:04.200Z",
+        "batchId": 3,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 2970,
+          "commitOffsets": 168,
+          "getBatch": 0,
+          "latestOffset": 0,
+          "queryPlanning": 62,
+          "triggerExecution": 3354,
+          "walCommit": 147
+        },
+        "eventTime": {
+          "watermark": "2026-12-30T12:30:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 2,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 86,
+            "numRowsRemoved": 7,
+            "allRemovalsTimeMs": 307,
+            "commitTimeMs": 1308,
+            "memoryUsedBytes": 5888,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 24,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 1528
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 1
+            },
+            "endOffset": {
+              "logOffset": 1
+            },
+            "latestOffset": null,
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sliding]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_sessions",
+    "id": "48fa0e9c-fc41-46ed-8bb0-168fe2416efe",
+    "run_id": "3e13bc59-250a-40e4-9da9-6963b846593f",
+    "progress": [
+      {
+        "id": "48fa0e9c-fc41-46ed-8bb0-168fe2416efe",
+        "runId": "3e13bc59-250a-40e4-9da9-6963b846593f",
+        "name": "part6_sessions",
+        "timestamp": "2026-12-30T00:23:02.842Z",
+        "batchId": 2,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.2589331952356292,
+        "durationMs": {
+          "addBatch": 3249,
+          "commitOffsets": 189,
+          "getBatch": 36,
+          "latestOffset": 111,
+          "queryPlanning": 84,
+          "triggerExecution": 3862,
+          "walCommit": 129
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:40:00.000Z",
+          "max": "2026-12-30T12:40:00.000Z",
+          "min": "2026-12-30T12:40:00.000Z",
+          "watermark": "2026-12-30T12:03:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 4,
+            "numRowsUpdated": 1,
+            "allUpdatesTimeMs": 75,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 67,
+            "commitTimeMs": 1247,
+            "memoryUsedBytes": 14008,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 7616
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 0
+            },
+            "endOffset": {
+              "logOffset": 1
+            },
+            "latestOffset": null,
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.2589331952356292
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sessions]",
+          "numOutputRows": -1
+        }
+      },
+      {
+        "id": "48fa0e9c-fc41-46ed-8bb0-168fe2416efe",
+        "runId": "3e13bc59-250a-40e4-9da9-6963b846593f",
+        "name": "part6_sessions",
+        "timestamp": "2026-12-30T00:23:06.708Z",
+        "batchId": 3,
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "durationMs": {
+          "addBatch": 1786,
+          "commitOffsets": 73,
+          "getBatch": 0,
+          "latestOffset": 0,
+          "queryPlanning": 84,
+          "triggerExecution": 2127,
+          "walCommit": 176
+        },
+        "eventTime": {
+          "watermark": "2026-12-30T12:30:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 1,
+            "numRowsUpdated": 0,
+            "allUpdatesTimeMs": 0,
+            "numRowsRemoved": 3,
+            "allRemovalsTimeMs": 165,
+            "commitTimeMs": 1037,
+            "memoryUsedBytes": 13824,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 24,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 6256
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 1
+            },
+            "endOffset": {
+              "logOffset": 1
+            },
+            "latestOffset": null,
+            "numInputRows": 0,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.0
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sessions]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_silver",
+    "id": "377490e8-2dbe-454f-a6a8-fcd93a3c9e49",
+    "run_id": "f0021580-00b7-47eb-aac8-1d6431cdefdf",
+    "progress": [
+      {
+        "id": "377490e8-2dbe-454f-a6a8-fcd93a3c9e49",
+        "runId": "f0021580-00b7-47eb-aac8-1d6431cdefdf",
+        "name": "part6_silver",
+        "timestamp": "2026-12-30T00:23:18.109Z",
+        "batchId": 4,
+        "numInputRows": 3,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 1.5739769150052467,
+        "durationMs": {
+          "addBatch": 1581,
+          "commitOffsets": 109,
+          "getBatch": 0,
+          "latestOffset": 1,
+          "queryPlanning": 70,
+          "triggerExecution": 1906,
+          "walCommit": 90
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:32:00.000Z",
+          "max": "2026-12-30T12:36:00.000Z",
+          "min": "2026-12-30T12:25:00.000Z",
+          "watermark": "2026-12-30T12:30:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "dedupe",
+            "numRowsTotal": 13,
+            "numRowsUpdated": 1,
+            "allUpdatesTimeMs": 330,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 0,
+            "commitTimeMs": 966,
+            "memoryUsedBytes": 6704,
+            "numRowsDroppedByWatermark": 1,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 0,
+              "loadedMapCacheMissCount": 8,
+              "numDroppedDuplicateRows": 1,
+              "stateOnCurrentVersionSizeBytes": 3632
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[part6-b81e61c7f130489fb4ed32140de983cd]]",
+            "startOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 22
+              }
+            },
+            "endOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 25
+              }
+            },
+            "latestOffset": {
+              "part6-b81e61c7f130489fb4ed32140de983cd": {
+                "2": 0,
+                "1": 0,
+                "0": 25
+              }
+            },
+            "numInputRows": 3,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 1.5739769150052467,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_tumbling_gold",
+    "id": "c4a8dbf2-c34f-49a5-b5b8-cee34e1794cc",
+    "run_id": "fb58bd00-13ce-4541-bcfa-867f742d062e",
+    "progress": [
+      {
+        "id": "c4a8dbf2-c34f-49a5-b5b8-cee34e1794cc",
+        "runId": "fb58bd00-13ce-4541-bcfa-867f742d062e",
+        "name": "part6_tumbling_gold",
+        "timestamp": "2026-12-30T00:23:20.354Z",
+        "batchId": 4,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.5760368663594471,
+        "durationMs": {
+          "addBatch": 1335,
+          "commitOffsets": 125,
+          "getBatch": 21,
+          "latestOffset": 78,
+          "queryPlanning": 40,
+          "triggerExecution": 1736,
+          "walCommit": 91
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:35:00.000Z",
+          "max": "2026-12-30T12:35:00.000Z",
+          "min": "2026-12-30T12:35:00.000Z",
+          "watermark": "2026-12-30T12:30:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 2,
+            "numRowsUpdated": 1,
+            "allUpdatesTimeMs": 123,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 100,
+            "commitTimeMs": 919,
+            "memoryUsedBytes": 4168,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 1504
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 1
+            },
+            "endOffset": {
+              "logOffset": 2
+            },
+            "latestOffset": null,
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.5760368663594471
+          }
+        ],
+        "sink": {
+          "description": "DeltaSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/gold]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_sliding",
+    "id": "acd92179-c27c-4eba-8404-206c614184fb",
+    "run_id": "1ec95cbd-4c9b-4ed0-962d-3cd3222fbf2e",
+    "progress": [
+      {
+        "id": "acd92179-c27c-4eba-8404-206c614184fb",
+        "runId": "1ec95cbd-4c9b-4ed0-962d-3cd3222fbf2e",
+        "name": "part6_sliding",
+        "timestamp": "2026-12-30T00:23:20.524Z",
+        "batchId": 4,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.5157297576070139,
+        "durationMs": {
+          "addBatch": 1532,
+          "commitOffsets": 117,
+          "getBatch": 22,
+          "latestOffset": 76,
+          "queryPlanning": 59,
+          "triggerExecution": 1939,
+          "walCommit": 87
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:35:00.000Z",
+          "max": "2026-12-30T12:35:00.000Z",
+          "min": "2026-12-30T12:35:00.000Z",
+          "watermark": "2026-12-30T12:30:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 3,
+            "numRowsUpdated": 2,
+            "allUpdatesTimeMs": 87,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 93,
+            "commitTimeMs": 839,
+            "memoryUsedBytes": 4464,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 1656
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 1
+            },
+            "endOffset": {
+              "logOffset": 2
+            },
+            "latestOffset": null,
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.5157297576070139
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sliding]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  },
+  {
+    "name": "part6_sessions",
+    "id": "48fa0e9c-fc41-46ed-8bb0-168fe2416efe",
+    "run_id": "5fd01c80-7316-45ea-8fab-feaf577142a6",
+    "progress": [
+      {
+        "id": "48fa0e9c-fc41-46ed-8bb0-168fe2416efe",
+        "runId": "5fd01c80-7316-45ea-8fab-feaf577142a6",
+        "name": "part6_sessions",
+        "timestamp": "2026-12-30T00:23:20.727Z",
+        "batchId": 4,
+        "numInputRows": 1,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.44883303411131054,
+        "durationMs": {
+          "addBatch": 1715,
+          "commitOffsets": 81,
+          "getBatch": 38,
+          "latestOffset": 128,
+          "queryPlanning": 87,
+          "triggerExecution": 2228,
+          "walCommit": 130
+        },
+        "eventTime": {
+          "avg": "2026-12-30T12:35:00.000Z",
+          "max": "2026-12-30T12:35:00.000Z",
+          "min": "2026-12-30T12:35:00.000Z",
+          "watermark": "2026-12-30T12:30:00.000Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "defaultName",
+            "numRowsTotal": 2,
+            "numRowsUpdated": 1,
+            "allUpdatesTimeMs": 31,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 47,
+            "commitTimeMs": 729,
+            "memoryUsedBytes": 12896,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 8,
+            "numStateStoreInstances": 8,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 8,
+              "loadedMapCacheMissCount": 8,
+              "stateOnCurrentVersionSizeBytes": 6704
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver]",
+            "startOffset": {
+              "logOffset": 1
+            },
+            "endOffset": {
+              "logOffset": 2
+            },
+            "latestOffset": null,
+            "numInputRows": 1,
+            "inputRowsPerSecond": 0.0,
+            "processedRowsPerSecond": 0.44883303411131054
+          }
+        ],
+        "sink": {
+          "description": "FileSink[s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/sessions]",
+          "numOutputRows": -1
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+<!doctype html><html lang='fr'><meta charset='utf-8'><style>body{font:15px Arial,sans-serif;margin:28px;color:#17242e}h1{font-size:25px}h2{font-size:19px}pre{font:12px Consolas,monospace;line-height:1.45;background:#f1f4f6;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;margin:16px 0;font-size:13px}th,td{padding:8px;border:1px solid #bac6ce;text-align:left}th{background:#e7eef3}p{line-height:1.5}.source{color:#435866}</style><h1>Deux processus réels — identifiants disjoints</h1><p class='source'>Run 8ae839c066b04ed9a76b13c2f622c680<br>Sources : producer-first.txt / producer-restarted.txt / producer-restart.json</p><p>Capture navigateur d'une vue des preuves réellement enregistrées. Les sorties de commandes sont reproduites telles quelles ; aucune interface d'exploitation n'est simulée.</p><table><thead><tr><th>namespace</th><th>événements Kafka</th><th>commandes distinctes</th></tr></thead><tbody><tr><td>5fb6af808bca4f7db5bcf534ae91c15b</td><td>3984</td><td>1414</td></tr><tr><td>e528db30e3864b40b5981b7a2b9bf4d9</td><td>120</td><td>47</td></tr></tbody></table><pre>{
+  &quot;full_ids_disjoint&quot;: true,
+  &quot;overlapping_legacy_suffixes_first_12&quot;: [
+    &quot;ORD-0000001&quot;,
+    &quot;ORD-0000002&quot;,
+    &quot;ORD-0000003&quot;,
+    &quot;ORD-0000004&quot;,
+    &quot;ORD-0000005&quot;,
+    &quot;ORD-0000006&quot;,
+    &quot;ORD-0000007&quot;,
+    &quot;ORD-0000008&quot;,
+    &quot;ORD-0000009&quot;,
+    &quot;ORD-0000010&quot;,
+    &quot;ORD-0000011&quot;,
+    &quot;ORD-0000012&quot;
+  ]
+}</pre><pre>Production run namespace: 5fb6af808bca4f7db5bcf534ae91c15b
+Publishing to kafka:9092 topic &#x27;phase4-8ae839c066b04ed9a76b13c2f622c680&#x27; at 20.0 events/s (time scale x1000.0, Ctrl+C to stop)
+  200 events sent, 41 pending
+  400 events sent, 59 pending
+  600 events sent, 54 pending
+  800 events sent, 74 pending
+  1000 events sent, 76 pending
+  1200 events sent, 89 pending
+  1400 events sent, 96 pending
+  1600 events sent, 110 pending
+  1800 events sent, 133 pending
+  2000 events sent, 142 pending
+  2200 events sent, 131 pending
+  2400 events sent, 140 pending
+  2600 events sent, 160 pending
+  2800 events sent, 174 pending
+  3000 events sent, 171 pending
+  3200 events sent, 171 pending
+  3400 events sent, 187 pending
+  3600 events sent, 207 pending
+  3800 events sent, 194 pending
+Stopped after 3984 events.
+
+Production run namespace: e528db30e3864b40b5981b7a2b9bf4d9
+Publishing to kafka:9092 topic &#x27;phase4-8ae839c066b04ed9a76b13c2f622c680&#x27; at 20.0 events/s (time scale x1000.0, Ctrl+C to stop)
+Stopped after 120 events.
+</pre></html>

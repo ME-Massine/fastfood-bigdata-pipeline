@@ -1,0 +1,211 @@
+[
+  {
+    "name": "lake-before",
+    "args": [
+      "docker",
+      "compose",
+      "run",
+      "--rm",
+      "mc",
+      "ls",
+      "--recursive",
+      "local/lake/"
+    ],
+    "started_utc": "2026-12-30T02:12:51.643041+00:00",
+    "start_monotonic": 579467.656,
+    "exit_code": 0,
+    "seconds": 1.7810000000754371,
+    "finished_utc": "2026-12-30T02:12:53.430329+00:00"
+  },
+  {
+    "name": "compose-up",
+    "args": [
+      "docker",
+      "compose",
+      "up",
+      "-d",
+      "--no-build"
+    ],
+    "started_utc": "2026-12-30T02:12:53.436100+00:00",
+    "start_monotonic": 579469.437,
+    "exit_code": 0,
+    "seconds": 1.547000000020489,
+    "finished_utc": "2026-12-30T02:12:54.976634+00:00"
+  },
+  {
+    "name": "compose-ps",
+    "args": [
+      "docker",
+      "compose",
+      "ps"
+    ],
+    "started_utc": "2026-12-30T02:12:54.976634+00:00",
+    "start_monotonic": 579470.984,
+    "exit_code": 0,
+    "seconds": 0.25,
+    "finished_utc": "2026-12-30T02:12:55.223217+00:00"
+  },
+  {
+    "name": "reference-stat",
+    "args": [
+      "docker",
+      "compose",
+      "run",
+      "--rm",
+      "mc",
+      "stat",
+      "local/lake/bronze/reference/restaurants.json"
+    ],
+    "started_utc": "2026-12-30T02:12:55.223217+00:00",
+    "start_monotonic": 579471.234,
+    "exit_code": 0,
+    "seconds": 1.702999999979511,
+    "finished_utc": "2026-12-30T02:12:56.924332+00:00"
+  },
+  {
+    "name": "create-topic",
+    "args": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "kafka",
+      "/opt/kafka/bin/kafka-topics.sh",
+      "--bootstrap-server",
+      "kafka:9092",
+      "--create",
+      "--topic",
+      "soutenance-71d8f8f140ac400cb4f5f96c7c286961",
+      "--partitions",
+      "3",
+      "--replication-factor",
+      "1"
+    ],
+    "started_utc": "2026-12-30T02:12:56.997584+00:00",
+    "start_monotonic": 579473.0,
+    "exit_code": 0,
+    "seconds": 1.8429999999934807,
+    "finished_utc": "2026-12-30T02:12:58.835743+00:00"
+  },
+  {
+    "name": "kafka-offsets-before",
+    "args": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "kafka",
+      "/opt/kafka/bin/kafka-get-offsets.sh",
+      "--bootstrap-server",
+      "kafka:9092",
+      "--topic",
+      "soutenance-71d8f8f140ac400cb4f5f96c7c286961",
+      "--time",
+      "-1"
+    ],
+    "started_utc": "2026-12-30T02:13:24.664413+00:00",
+    "start_monotonic": 579500.671,
+    "exit_code": 0,
+    "seconds": 1.6099999999860302,
+    "finished_utc": "2026-12-30T02:13:26.274346+00:00"
+  },
+  {
+    "name": "producer-live",
+    "args": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "jupyter",
+      "python",
+      "-u",
+      "/workspace/producer/production_producer.py",
+      "--topic",
+      "soutenance-71d8f8f140ac400cb4f5f96c7c286961",
+      "--rate",
+      "20",
+      "--n",
+      "120"
+    ],
+    "started_utc": "2026-12-30T02:13:26.276076+00:00",
+    "start_monotonic": 579502.281,
+    "exit_code": 0,
+    "seconds": 6.375,
+    "finished_utc": "2026-12-30T02:13:32.644847+00:00"
+  },
+  {
+    "name": "kafka-offsets-after",
+    "args": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "kafka",
+      "/opt/kafka/bin/kafka-get-offsets.sh",
+      "--bootstrap-server",
+      "kafka:9092",
+      "--topic",
+      "soutenance-71d8f8f140ac400cb4f5f96c7c286961",
+      "--time",
+      "-1"
+    ],
+    "started_utc": "2026-12-30T02:13:32.646868+00:00",
+    "start_monotonic": 579508.656,
+    "exit_code": 0,
+    "seconds": 3.047000000020489,
+    "finished_utc": "2026-12-30T02:13:35.692780+00:00"
+  },
+  {
+    "name": "stop-signal",
+    "args": [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "jupyter",
+      "touch",
+      "/tmp/soutenance-71d8f8f140ac400cb4f5f96c7c286961.stop"
+    ],
+    "started_utc": "2026-12-30T02:15:00.099325+00:00",
+    "start_monotonic": 579596.109,
+    "exit_code": 0,
+    "seconds": 0.21899999992456287,
+    "finished_utc": "2026-12-30T02:15:00.324117+00:00"
+  },
+  {
+    "name": "lake-after",
+    "args": [
+      "docker",
+      "compose",
+      "run",
+      "--rm",
+      "mc",
+      "ls",
+      "--recursive",
+      "local/lake/"
+    ],
+    "started_utc": "2026-12-30T02:15:00.325017+00:00",
+    "start_monotonic": 579596.328,
+    "exit_code": 0,
+    "seconds": 1.984000000054948,
+    "finished_utc": "2026-12-30T02:15:02.308744+00:00"
+  },
+  {
+    "name": "demo-all-objects",
+    "args": [
+      "docker",
+      "compose",
+      "run",
+      "--rm",
+      "mc",
+      "ls",
+      "--recursive",
+      "local/lake/demonstrations/soutenance/soutenance-71d8f8f140ac400cb4f5f96c7c286961/"
+    ],
+    "started_utc": "2026-12-30T02:15:02.406473+00:00",
+    "start_monotonic": 579598.421,
+    "exit_code": 0,
+    "seconds": 1.625,
+    "finished_utc": "2026-12-30T02:15:04.045049+00:00"
+  }
+]

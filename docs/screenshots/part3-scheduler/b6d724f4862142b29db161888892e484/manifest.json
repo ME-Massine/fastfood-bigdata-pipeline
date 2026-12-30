@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "run_id": "b6d724f4862142b29db161888892e484",
+  "application_id": "app-20261230015914-0004",
+  "native_live_ui": true,
+  "dom_or_css_modified": false,
+  "last_job": 5,
+  "last_job_scheduler_stage_ids": [
+    12,
+    13,
+    10,
+    11
+  ],
+  "sql_execution_id": 0,
+  "captures": [
+    {
+      "name": "job-stages",
+      "url": "http://localhost:4040/jobs/job/?id=5",
+      "captured_utc": "2026-12-30T02:00:30.192517+00:00"
+    },
+    {
+      "name": "scheduler-stages",
+      "url": "http://localhost:4040/stages/",
+      "captured_utc": "2026-12-30T02:00:31.126874+00:00"
+    },
+    {
+      "name": "sql-workload",
+      "url": "http://localhost:4040/SQL/execution/?id=0",
+      "captured_utc": "2026-12-30T02:00:32.615570+00:00"
+    }
+  ],
+  "files_sha256": {
+    "job-api.json": "fedec280e520218f4918fb4234fcde166314fb9bb3da993b669837007d8522a0",
+    "job-stages.html": "d6bf750d0aaadfa047fb507ba07487ef3591481158057e250a2cb834280e4ec9",
+    "job-stages.png": "1234974656a46f513745fbca42eb5c6afd6797060c254cb7bde34c5f90e1472b",
+    "job-stages.txt": "b96ff8d3113420b2218a2228906c7edaba11c049bdf5276478802a7312d6ac8e",
+    "scheduler-stages.html": "f785ecf8aaa98f52e2d2be22a92faef11dd37aa681e189ff53c4cc163476e12f",
+    "scheduler-stages.png": "f0e6a4330d892c9ba278810049dfe973b07ebd53188e178f27be39878990271f",
+    "scheduler-stages.txt": "a13aa95548e6927b0df97c1198f028110f4fbf0b0ed82a2bb1c53d3c21c92b2e",
+    "sql-workload.html": "a6db0232571df5f98432f9851c3b45153e5fe9b6d22d48d6c2b58291a127496b",
+    "sql-workload.png": "eb1e6f6b81d06a2b4acdc34d9f5aefb193a5752a8b3445dd3f148bd117daebce",
+    "sql-workload.txt": "7028b17ba383379bddb626f39d397fb88d6201b7a077630d23ff60e30389cdbd"
+  }
+}

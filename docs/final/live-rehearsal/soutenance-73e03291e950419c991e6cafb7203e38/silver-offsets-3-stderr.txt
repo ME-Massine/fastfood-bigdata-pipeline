@@ -1,0 +1,5 @@
+ Container minio Running 
+ Container minio Waiting 
+ Container minio Healthy 
+ Container fastfood-bigdata-pipeline-mc-run-6742381ca223 Creating 
+ Container fastfood-bigdata-pipeline-mc-run-6742381ca223 Created 

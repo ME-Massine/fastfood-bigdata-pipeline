@@ -1,0 +1,9 @@
+{
+  "group": "phase4-observer-8ae839c066b04ed9a76b13c2f622c680",
+  "offsets": {
+    "2": 404,
+    "1": 368,
+    "0": 394
+  },
+  "purpose": "separate manual observer, NOT Spark offsets"
+}

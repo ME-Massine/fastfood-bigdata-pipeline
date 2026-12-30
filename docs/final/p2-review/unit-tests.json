@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "tests_run": 24,
+  "targeted_new_tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 14.453,
+  "spark_executed": false
+}

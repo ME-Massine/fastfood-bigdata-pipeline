@@ -1,0 +1,159 @@
+ 3.5.3
+Jobs
+Stages
+Storage
+Environment
+Executors
+SQL / DataFrame
+FastFood-P3-Scheduler-b6d724f486... application UI
+Stages for All Jobs
+Completed Stages: 6
+Skipped Stages: 8
+ Completed Stages (6)
+1 Pages. Jump to
+. Show
+items in a page.
+Go
+Page:
+1
+Stage Id ▾
+	
+Description
+	
+Submitted
+	
+Duration
+	Tasks: Succeeded/Total	
+Input
+	
+Output
+	
+Shuffle Read
+	
+Shuffle Write
+
+13	
+P3 ORIGINAL - delivered dedup + restaurants join + CA city/category
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	2026/12/30 01:59:29	88 ms	
+1/1
+			1362.0 B	
+9	
+P3 ORIGINAL - delivered dedup + restaurants join + CA city/category
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	2026/12/30 01:59:29	0.1 s	
+1/1
+			1511.0 B	1362.0 B
+6	
+P3 ORIGINAL - delivered dedup + restaurants join + CA city/category
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	2026/12/30 01:59:29	0.2 s	
+1/1
+			1511.0 B	
+3	
+P3 ORIGINAL - delivered dedup + restaurants join + CA city/category
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	2026/12/30 01:59:28	0.8 s	
+1/1
+			370.2 KiB	1511.0 B
+1	
+P3 ORIGINAL - delivered dedup + restaurants join + CA city/category
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	2026/12/30 01:59:22	5 s	
+3/3
+	11.8 MiB			370.2 KiB
+0	
+P3 ORIGINAL - delivered dedup + restaurants join + CA city/category
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	2026/12/30 01:59:22	4 s	
+1/1
+	29.2 KiB			
+1 Pages. Jump to
+. Show
+items in a page.
+Go
+Page:
+1
+ Skipped Stages (8)
+1 Pages. Jump to
+. Show
+items in a page.
+Go
+Page:
+1
+Stage Id ▾
+	
+Description
+	
+Submitted
+	
+Duration
+	Tasks: Succeeded/Total	
+Input
+	
+Output
+	
+Shuffle Read
+	
+Shuffle Write
+
+12	
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	Unknown	Unknown	
+0/1
+				
+11	
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	Unknown	Unknown	
+0/1
+				
+10	
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	Unknown	Unknown	
+0/3
+				
+8	
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	Unknown	Unknown	
+0/1
+				
+7	
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	Unknown	Unknown	
+0/3
+				
+5	
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	Unknown	Unknown	
+0/1
+				
+4	
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	Unknown	Unknown	
+0/3
+				
+2	
+collect at /workspace/notebooks/validate_part3_scheduler.py:82
++details
+	Unknown	Unknown	
+0/3
+				
+1 Pages. Jump to
+. Show
+items in a page.
+Go
+Page:
+1

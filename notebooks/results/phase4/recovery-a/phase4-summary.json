@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "recovery": "PASS",
+  "persistence": "PASS",
+  "producer_restart": "PASS",
+  "source_and_screenshot_hashes": "PASS",
+  "run_id": "8ae839c066b04ed9a76b13c2f622c680",
+  "interruption_seconds": 120.28703689500003,
+  "pause_publications": 2400,
+  "before_spark_offsets": {
+    "2": 404,
+    "1": 368,
+    "0": 394
+  },
+  "final_offsets": {
+    "0": 1369,
+    "1": 1355,
+    "2": 1385
+  },
+  "before_silver_rows": 1151,
+  "final_silver_rows": 4039,
+  "kafka_records": 4109,
+  "business_duplicates": 70,
+  "gold_rows": 6,
+  "gold_revenue_mad": "248147.81",
+  "sliding_rows": 16,
+  "session_rows": 64,
+  "unintended_missing_events": 0,
+  "unintended_duplicate_events": 0,
+  "protected_files": 25,
+  "previous_evidence_files_unchanged": 38,
+  "screenshots": 10,
+  "artifact_hashes_verified": 19,
+  "source_hash_checks": 64,
+  "phase5": "NOT_EXECUTED",
+  "ready_for_phase5": true
+}

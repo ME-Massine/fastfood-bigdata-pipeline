@@ -1,0 +1,82 @@
+[
+  {
+    "event": {
+      "order_id": "SEED-8ae839c066b04ed9a76b13c2f622c680-0",
+      "restaurant_id": "R-001",
+      "customer_id": "C-SEED",
+      "city": "Casablanca",
+      "status": "CREATED",
+      "amount_mad": 100.0,
+      "items_count": 1,
+      "distance_km": 2.5,
+      "courier_id": "L-SEED-0",
+      "event_time": "2026-12-30T00:00:30+00:00"
+    },
+    "partition": 0,
+    "offset": 0
+  },
+  {
+    "event": {
+      "order_id": "SEED-8ae839c066b04ed9a76b13c2f622c680-0",
+      "restaurant_id": "R-001",
+      "customer_id": "C-SEED",
+      "city": "Casablanca",
+      "status": "DELIVERED",
+      "amount_mad": 100.0,
+      "items_count": 1,
+      "distance_km": 2.5,
+      "courier_id": "L-SEED-0",
+      "event_time": "2026-12-30T00:02:00+00:00"
+    },
+    "partition": 0,
+    "offset": 1
+  },
+  {
+    "event": {
+      "order_id": "SEED-8ae839c066b04ed9a76b13c2f622c680-1",
+      "restaurant_id": "R-071",
+      "customer_id": "C-SEED",
+      "city": "Rabat",
+      "status": "CREATED",
+      "amount_mad": 70.0,
+      "items_count": 1,
+      "distance_km": 2.5,
+      "courier_id": "L-SEED-1",
+      "event_time": "2026-12-30T00:00:30+00:00"
+    },
+    "partition": 1,
+    "offset": 0
+  },
+  {
+    "event": {
+      "order_id": "SEED-8ae839c066b04ed9a76b13c2f622c680-1",
+      "restaurant_id": "R-071",
+      "customer_id": "C-SEED",
+      "city": "Rabat",
+      "status": "CANCELLED",
+      "amount_mad": 70.0,
+      "items_count": 1,
+      "distance_km": 2.5,
+      "courier_id": "L-SEED-1",
+      "event_time": "2026-12-30T00:02:00+00:00"
+    },
+    "partition": 1,
+    "offset": 1
+  },
+  {
+    "event": {
+      "order_id": "CLOCK-8ae839c066b04ed9a76b13c2f622c680",
+      "restaurant_id": "R-001",
+      "customer_id": "C-CLOCK",
+      "city": "Casablanca",
+      "status": "CREATED",
+      "amount_mad": 0.0,
+      "items_count": 1,
+      "distance_km": 1.0,
+      "courier_id": "L-CLOCK",
+      "event_time": "2026-12-30T01:05:55+00:00"
+    },
+    "partition": 2,
+    "offset": 1384
+  }
+]

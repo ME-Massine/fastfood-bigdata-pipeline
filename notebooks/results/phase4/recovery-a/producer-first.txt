@@ -1,0 +1,22 @@
+Production run namespace: 5fb6af808bca4f7db5bcf534ae91c15b
+Publishing to kafka:9092 topic 'phase4-8ae839c066b04ed9a76b13c2f622c680' at 20.0 events/s (time scale x1000.0, Ctrl+C to stop)
+  200 events sent, 41 pending
+  400 events sent, 59 pending
+  600 events sent, 54 pending
+  800 events sent, 74 pending
+  1000 events sent, 76 pending
+  1200 events sent, 89 pending
+  1400 events sent, 96 pending
+  1600 events sent, 110 pending
+  1800 events sent, 133 pending
+  2000 events sent, 142 pending
+  2200 events sent, 131 pending
+  2400 events sent, 140 pending
+  2600 events sent, 160 pending
+  2800 events sent, 174 pending
+  3000 events sent, 171 pending
+  3200 events sent, 171 pending
+  3400 events sent, 187 pending
+  3600 events sent, 207 pending
+  3800 events sent, 194 pending
+Stopped after 3984 events.

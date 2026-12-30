@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>FastFood.ma — Rapport final — Jalons 1 et 2</title>
+<meta name="author" content="Massine AMAKHTARI et Amine MOUSSAID">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#e5e7eb;color:#17232e}
+body{font:10pt/1.24 Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:12mm 14mm;position:relative;background:white;break-after:page;margin:8mm auto}
+.page:last-child{break-after:auto}header{height:7mm;font-size:8pt;color:#4d6475;border-bottom:1px solid #bccbd5;display:flex;justify-content:space-between}
+.content{height:257mm;padding-top:3mm}footer{position:absolute;bottom:7mm;left:14mm;right:14mm;display:flex;justify-content:space-between;border-top:1px solid #bccbd5;padding-top:2mm;font-size:8pt;color:#4d6475}
+h1{font-size:18pt;line-height:1.12;color:#164e63;margin:0 0 3mm}h2{font-size:11.3pt;color:#164e63;margin:3mm 0 1.2mm}h3{font-size:10pt;margin:2mm 0 1mm}
+p{margin:1.6mm 0}ul,ol{margin:1.5mm 0;padding-left:5mm}li{margin:0.7mm 0}a{color:#154e70;text-decoration:none}
+table{border-collapse:collapse;width:100%;font-size:8.8pt;margin:2mm 0}th,td{border-bottom:1px solid #c9d4db;padding:1.3mm 1.6mm;text-align:left;vertical-align:top}th{background:#e8f0f4;color:#164e63}td.num{text-align:right;white-space:nowrap}
+pre,code{font-family:Consolas,"Courier New",monospace;font-size:8.3pt}code{overflow-wrap:anywhere}pre{background:#f0f4f6;padding:2mm;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.2;margin:2mm 0}
+.note{background:#edf5f7;border-left:3px solid #167787;padding:2mm 3mm;margin:2.4mm 0}.warning{background:#fff6e8;border-left:3px solid #bb7c27;padding:2mm 3mm;margin:2.4mm 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}.small{font-size:8.7pt}.tiny{font-size:8pt}.muted{color:#506373}.tight p{margin:1mm 0}
+figure{margin:2.3mm 0}figcaption{font-size:8pt;line-height:1.2;margin-top:1.2mm;color:#4d5e6b}img{display:block;max-width:100%}.crop{position:relative;overflow:hidden;background:#f7f9fa;border:1px solid #d6e0e5}.crop img{position:absolute;max-width:none}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:1.5mm;margin:4mm 0}.flow b{border:1px solid #9ab7c5;background:#edf5f7;padding:3mm 2mm;text-align:center;font-size:9pt;flex:1}.flow span{font-size:16pt;color:#177488}
+.cover h1{font-size:33pt;margin-top:15mm;line-height:1.14}.cover .subtitle{font-size:17pt;line-height:1.4;color:#48626e}.cover .authors{margin-top:13mm;font-size:13pt}.cover .contents{margin-top:9mm}.cover .contents td{padding:2mm 1.6mm}.kicker{text-transform:uppercase;letter-spacing:1.2px;font-size:9pt;color:#2a667b}.pill{display:inline-block;border-radius:3px;background:#d9edf1;padding:1.3mm 2.5mm;margin:1mm 1mm 1mm 0;font-size:8.5pt}
+@media print{html,body{background:white}.page{margin:0}}
+</style>
+</head>
+<body>
+
+<section class="page cover" id="couverture">
+<header><span>EMSI · 5<sup>e</sup> année</span><span>Année universitaire 2026–2027</span></header>
+<div class="content">
+<div class="kicker">Projet Écosystème Big Data 2 · Rapport final consolidé</div>
+<h1>FastFood.ma<br>Du batch au<br>pipeline temps réel</h1>
+<p class="subtitle">Spark · Kafka · MinIO<br>Jalon 1 et Jalon 2 — Parties 1 à 6</p>
+<p class="authors"><strong>Massine AMAKHTARI</strong><br><strong>Amine MOUSSAID</strong></p>
+<p>École Marocaine des Sciences de l’Ingénieur · 30 décembre 2026</p>
+<div class="flow"><b>Commandes<br>simulées</b><span>→</span><b>Kafka<br>3 partitions</b><span>→</span><b>Spark<br>2 workers</b><span>→</span><b>MinIO<br>Bronze / Silver / Gold</b></div>
+<p>Objectif : analyser les commandes de Casablanca, Rabat, Marrakech et Tanger,
+du calcul historique du chiffre d’affaires à des indicateurs événementiels durables
+et une reprise vérifiée sur checkpoint.</p>
+<table class="contents"><tr><th>Parcours du rapport</th><th>Pages</th></tr>
+<tr><td>1. Architecture · 2. RDD · 3. Spark SQL et plans</td><td>2–5</td></tr>
+<tr><td>4. GraphFrames · 5. Structured Streaming</td><td>6–7</td></tr>
+<tr><td>6. Production · reprise · garanties et limites</td><td>8–10</td></tr></table>
+<div class="note"><strong>Statut des preuves.</strong> Résultats historiques Jalon 1 conservés ;
+Partie 5, fixtures Phase 3 et reprise Phase 4 sont des scénarios distincts.
+La preuve des stages Partie 3 est complétée par une nouvelle validation batch isolée,
+sans rejouer le streaming ni modifier les résultats historiques.</div>
+<p class="small">Dépôt : <a href="https://github.com/ME-Massine/fastfood-bigdata-pipeline">github.com/ME-Massine/fastfood-bigdata-pipeline</a><br>
+Sujet : <a href="../Projet_EcosystemeBigData2.pdf">Projet_EcosystemeBigData2.pdf</a> ·
+Instructions : <a href="../README.md">README.md</a> · source éditable : <code>docs/rapport-final.html</code>.</p>
+</div><footer><span>Rapport unique · couverture comprise</span><span>1 / 10</span></footer>
+</section>
+
+<section class="page" id="partie1">
+<header><span>FastFood.ma · Jalon 1</span><span>Partie 1 — Architecture</span></header>
+<div class="content">
+<h1>1. Cluster Docker et positionnement</h1>
+<p>Docker Compose déploie Kafka <strong>3.8.1 en KRaft</strong>, Spark <strong>3.5.3</strong>
+(Scala 2.12, Java 17), deux workers de 2 cœurs / 2 Go, MinIO et JupyterLab.
+GraphFrames <strong>0.8.3</strong>, S3A/Hadoop <strong>3.3.4</strong> et Delta Lake
+<strong>3.3.0</strong> sont inclus dans l’image commune driver/executors.</p>
+<table><tr><th>Composant</th><th>Rôle concret</th></tr>
+<tr><td><strong>Driver</strong> — Jupyter</td><td>Crée la SparkSession, construit le DAG, découpe les jobs en stages/tasks, planifie les tâches et reçoit les résultats. UI : 4040.</td></tr>
+<tr><td><strong>Cluster Manager</strong> — Master</td><td>Alloue les ressources des workers aux applications ; adresse <code>spark://spark-master:7077</code>, UI : 8080.</td></tr>
+<tr><td><strong>Workers / Executors</strong></td><td>Les workers lancent les JVM executors (1 536 Mio, 2 cœurs ici). Les executors calculent, conservent cache/shuffle et accèdent à MinIO ; processus Python auxiliaires pour RDD/UDF.</td></tr>
+<tr><td><strong>SparkContext</strong></td><td>Entrée vers le cluster, configuration et soumission des jobs/RDD ; accessible par <code>spark.sparkContext</code>. <code>spark.stop()</code> libère les executors.</td></tr></table>
+<pre>Spark 3.5.3 · appName FastFood-P1-Cluster · defaultParallelism = 4
+Tâches réparties sur spark-worker-1 et spark-worker-2 · topic orders : 3 partitions</pre>
+<figure><div class="crop" style="height:108px"><img src="screenshots/p1_spark_master_2_workers.png" alt="Spark Master : deux workers ALIVE" style="width:1920px;left:-8px;top:-86px"></div>
+<figcaption>Fig. 1 — Extrait natif du Master Jalon 1 : 2 workers, 4 cœurs. <a href="screenshots/p1_spark_master_2_workers.png">Capture intégrale</a>.</figcaption></figure>
+<h2>Deux limites de MapReduce corrigées dans ce projet</h2>
+<p><strong>Itérations et entrées/sorties.</strong> L’enchaînement de jobs MapReduce matérialise les étapes sur disque.
+Le DAG Spark et le cache réduisent les relectures entre itérations de PageRank et des composantes connexes.
+Les shuffles Spark peuvent cependant écrire sur disque : tout n’est pas conservé en RAM.</p>
+<p><strong>Latence et séparation des traitements.</strong> MapReduce vise les fichiers batch ;
+Structured Streaming exploite le même moteur SQL pour consommer Kafka et actualiser les KPI.
+Un trigger de cinq secondes est une cadence visée, pas une garantie de latence.</p>
+<h2>Organisation du lake et persistance</h2>
+<pre>producer → Kafka → lecture typée Spark ┬→ Bronze JSON brut (Partie 5)
+                                      └→ nettoyage / référence statique → Silver Parquet
+Silver → 3 requêtes indépendantes → Gold Delta + sliding/session Parquet
+Volumes persistants : kafka-data, minio-data ; checkpoints sur s3a://lake/</pre>
+<p>Kafka transporte les événements <code>CREATED</code>, <code>PICKED_UP</code>,
+<code>DELIVERED</code>, <code>CANCELLED</code> ; le référentiel contient 200 restaurants.
+Le schéma est explicite ; un statut est un événement, pas une nouvelle commande.</p>
+<p class="small muted">Sources : Compose, Dockerfile, notebook 01 et captures Jalon 1. L’archivage Bronze et
+l’ingestion Silver sont des lecteurs Kafka indépendants ; le code Partie 6 ne relit pas directement Bronze.</p>
+</div><footer><span>Rôles, ressources et choix du moteur — une page</span><span>2 / 10</span></footer>
+</section>
+
+<section class="page" id="partie2">
+<header><span>FastFood.ma · Jalon 1</span><span>Partie 2 — SparkCore / RDD</span></header>
+<div class="content">
+<h1>2. Traitement historique avec les RDD</h1>
+<p>Les résultats sauvegardés portent sur <strong data-fact="part2.n_events">50 000</strong> événements :
+<strong data-fact="part2.n_delivered_events">15 808</strong> livraisons brutes,
+297 doublons exclus, soit <strong data-fact="part2.n_delivered_orders">15 511</strong> commandes livrées uniques.</p>
+<pre>sc.textFile(HISTORY).map(json.loads).filter(status == "DELIVERED")
+  → map(order_id, event) → reduceByKey(premier événement) → values()
+  → map(city, amount_mad) → reduceByKey(somme) → collect()</pre>
+<div class="two"><div>
+<table><tr><th>Ville</th><th>CA (MAD)</th><th>Cmd.</th><th>Panier</th></tr>
+<tr><td>Casablanca</td><td>1 165 375,64</td><td>5 935</td><td>196,36</td></tr>
+<tr><td>Rabat</td><td>692 537,96</td><td>3 599</td><td>192,43</td></tr>
+<tr><td>Tanger</td><td>631 791,22</td><td>3 231</td><td>195,54</td></tr>
+<tr><td>Marrakech</td><td>578 735,90</td><td>2 746</td><td>210,76</td></tr></table>
+</div><div><table><tr><th>Top 5 restaurants</th><th>Livraisons</th></tr>
+<tr><td>R-020 · Tanjia Bladi</td><td>725</td></tr><tr><td>R-106 · Smash Burger</td><td>530</td></tr>
+<tr><td>R-013 · Poulet Braise</td><td>499</td></tr><tr><td>R-126 · Chez Lalla</td><td>448</td></tr>
+<tr><td>R-048 · Burger Lab</td><td>424</td></tr></table></div></div>
+<p>Le panier utilise <code>aggregateByKey((somme, nombre), seqOp, combOp)</code> : une seule
+agrégation pour les deux composantes, puis somme/nombre. <code>takeOrdered(5)</code> produit le top.</p>
+<figure><div class="crop" style="height:360px"><img src="screenshots/p2_dag_ca_par_ville.png" alt="DAG RDD : stages 5 skipped, 6 et 7" style="width:1536px;left:0;top:-286px"></div>
+<figcaption>Fig. 2 — Extrait du DAG natif (80 %), job 4 : trois stages, dont le stage 5 réutilisé (« skipped »). <a href="screenshots/p2_dag_ca_par_ville.png">Capture complète avec métriques des stages</a>.</figcaption></figure>
+<p><strong>Lazy / actions.</strong> <code>map</code>, <code>filter</code>, <code>reduceByKey</code> et
+<code>aggregateByKey</code> construisent le lineage ; <code>count</code>, <code>collect</code> et
+<code>takeOrdered</code> déclenchent les jobs. <code>toDebugString()</code> expose les deux
+<code>ShuffledRDD</code> : déduplication, puis agrégation par ville.</p>
+<p><strong>Shuffle.</strong> Les clés sont redistribuées entre partitions ; cette dépendance large
+sépare les stages. La combinaison locale réduit le trafic : stage 6, 847,8 Kio lus et 872 octets écrits
+dans la capture. Le stage 5 était déjà calculé par une action précédente.</p>
+<p><strong>Tolérance aux pannes.</strong> Le lineage permet de recalculer les partitions perdues à partir
+d’une source conservée ; perdre une sortie de shuffle peut imposer de rejouer son stage parent.
+Un checkpoint coupe un lineage long. Il ne remplace pas la disponibilité de la source.</p>
+<p class="small muted">Source : <a href="../notebooks/results/part2.json">part2.json</a> et notebook 02.
+Résultats historiques conservés, régression actuelle non exécutée : données lake Jalon 1 absentes.</p>
+</div><footer><span>Résultats historiques · aucune régénération du jeu initial</span><span>3 / 10</span></footer>
+</section>
+
+<section class="page" id="partie3">
+<header><span>FastFood.ma · Jalon 1</span><span>Partie 3 — Spark SQL</span></header>
+<div class="content">
+<h1>3. Schémas, jointure et enrichissement SQL</h1>
+<p><code>ORDER_SCHEMA</code> et <code>RESTAURANT_SCHEMA</code> sont des <code>StructType</code> explicites :
+timestamp, chaînes, nombres entiers et montants typés sans inférence. Le notebook déduplique les livraisons,
+recalcule le CA par API DataFrame puis par <code>createOrReplaceTempView</code> / <code>spark.sql</code>.
+Les CA arrondis par ville correspondent à la Partie 2.</p>
+<pre>SELECT city, SUM(amount_mad) AS ca
+FROM (SELECT DISTINCT * FROM orders WHERE status = 'DELIVERED')
+GROUP BY city;
+-- Enrichissement par restaurant_id, puis groupBy(city, category).</pre>
+<table><tr><th>CA par catégorie (MAD arrondis)</th><th>Casablanca</th><th>Marrakech</th><th>Rabat</th><th>Tanger</th></tr>
+<tr><td>marocain</td><td>313 456</td><td>148 825</td><td>105 306</td><td>60 708</td></tr>
+<tr><td>pizza</td><td>178 793</td><td>84 728</td><td>134 625</td><td>233 543</td></tr>
+<tr><td>poulet</td><td>133 965</td><td>70 683</td><td>136 174</td><td>76 877</td></tr>
+<tr><td>sushi</td><td>140 970</td><td>130 798</td><td>97 031</td><td>85 389</td></tr>
+<tr><td>burger</td><td>144 325</td><td>56 718</td><td>110 985</td><td>60 424</td></tr>
+<tr><td>tacos</td><td>132 996</td><td>39 581</td><td>66 016</td><td>87 501</td></tr>
+<tr><td>healthy</td><td>120 870</td><td>47 402</td><td>42 402</td><td>27 349</td></tr></table>
+<h2>UDF Python ou expression native</h2>
+<p><code>distance_band</code> retourne <strong>court</strong> si &lt; 2 km, <strong>moyen</strong> de 2 à 5 km
+inclus, <strong>long</strong> au-delà. Les deux versions donnent 4 110 / 8 698 / 2 703 livraisons.
+Une UDF introduit <code>BatchEvalPython</code>, sérialisation JVM/Python et une boîte noire pour Catalyst.
+<code>when/otherwise</code> reste une expression SQL optimisable et compilable par Tungsten.</p>
+<p>La couche <code>s3a://lake/silver/orders_history/</code> conserve les événements nettoyés et enrichis,
+partitionnés par <code>city</code>, avec <code>event_date</code>. Un filtre de ville permet le partition pruning.</p>
+<h2>Lire <code>explain(True)</code></h2>
+<figure><div class="crop" style="height:167px"><img src="screenshots/p3_explain_true.png" alt="Extrait de explain True : Parsed Logical Plan, Join, Deduplicate, Filter" style="width:1840px;left:-18px;top:-201px"></div>
+<figcaption>Fig. 3 — Partie gauche du plan logique natif ; les longues lignes sont tronquées par le cadrage.
+<a href="screenshots/p3_explain_true.png">Sortie complète conservée</a>.</figcaption></figure>
+<p><strong>Logique analysé :</strong> relations, filtre, déduplication, jointure, agrégation et tri avec types résolus.
+<strong>Optimisé :</strong> filtres et projections poussés, ajout des tests <code>isnotnull</code>,
+déduplication réécrite en agrégat <code>first</code>.
+<strong>Physique :</strong> scans JSON, agrégats partiels/finals et <code>Exchange</code> aux shuffles.</p>
+<p>Le petit référentiel de 200 lignes est diffusé par <code>BroadcastExchange</code> pour un
+<code>BroadcastHashJoin</code> : pas de redistribution de la grande table pour cette jointure.
+Sans broadcast, <code>SortMergeJoin</code> redistribue et trie les deux côtés. Le plan de l’UI et les temps
+mesurés sont analysés page suivante.</p>
+<p class="small muted">Sources : notebook 03, rapport Jalon 1 et <a href="../notebooks/results/part3.json">part3.json</a>.
+Les montants du tableau par catégorie sont arrondis séparément ; ne pas les utiliser comme total exact au centime.</p>
+</div><footer><span>DataFrames explicites · plans logiques et physiques</span><span>4 / 10</span></footer>
+</section>
+
+<section class="page" id="partie3-plans">
+<header><span>FastFood.ma · Jalon 1</span><span>Partie 3 — Plan physique et mesures</span></header>
+<div class="content tight">
+<h1 style="margin-bottom:2mm">3. Suite — SQL UI et comparaison des API</h1>
+<figure><div class="crop" style="height:160px"><img src="screenshots/part3-scheduler/b6d724f4862142b29db161888892e484/job-stages.png" alt="Spark UI natif, job 5 : stage scheduler 13 réussi, traitement P3 ORIGINAL, une tâche sur une" style="width:790px;left:-6px;top:-265px"></div>
+<div class="crop" style="height:240px"><img src="screenshots/p3_dag_jointure.png" alt="DAG SQL historique : Filter, BroadcastExchange et BroadcastHashJoin" style="width:650px;left:-20px;top:-1750px"></div>
+<figcaption>Fig. 4 — Haut : <a href="screenshots/part3-scheduler/b6d724f4862142b29db161888892e484/job-stages.png">Spark UI natif, job 5 / SQL 0, stage scheduler 13</a>,
+nouvelle validation du 30/12/2026 (50 000 événements régénérés). Bas :
+<a href="screenshots/p3_dag_jointure.png">DAG historique SQL 72</a>, 200 restaurants, 15 511 livraisons.</figcaption></figure>
+<p><strong>Preuves distinctes.</strong> Le nouveau run <code>b6d724f4…</code> exécute la jointure/agrégation
+du notebook 03 : six stages réussis (0, 1, 3, 6, 9, 13), 28 groupes ; AQE : huit entrées de stages « skipped ».
+Ces identifiants scheduler diffèrent des blocs <code>WholeStageCodegen</code> du DAG historique.</p>
+<table><tr><th>API</th><th>Typage / exécution</th><th>Optimisation</th></tr>
+<tr><td>RDD</td><td>Objets Python, sans schéma Catalyst</td><td>Transformations explicites ; coûts JVM/Python</td></tr>
+<tr><td>DataFrame / SQL</td><td>Colonnes typées, analyse à l’exécution</td><td>Catalyst ; Tungsten : binaire et codegen JVM</td></tr>
+<tr><td>Dataset</td><td>Scala/Java typés, encodeurs, compilation</td><td>Catalyst/Tungsten ; absent en PySpark</td></tr></table>
+<h2 style="margin:2mm 0 0.4mm">Mesures historiques conservées, meilleur de trois exécutions</h2>
+<table><tr><th>Charge</th><th>RDD (s)</th><th>DataFrame (s)</th><th>SQL (s)</th></tr>
+<tr><td>CA ville, 50 000 lignes</td><td data-fact="part3.benchmark_best_of_3_s.0.temps_s">0,658</td><td data-fact="part3.benchmark_best_of_3_s.1.temps_s">0,383</td><td data-fact="part3.benchmark_best_of_3_s.2.temps_s">0,767</td></tr>
+<tr><td>CA ville, 500 000 lignes (10 copies)</td><td data-fact="part3.benchmark_best_of_3_s.5.temps_s">6,595</td><td data-fact="part3.benchmark_best_of_3_s.6.temps_s">1,450</td><td data-fact="part3.benchmark_best_of_3_s.7.temps_s">1,481</td></tr></table>
+<p>À 500 000 lignes, le DataFrame est 4,5 fois plus rapide que le RDD. Les copies gardent les mêmes IDs ;
+SQL déduplique par <code>DISTINCT *</code>. Ces temps dépendent du petit cluster.</p>
+<table><tr><th>Autre comparaison</th><th>Mesure A</th><th>Mesure B</th></tr>
+<tr><td>Distance, 2 000 000 lignes</td><td>UDF : <span data-fact="part3.timings_s.udf_distance_band">1,279</span> s</td><td>Native : <span data-fact="part3.timings_s.native_distance_band">0,140</span> s</td></tr>
+<tr><td>Jointure, 50 000 lignes</td><td>Broadcast : 0,608 s</td><td>SortMerge : 0,439 s</td></tr></table>
+<p>Le natif distance est environ 9 fois plus rapide. Le broadcast évite un shuffle,
+mais SortMerge est plus rapide dans cette mesure sur 50 000 lignes.</p>
+<div class="warning small" style="padding:1mm 3mm"><strong>Traçabilité.</strong> Série <code>results/part3.json</code> ; autre capture dans le PDF Jalon 1
+(RDD 0,47 s, UDF 0,787 s). Le nouveau run illustre les stages, sans nouveau benchmark.</div>
+</div><footer><span>Benchmark historique, non régressé sur le lake actuel</span><span>5 / 10</span></footer>
+</section>
+
+<section class="page" id="partie4">
+<header><span>FastFood.ma · Jalon 1</span><span>Partie 4 — GraphFrames</span></header>
+<div class="content">
+<h1>4. Relations clients–restaurants</h1>
+<p>Le Silver historique livré donne <strong data-fact="part4.n_vertices">3 713</strong> sommets
+(3 513 clients, 200 restaurants) et <strong data-fact="part4.n_edges">10 540</strong> arêtes uniques
+client → restaurant, avec <code>nb_orders</code> et <code>total_amount</code>.
+<code>id</code> identifie un sommet, <code>src/dst</code> les extrémités d’une arête.</p>
+<figure><div class="crop" style="height:289px"><img src="screenshots/p4_pagerank_top10.png" alt="Top 10 PageRank natif, dix restaurants et leurs scores" style="width:860px;left:-24px;top:-244px"></div>
+<figcaption>Fig. 5 — Top 10 natif, <code>resetProbability=0.15, maxIter=10</code> ; cadrage de la sortie seule.</figcaption></figure>
+<p><strong>Degrés.</strong> Les premiers <code>inDegrees</code> sont R-020 (406 clients), R-106 (290), R-013 (288).
+Par <code>outDegree</code>, C-01816 fréquente 52 restaurants, C-00885 35 et C-00595 32.
+PageRank place R-048 avant R-126, à l’inverse du volume livré : l’audience distincte et la part
+<code>PR(c)/outDegree(c)</code> comptent, pas le nombre de commandes porté par les arêtes.</p>
+<figure><div class="crop" style="height:201px"><img src="screenshots/p4_composantes_connexes.png" alt="Quatre composantes connexes, plus grande 1464 sommets" style="width:951px;left:0;top:-431px"></div>
+<figcaption>Fig. 6 — Sortie native : <span data-fact="part4.n_components">4</span> composantes,
+la plus grande <span data-fact="part4.largest_component">1 464</span> sommets (Casablanca).
+Checkpoint GraphFrames : <code>lake/checkpoints/graphframes/</code>.</figcaption></figure>
+<p><strong>Motifs et recommandation.</strong> <code>(c)-[e1]-&gt;(r1); (c)-[e2]-&gt;(r2)</code>, avec même catégorie
+et <code>r1.id &lt; r2.id</code>, trouve <span data-fact="part4.n_motifs">6 520</span> couples.
+Pour C-01289, amateur de pizza, proposer une pizzeria de sa ville jamais visitée : R-002, la mieux
+classée par PageRank parmi ces candidates.</p>
+<p><strong>Messages.</strong> Chaque arête envoie <code>total_amount</code> vers <code>dst</code> ;
+<code>aggregateMessages(sum(AM.msg))</code> égale <code>groupBy(dst).sum</code> (écart maximal sauvegardé : 0).</p>
+<p><strong>GraphX / GraphFrames / Pregel.</strong> GraphX expose un graphe RDD typé en Scala,
+sans API Python directe. GraphFrames utilise des DataFrames, les motifs et Catalyst, adaptés à PySpark.
+Pregel itère par super-étapes : envoi de messages, combinaison, mise à jour des sommets, puis arrêt sur
+convergence ou limite. PageRank répète ces échanges ; <code>aggregateMessages</code> représente une
+agrégation de messages, réalisée ici par jointure et agrégat DataFrame.</p>
+<p class="small muted">Source : notebook 04 et <a href="../notebooks/results/part4.json">part4.json</a>.
+La séparation des quatre villes explique les quatre composantes.</p>
+</div><footer><span>Résultats et captures historiques conservés</span><span>6 / 10</span></footer>
+</section>
+
+<section class="page" id="partie5">
+<header><span>FastFood.ma · Jalon 2</span><span>Partie 5 — Structured Streaming</span></header>
+<div class="content">
+<h1>5. Kafka, table infinie et watermark</h1>
+<p><code>readStream.format("kafka")</code> lit <code>orders</code>. <code>from_json(value, ORDER_SCHEMA)</code>
+produit des colonnes typées. Trois requêtes indépendantes écrivent la console append,
+Bronze JSON et les comptes ville/statut en console complete, avec trois checkpoints distincts.</p>
+<p><strong>Table infinie.</strong> Kafka ajoute des lignes ; les transformations définissent une table résultat
+incrémentale ; <code>writeStream.start()</code> la matérialise vers le sink. Le modèle est source →
+transformation → sink ; une opération avec état ne recalcule pas tout l’historique à chaque batch.</p>
+<table><tr><th>Mode</th><th>Sortie</th><th>Usage</th></tr><tr><td>append</td><td>Nouvelles lignes définitives</td><td>Brut et fichiers JSON ; fenêtres finalisées Partie 6</td></tr>
+<tr><td>update</td><td>Lignes modifiées au dernier batch</td><td>Principe théorique ; pas de quatrième sink ajouté</td></tr>
+<tr><td>complete</td><td>Table agrégée entière</td><td>Compteurs ville/statut ; groupes conservés en état</td></tr></table>
+<p><strong>Micro-batch / continu.</strong> <code>processingTime="5 seconds"</code> planifie des lots finis d’offsets,
+avec reprise conditionnée au sink. Le traitement continu expérimental vise une latence plus faible,
+avec garantie at-least-once et des opérations limitées ; son intervalle est celui du checkpoint.
+Les agrégations avec état du projet utilisent le moteur micro-batch.</p>
+<figure><div class="two"><div class="crop" style="height:354px"><img src="screenshots/part5/console-complete.png" alt="Première table console complete ville et statut" style="width:1280px;left:-29px;top:-151px"></div>
+<div class="crop" style="height:369px"><img src="screenshots/part5/console-complete.png" alt="Table console complete suivante, seize groupes" style="width:1280px;left:-29px;top:-514px"></div></div>
+<figcaption>Fig. 7 — Deux tables natives successives ; extrait de la capture des logs enregistrés.
+Les Batch IDs 4 et 5 sont attestés par <code>live-progress.json</code>.</figcaption></figure>
+<p><strong>Validation Partie 5 :</strong> <strong data-fact="part5.live.source_rows">480</strong> événements
+Kafka/Bronze réconciliés par multiensemble <code>(topic, partition, offset, payload)</code>,
+<strong>16 groupes</strong> ville/statut ; le dernier compteur console égale le batch.
+Le run ajoute 240 événements à un cumul antérieur de 240 : 480 n’est pas la taille d’un seul envoi.</p>
+<p><strong>Retard observé, sonde séparée :</strong> après maximum 12:20, watermark 12:10,
+l’événement 12:05 (15 minutes derrière le maximum) est rejeté de l’agrégat : compteur de rejets 0 → 1.
+Il reste dans les cinq JSON bruts de la sonde ; 12:15 est accepté. Les instants sont des fixtures,
+pas quinze minutes d’attente réelle. Le watermark seul ne filtre pas le brut ni ne purge les compteurs complete.</p>
+<p class="small muted">Scénario P5 : run <code>97191e604f2848b5804eab8ca17bf38d</code>, 29/12/2026.
+<a href="../notebooks/results/part5/validation.json">validation.json</a> · <a href="partie5-structured-streaming.md">rapport Partie 5 préservé</a>.</p>
+</div><footer><span>Scénario Partie 5 distinct des fenêtres et de la reprise Partie 6</span><span>7 / 10</span></footer>
+</section>
+
+<section class="page" id="partie6">
+<header><span>FastFood.ma · Jalon 2</span><span>Partie 6 — Production</span></header>
+<div class="content">
+<h1>6. Silver et fenêtres métier</h1>
+<p>Le flux Kafka typé est nettoyé avant watermark dix minutes et
+<code>dropDuplicates(["order_id", "status"])</code>. ID/timestamp invalides, ville/statut inconnus,
+articles non positifs, montants/distances nuls, négatifs ou non finis sont exclus.
+La provenance Kafka et <code>raw_json</code> restent disponibles.</p>
+<p>La jointure gauche stream-static diffuse le référentiel restaurants figé et unique par ID.
+Elle ajoute nom, ville de référence, catégorie, indicateur de correspondance et
+<code>distance_band</code>. Une référence inconnue reste dans Silver ; un livreur absent est exclu des sessions.
+Partitions : <code>city</code> et <code>date = to_date(event_time)</code>, en UTC.</p>
+<table><tr><th>Requête / destination</th><th>Définition</th></tr>
+<tr><td><code>part6_silver</code><br><code>silver/orders_clean/</code> · Parquet</td><td>Événements nettoyés, dédupliqués, enrichis ; conserve tous les statuts.</td></tr>
+<tr><td><code>part6_tumbling_gold</code><br><code>gold/kpi_city_10min/</code> · Delta</td><td>Fenêtres fixes 10 min / ville : commandes = CREATED ; CA = montant des seuls DELIVERED ; event_count pour audit.</td></tr>
+<tr><td><code>part6_sliding</code> · Parquet</td><td>Fenêtres 10 min, pas 5 min : CANCELLED / (DELIVERED + CANCELLED) ; ratio nul SQL si aucun terminal.</td></tr>
+<tr><td><code>part6_sessions</code> · Parquet</td><td>Session par courier_id, gap 5 min. Durée observée = dernier − premier événement ; span Spark = durée observée + 300 s.</td></tr></table>
+<p>Chaque requête possède un checkpoint durable <code>checkpoints/jalon2/part6_…</code>.
+Les trois agrégats relisent Silver avec schéma et watermark explicites : aucun chaînage de deux
+opérateurs avec état dans le même plan. Append publie des groupes finalisés ; sans progression
+du temps événementiel, le dernier groupe reste ouvert, même après dix minutes d’horloge.</p>
+<div class="warning"><strong>Limite imposée par l’API.</strong> <code>event_time</code> n’est pas dans la clé
+de déduplication ; Spark 3.5.3 rejette le trop tardif mais ne purge pas ces clés par watermark.
+L’état est <strong>non borné</strong>. Ajouter le timestamp changerait la clé ; remplacer l’API requise
+par une autre politique nécessiterait une décision et une migration.</div>
+<h2>Deux scénarios distincts, à ne pas additionner</h2>
+<table><tr><th>Scénario</th><th>Silver</th><th>Gold / fenêtres</th></tr>
+<tr><td><strong>Phase 3 — fixtures fixes</strong><br>run <code>b81e61c7…</code></td><td>21 entrants initiaux − 8 invalides − 2 doublons = 11 ; final 13 après étapes tardives</td><td>3 Gold, 230 MAD ; 7 sliding, 3 sessions ; durées observées 360/60/360 s, sans inclure le gap</td></tr>
+<tr><td><strong>Phase 4 — reprise réelle</strong><br>run <code>8ae839c0…</code></td><td>4 109 publications − 70 doublons = 4 039 ; zéro rejet invalide/tardif</td><td>6 Gold, 248 147,81 MAD ; 16 sliding, 64 sessions</td></tr></table>
+<p class="small">Chemins métier sous <code>s3a://lake/</code>. Les validations écrivent exclusivement dans leurs
+préfixes <code>validation/part6/&lt;UUID&gt;/</code> et <code>validation/phase4/&lt;UUID&gt;/</code> ; les tables métier
+ne sont pas remplacées pour produire des preuves.</p>
+<h2>Exemples finalisés — Phase 4 uniquement</h2>
+<table><tr><th>Sliding Casablanca, 00:30–00:40</th><th>Session L-CAS-01</th></tr>
+<tr><td><span data-fact="sliding.8.cancelled_count">43</span> annulations /
+<span data-fact="sliding.8.terminal_count">518</span> terminaux = 8,301 %.<br>
+Le pas de cinq minutes fait appartenir un événement à deux fenêtres.</td>
+<td><span data-fact="sessions.0.event_count">74</span> événements ;
+<span data-fact="sessions.0.observed_duration_seconds">201</span> s observées +
+<span data-fact="sessions.0.inactivity_gap_seconds">300</span> s d’inactivité =
+<span data-fact="sessions.0.session_span_seconds">501</span> s de span.</td></tr></table>
+<p class="small muted">Sources : <a href="partie6-production-pipeline.md">documentation Partie 6</a>,
+<a href="../notebooks/results/part6/attempt1/validation.json">fixtures Phase 3</a> et
+<a href="../notebooks/results/phase4/recovery-a/validation.json">reprise Phase 4</a>.</p>
+</div><footer><span>Schémas, métriques et quatre checkpoints séparés</span><span>8 / 10</span></footer>
+</section>
+
+<section class="page" id="reprise">
+<header><span>FastFood.ma · Jalon 2</span><span>Partie 6 — Reprise réelle, Phase 4</span></header>
+<div class="content">
+<h1>6. Reprise, Gold et persistance</h1>
+<p>Le processus producteur à 20 événements/s (cycles compressés ×1 000) reste actif pendant l’arrêt de Silver, de
+00:33:34.957059 à 00:35:35.240823 UTC : <strong>120,287 s</strong>
+(mesure monotone exacte : 120,287036895 s). Il publie <strong data-fact="phase4.pause_publications">2 400</strong>
+messages supplémentaires entre les relevés de pause. Les lecteurs de KPI restent actifs.</p>
+<table><tr><th>Étape (p0 / p1 / p2, fins exclusives)</th><th>Kafka</th><th>Spark committé</th><th>Silver / Gold</th></tr>
+<tr><td>Arrêt stabilisé — batch 12</td><td>444 / 410 / 456</td><td>394 / 368 / 404</td><td>1 151 / 2</td></tr>
+<tr><td>Fin de pause</td><td>1 246 / 1 232 / 1 232</td><td>394 / 368 / 404</td><td>Silver inchangé</td></tr>
+<tr><td>Final — batch 21</td><td><strong>1 369 / 1 355 / 1 385</strong></td><td><strong>1 369 / 1 355 / 1 385</strong></td><td><strong>4 039 / 6</strong></td></tr></table>
+<p>Le checkpoint et le <code>query.id</code> sont conservés ; seul <code>runId</code> change.
+Le batch 13 planifié, annulé par <code>stop()</code> avant commit, est rejoué depuis le batch 12.
+L’oracle indépendant compare Kafka et le multiensemble de provenance/payload Silver :
+<strong data-fact="phase4.kafka_records">4 109</strong> messages,
+<strong data-fact="phase4.business_duplicates">70</strong> doublons métier,
+<strong data-fact="phase4.final_silver_rows">4 039</strong> uniques ; aucune perte ou duplication involontaire détectée.</p>
+<table><tr><th>Gold finalisé (fenêtre UTC)</th><th>CREATED</th><th>DELIVERED</th><th>CA livré MAD</th></tr>
+<tr><td>Casablanca · 00:00–00:10 (référence)</td><td>1</td><td>1</td><td>100,00</td></tr>
+<tr><td>Rabat · 00:00–00:10 (référence)</td><td>1</td><td>0</td><td>0,00</td></tr>
+<tr><td>Casablanca · 00:30–00:40</td><td>525</td><td>475</td><td>97 336,08</td></tr>
+<tr><td>Marrakech · 00:30–00:40</td><td>268</td><td>239</td><td>48 474,71</td></tr>
+<tr><td>Rabat · 00:30–00:40</td><td>330</td><td>296</td><td>56 002,45</td></tr>
+<tr><td>Tanger · 00:30–00:40</td><td>272</td><td>242</td><td>46 234,57</td></tr>
+<tr><th>Total</th><th data-fact="recovery.gold_orders">1 397</th><th>1 253</th><th data-fact="phase4.gold_revenue_mad">248 147,81</th></tr></table>
+<p class="small">Composition des 4 109 messages : 4 événements de référence + 3 984 publications du premier
+processus + 120 du second + 1 marqueur CLOCK futur. Le marqueur avance le maximum de 30 min pour finaliser
+les événements publiés (watermark 00:55:55) ; sa propre fenêtre reste ouverte. Il ne simule pas 30 min d’attente.</p>
+<figure><div class="crop" style="height:290px"><img src="screenshots/phase4/8ae839c066b04ed9a76b13c2f622c680/delta-history.png" alt="DESCRIBE HISTORY Delta : versions 0 à 15, STREAMING UPDATE" style="width:1200px;left:-24px;top:-191px"></div>
+<figcaption>Fig. 8 — Extrait natif de <code>DESCRIBE HISTORY</code>, relu aussi depuis un driver neuf.
+Version 2 : deux lignes ; version 15 : quatre lignes supplémentaires.</figcaption></figure>
+<p><strong>Persistance :</strong> après redémarrage propre de Kafka/MinIO, un driver neuf reprend les
+quatre checkpoints avec zéro nouvelle entrée ; mêmes query IDs, offsets et hashes des quatre tables.
+<strong data-fact="persistence.pre_restart_files_preserved">1 608</strong> objets préexistants gardent leur taille.
+Deux processus producteurs de même seed ont des UUID/IDs complets disjoints.</p>
+<p class="small muted">Sources Phase 4 : <a href="../notebooks/results/phase4/recovery-a/phase4-summary.json">bilan</a>,
+<a href="../notebooks/results/phase4/recovery-a/persistence.json">persistance</a>, messages Kafka et progrès complets conservés.</p>
+</div><footer><span>Scénario contrôlé du 30/12/2026 · aucun nouveau runtime en Phase 5</span><span>9 / 10</span></footer>
+</section>
+
+<section class="page" id="garanties">
+<header><span>FastFood.ma · Synthèse</span><span>Offsets, garanties et limites</span></header>
+<div class="content">
+<h1>6. Offsets et exactly-once : portée réelle</h1>
+<p>La source Kafka Spark ne committe pas sa progression dans les consumer groups Kafka.
+Elle reprend via les journaux <code>offsets/</code>, <code>commits/</code> et <code>state/</code> du checkpoint.
+<code>startingOffsets</code> ne remplace pas un checkpoint déjà présent.</p>
+<figure><div class="crop" style="height:126px"><img src="screenshots/phase4/8ae839c066b04ed9a76b13c2f622c680/kafka-consumer-groups.png" alt="Sortie Kafka consumer groups : observateur committé 394/368/404, fins 1369/1355/1385" style="width:1500px;left:-598px;top:-294px"></div>
+<figcaption>Fig. 9 — Colonnes centrales de la vraie commande <code>kafka-consumer-groups.sh --describe</code>.
+Le cadrage isole PARTITION / CURRENT-OFFSET / LOG-END-OFFSET / LAG ; sortie intégrale liée dans les preuves.</figcaption></figure>
+<p>Le groupe <code>phase4-observer-8ae839c0…</code> est un observateur séparé, committé une seule fois
+à 394/368/404. Son lag final 975/987/981 ne mesure pas le lag Spark, qui est nul aux bornes finales.
+Le groupe est sans membre actif ; aucun commit d’observateur n’est présenté comme un commit Spark.</p>
+<figure><div class="crop" style="height:159px"><img src="screenshots/phase4/8ae839c066b04ed9a76b13c2f622c680/additional/lake-layers-listing.png" alt="Extrait mc ls recursive local lake montrant Bronze et chemins Silver Gold isolés" style="width:1500px;left:-300px;top:-263px"></div>
+<figcaption>Fig. 10 — Extrait exact de <code>mc ls --recursive local/lake/</code> : Bronze conservé,
+Silver/Gold de validation sous <code>validation/phase4/&lt;UUID&gt;/</code>. Le cadrage tronque des fins de lignes ;
+<a href="../notebooks/results/phase4/recovery-a/lake-listing.txt">listing intégral</a> conservé.</figcaption></figure>
+<table><tr><th>Maillon</th><th>Condition de la garantie et limite</th></tr>
+<tr><td>Source et checkpoint</td><td>Kafka rejouable dans sa rétention ; offsets, commits et état durables associés au même plan/source/sink. Un segment expiré ou un checkpoint perdu n’est pas recréé par le moteur.</td></tr>
+<tr><td>Parquet / Delta</td><td>Le sink fichier natif et son <code>_spark_metadata</code> définissent les fichiers committés ; les lecteurs doivent respecter ce journal. Delta suit les transactions requête/batch. Aucun écrivain concurrent de cette table sur MinIO n’est qualifié.</td></tr>
+<tr><td>Console / métier</td><td>La console n’est ni transactionnelle ni durable. La déduplication métier n’est pas une preuve d’exactly-once du transport et son état reste non borné. Les trois sorties Gold ne forment pas une transaction globale.</td></tr></table>
+<div class="warning small"><strong>Limites du résultat.</strong> Historique lake Jalon 1 absent : conservation de fichiers,
+pas régression complète. Reprise sur interruption contrôlée, avec annulation d’un batch, pas crash brutal du host.
+Pas de qualification de corruption, expiration Kafka, panne réseau durable, multi-driver ni charge longue durée.
+Les événements du simulateur jamais publiés ne font pas partie des comptes Kafka. Un trigger dépassé n’est pas masqué.</div>
+<p class="small"><strong>Livrables et sources.</strong> Ce rapport couvre les six parties en dix pages, couverture comprise.
+<a href="../README.md">README</a> : toutes les commandes ; <a href="soutenance-10-min.md">guide de soutenance</a> : déroulé de dix minutes.
+Les rapports Jalon 1 et Partie 5 restent intacts. <a href="verification-finale.md">Matrice de conformité</a> et
+<a href="jalon2-validation.md">preuves de validation</a> détaillent scénarios, captures et limites.</p>
+<p class="tiny muted">Références techniques : documentation versionnée Spark 3.5.3 (Structured Streaming, Kafka),
+GraphFrames 0.8.3 et Delta streaming ; implémentation et dépendances dans le dépôt.
+L’interface de consultation des logs des captures Jalon 2 est explicitement une vue de sorties enregistrées.</p>
+</div><footer><span>Résultats vérifiés dans leur périmètre · sources et preuves préservées</span><span>10 / 10</span></footer>
+</section>
+</body></html>

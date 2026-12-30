@@ -1,0 +1,8 @@
+[
+  "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver/city=Casablanca/date=2026-12-30/part-00006-6bc54e53-7c3a-423c-b878-9163789c710e.c000.snappy.parquet",
+  "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver/city=Rabat/date=2026-12-30/part-00000-ecc923bd-889b-4d3f-92b7-fb611c81c4a6.c000.snappy.parquet",
+  "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver/city=Casablanca/date=2026-12-30/part-00007-b050e831-4c90-4ca2-b4f5-4b11ad5efc89.c000.snappy.parquet",
+  "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver/city=Casablanca/date=2026-12-30/part-00000-707c05ae-bbbf-4580-91a7-86841ad8535e.c000.snappy.parquet",
+  "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver/city=Rabat/date=2026-12-30/part-00007-d6f7ac00-c0ca-4b3e-bb56-28c636664dfe.c000.snappy.parquet",
+  "s3a://lake/validation/part6/b81e61c7f130489fb4ed32140de983cd/silver/city=Casablanca/date=2026-12-30/part-00004-8a0d6537-642d-4153-9e75-e3c1d5f5c972.c000.snappy.parquet"
+]

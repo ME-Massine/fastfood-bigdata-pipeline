@@ -1,0 +1,56 @@
+[
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-30 00:00:00",
+    "window_end": "2026-12-30 00:10:00",
+    "order_count": 1,
+    "event_count": 2,
+    "delivered_count": 1,
+    "revenue_mad": "100.00"
+  },
+  {
+    "city": "Rabat",
+    "window_start": "2026-12-30 00:00:00",
+    "window_end": "2026-12-30 00:10:00",
+    "order_count": 1,
+    "event_count": 2,
+    "delivered_count": 0,
+    "revenue_mad": "0.00"
+  },
+  {
+    "city": "Casablanca",
+    "window_start": "2026-12-30 00:30:00",
+    "window_end": "2026-12-30 00:40:00",
+    "order_count": 525,
+    "event_count": 1526,
+    "delivered_count": 475,
+    "revenue_mad": "97336.08"
+  },
+  {
+    "city": "Marrakech",
+    "window_start": "2026-12-30 00:30:00",
+    "window_end": "2026-12-30 00:40:00",
+    "order_count": 268,
+    "event_count": 767,
+    "delivered_count": 239,
+    "revenue_mad": "48474.71"
+  },
+  {
+    "city": "Rabat",
+    "window_start": "2026-12-30 00:30:00",
+    "window_end": "2026-12-30 00:40:00",
+    "order_count": 330,
+    "event_count": 958,
+    "delivered_count": 296,
+    "revenue_mad": "56002.45"
+  },
+  {
+    "city": "Tanger",
+    "window_start": "2026-12-30 00:30:00",
+    "window_end": "2026-12-30 00:40:00",
+    "order_count": 272,
+    "event_count": 783,
+    "delivered_count": 242,
+    "revenue_mad": "46234.57"
+  }
+]

@@ -1,278 +1,277 @@
-# FastFood.ma — Real-time Big Data pipeline (Spark + Kafka + MinIO)
+# FastFood.ma — Spark, Kafka et Data Lake MinIO
 
-University project for the **Écosystème Big Data 2** course (EMSI, 5th year).
-FastFood.ma is a fictional food delivery platform operating in Casablanca, Rabat, Marrakech and Tanger.
-Its orders are processed with Apache Spark (SparkCore, Spark SQL, GraphFrames, and later
-Structured Streaming) and stored in a MinIO data lake (bronze / silver / gold).
+Projet en binôme du module **Écosystème Big Data 2**, EMSI, 5e année, 2026–2027.
+Massine AMAKHTARI et Amine MOUSSAID. Objectif : analyser les commandes de
+Casablanca, Rabat, Marrakech et Tanger, du CA historique aux KPI événementiels
+durables et à la reprise sur checkpoint.
 
-```
-producer.py ──► Kafka (topic orders, 3 partitions) ──► Spark ──► MinIO  lake/{bronze,silver,gold}
-```
+**Livrables : [rapport français unique — 10 pages](docs/rapport-final.pdf),
+[source éditable HTML/CSS](docs/rapport-final.html),
+[guide de soutenance — 10 minutes](docs/soutenance-10-min.md),
+[conformité et vérifications](docs/verification-finale.md).**
 
-| Milestone | Content | Status |
-|---|---|---|
-| Milestone 1 | Part 1 cluster · Part 2 RDD · Part 3 Spark SQL · Part 4 GraphFrames | ✅ this repo |
-| Milestone 2 — Part 5 | Structured Streaming, Bronze JSON, console counts, watermark evidence | implemented and runtime validated; see validation report |
-| Milestone 2 — Part 6 | Production pipeline, Silver, Gold Delta, recovery demonstration | next contributor |
+La soutenance prévoit le streaming **en direct à 4:00–6:00**, avec driver préparé
+avant le passage, topic UUID neuf et sorties/checkpoints de démonstration isolés.
+Les commandes exactes et signaux de progression sont dans le guide ; les preuves
+enregistrées et lectures batch y servent uniquement de repli.
 
-## Repository layout
+Les six parties sont implémentées ; les phases 0–4 sont validées dans le
+périmètre documenté. La Phase 5 consolide les livrables sans nouvelle expérience.
+Les rapports [Jalon 1](docs/rapport.pdf) / [LaTeX](docs/rapport.tex) et
+[Partie 5](docs/partie5-structured-streaming.pdf) / [Markdown](docs/partie5-structured-streaming.md)
+restent intacts avec leurs preuves.
 
-```
-docker-compose.yml            Kafka (KRaft), Spark master + 2 workers, MinIO, Jupyter
-docker/spark/                 Shared image for Spark and Jupyter (Spark 3.5.3, S3A and GraphFrames jars)
-producer/producer.py          Order event generator (--mode file | kafka)
-producer/generate_restaurants.py   Generates data/restaurants.json (200 restaurants)
-data/restaurants.json         Restaurant reference data (JSON Lines)
-notebooks/01_cluster_setup.ipynb        Part 1
-notebooks/02_rdd_batch.ipynb            Part 2
-notebooks/03_sparksql_dataframes.ipynb  Part 3
-notebooks/04_graphframes.ipynb          Part 4
-notebooks/part5_streaming.py            Part 5: live Kafka / console / Bronze JSON
-notebooks/validate_part5.py             Part 5: live integration + deterministic late-event probe
-notebooks/common/             SparkSession factory and explicit schemas, shared by all notebooks
-notebooks/results/            JSON results/timings written by the notebooks (used for comparisons)
-docs/rapport.tex              Report (French, LaTeX): theory answers, results, screenshots
-docs/screenshots/             Screenshots included in the report
-docs/partie5-structured-streaming.md    Part 5 theory, design and evidence explanation
-docs/jalon2-validation.md      Actual validation commands, results and limitations
-docs/jalon2-handover.md        Handover: this contribution ends after Phase 2 / Part 5
+## Architecture et stack
+
+```text
+producteur → Kafka orders (3 partitions)
+  ├→ Partie 5 : console append + Bronze JSON + comptes ville/statut complete
+  └→ Partie 6 : schéma → nettoyage → watermark → déduplication
+               + restaurants statiques → Silver Parquet city/date
+Silver → 3 lecteurs indépendants → Gold Delta tumbling + sliding/session Parquet
+Chaque requête possède son propre checkpoint durable sur MinIO.
 ```
 
-## Prerequisites
+Le producteur historique `producer.py --mode file|kafka` reste inchangé.
+`production_producer.py` ajoute un UUID par lancement Kafka pour éviter les
+collisions d'IDs, en conservant les IDs des statuts et doublons d'une commande.
+La Partie 6 lit directement Kafka ; son archivage Bronze reste une requête
+indépendante de Partie 5.
 
-- Docker Desktop (or Docker Engine) with Docker Compose v2, and **≥ 8 GB of RAM** allocated to Docker.
-- These ports must be free: 8080–8082, 8888, 4040–4041, 7077, 9000, 9001, 9094.
-
-## 1. Start the cluster
-
-```bash
-cp .env.example .env            # optional: change the MinIO credentials
-docker compose up -d --build    # the first build downloads Spark plus the jars (~5 minutes)
-docker compose ps
-```
-
-Two one-shot services run at startup:
-- `kafka-init` creates the `orders` topic with 3 partitions;
-- `minio-init` creates the `lake` bucket.
-
-Check them with `docker compose logs kafka-init minio-init`.
-
-| Interface | URL |
+| Élément | Version / configuration validée |
 |---|---|
-| Spark Master UI (should show 2 alive workers) | http://localhost:8080 |
-| JupyterLab (no token) | http://localhost:8888 |
-| Spark driver UI (jobs, stages, DAG, SQL), while a notebook runs | http://localhost:4040 |
-| MinIO console (`minioadmin` / `minioadmin`) | http://localhost:9001 |
+| Spark / PySpark | 3.5.3, standalone, Master + deux workers de 2 cœurs / 2 Go |
+| Scala / Java | 2.12 / 17, image commune driver et executors |
+| Kafka | 3.8.1, KRaft, topic orders à trois partitions |
+| GraphFrames | 0.8.3 pour Spark 3.5 / Scala 2.12 |
+| Delta Lake | 3.3.0, factory Jalon 2 avec extensions Delta |
+| MinIO / S3A | bucket lake, Hadoop et hadoop-aws 3.3.4 |
+| Interface / code | JupyterLab 4.2.5, Python, confluent-kafka 2.6.0 |
 
-## 2. Generate the data and load it into the bronze layer
+## Prérequis et démarrage
 
-```bash
-# 50,000 order events (~5% late, ~2% duplicates)
-docker compose exec jupyter python /workspace/producer/producer.py --mode file --n 50000 \
-    --output /workspace/data/orders_history.jsonl
-
-# copy the history and the restaurant reference data to MinIO
-docker compose run --rm mc cp /data/orders_history.jsonl local/lake/bronze/history/orders_history.jsonl
-docker compose run --rm mc cp /data/restaurants.json     local/lake/bronze/reference/restaurants.json
-```
-
-`data/restaurants.json` is committed. To regenerate it: `python producer/generate_restaurants.py`
-(deterministic, seed 42).
-
-## 3. Run the notebooks (in order)
-
-Open http://localhost:8888 and run `notebooks/01_…` through `04_…`, one at a time.
-Each notebook stops its SparkSession at the end, which frees the cores for the next one.
-Take the Spark UI screenshots (port 4040) **before** the last cell (`spark.stop()`).
-
-Or run them headless; the outputs are saved inside the notebooks:
-
-```bash
-for nb in 01_cluster_setup 02_rdd_batch 03_sparksql_dataframes 04_graphframes; do
-  docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace \
-      --ExecutePreprocessor.timeout=1800 /workspace/notebooks/$nb.ipynb
-done
-```
+Docker Desktop/Engine et Compose v2 ; **au moins 8 Go de RAM** attribués à
+Docker. Ports libres : 8080–8082, 8888, 4040–4041, 7077, 9000, 9001, 9094.
+Depuis PowerShell à la racine :
 
 ```powershell
-# Windows PowerShell
+# Facultatif, seulement si .env est absent : Copy-Item .env.example .env
+docker compose config --quiet
+docker compose up -d --no-build
+docker compose ps
+# Première installation seulement, si l'image manque :
+# docker compose build spark-master
+# docker compose up -d --no-build
+```
+
+`kafka-init` crée orders et `minio-init` crée lake ; contrôler leurs logs en cas
+d'erreur. Kafka et MinIO doivent être healthy avant de lancer Spark.
+
+| Interface | Adresse locale |
+|---|---|
+| Master Spark | http://localhost:8080 |
+| JupyterLab | http://localhost:8888 |
+| UI du driver actif | http://localhost:4040 (ou 4041) |
+| MinIO | http://localhost:9001 ; défaut local minioadmin / minioadmin |
+
+Kafka : `kafka:9092` dans Docker, `localhost:9094` sur l'hôte.
+Les identifiants sont ceux du développement local ; MinIO peut être configuré
+dans .env. Les volumes `kafka-data` et `minio-data` sont persistants, avec noms
+réels dépendants de Compose. **Ne supprimer ni volumes ni checkpoints.**
+`docker compose down` conserve les volumes ; source, plan, destination et
+checkpoint doivent rester associés pour reprendre.
+
+## Exécuter les six parties
+
+### Parties 1 à 4 — batch et graphes
+
+Ouvrir Jupyter et exécuter les notebooks dans l'ordre, un seul driver à la fois :
+
+| Partie | Notebook | Résultat |
+|---|---|---|
+| 1 | [01_cluster_setup.ipynb](notebooks/01_cluster_setup.ipynb) | versions, ressources et répartition des tâches |
+| 2 | [02_rdd_batch.ipynb](notebooks/02_rdd_batch.ipynb) | CA, panier, top 5, lineage et DAG |
+| 3 | [03_sparksql_dataframes.ipynb](notebooks/03_sparksql_dataframes.ipynb) | SQL, schémas, jointure, UDF/native et Silver historique |
+| 4 | [04_graphframes.ipynb](notebooks/04_graphframes.ipynb) | degrés, PageRank, composantes, motifs et messages |
+
+**Historique lake Jalon 1 absent localement.** Les notebooks sauvegardés sont
+consultables ; leurs résultats ne sont pas une régression récente. Pour les
+reproduire, récupérer le jeu d'origine s'il est disponible ou travailler sur
+**une copie de travail et un lake dédiés** avec un nouveau jeu. Les cellules
+écrivent les JSON de résultats et Silver : ne pas réexécuter sur les preuves
+conservées. Un nouveau jeu ne reproduira pas les chiffres historiques.
+
+Dans cet environnement dédié seulement :
+
+```powershell
+docker compose exec -T jupyter python /workspace/producer/producer.py --mode file --n 50000 --output /workspace/data/orders_history.jsonl
+docker compose run --rm mc cp /data/orders_history.jsonl local/lake/bronze/history/orders_history.jsonl
+docker compose run --rm mc cp /data/restaurants.json local/lake/bronze/reference/restaurants.json
 foreach ($nb in "01_cluster_setup","02_rdd_batch","03_sparksql_dataframes","04_graphframes") {
-  docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace `
-      --ExecutePreprocessor.timeout=1800 /workspace/notebooks/$nb.ipynb
+  docker compose exec -T jupyter jupyter nbconvert --to notebook --execute `
+    --output-dir /workspace/notebooks/results/reexecution `
+    --ExecutePreprocessor.timeout=1800 "/workspace/notebooks/$nb.ipynb"
 }
 ```
 
-> **Windows + Git Bash:** Git Bash rewrites container paths such as `/data/...` and `/workspace/...`
-> into Windows paths. Run these commands from PowerShell, or prefix them with `MSYS_NO_PATHCONV=1`.
+Les sources notebook ne sont pas réécrites par cette commande, mais leurs cellules
+modifient données/résultats : l'isolation reste nécessaire. Les notebooks 03/04
+dépendent des précédents. Pour une capture de DAG, garder le driver actif.
 
-Notebooks 03 and 04 read `notebooks/results/part2.json` (written by 02), and notebook 04 reads the
-silver layer written by 03. Run them in order.
+### Partie 5 — Structured Streaming
 
-## 4. Check the data lake
+Dans deux terminaux, avec le cluster sain :
 
-```bash
+```powershell
+# A : trois requêtes ; checkpoints part5_* existants
+docker compose exec -T -w /workspace/notebooks jupyter python -u part5_streaming.py
+# B : commande historique du sujet, comportement inchangé
+docker compose exec -T jupyter python /workspace/producer/producer.py --mode kafka --rate 20
+```
+
+Ctrl+C arrête proprement ; `--seconds 45` borne le premier script.
+Bronze `s3a://lake/bronze/orders_raw/` conserve le payload exact dans
+`raw_json`, les colonnes typées et la provenance Kafka. Pour rejouer Bronze,
+parser **raw_json** avec le schéma : le document externe n'est pas le payload seul.
+Le watermark ne filtre pas le brut et ne purge pas les comptes complete.
+
+La validation Partie 5 est déjà sauvegardée ; ne pas relancer son validateur
+sur ses fichiers de preuve, qu'il réécrit. Les nouvelles publications s'accumulent
+dans Kafka/Bronze. Le producteur UUID de Partie 6 peut aussi alimenter l'archivage.
+
+### Partie 6 — production
+
+Le référentiel doit exister et rester stable pendant une reprise :
+
+```powershell
+docker compose run --rm mc stat local/lake/bronze/reference/restaurants.json
+# Seulement si absent, sans remplacer un objet existant :
+# docker compose run --rm mc cp /data/restaurants.json local/lake/bronze/reference/restaurants.json
+# A : un seul propriétaire des quatre checkpoints Partie 6
+docker compose exec -T -w /workspace/notebooks jupyter python -u part6_pipeline.py
+# B : UUID neuf à chaque lancement
+docker compose exec -T jupyter python -u /workspace/producer/production_producer.py --rate 20
+```
+
+Les quatre requêtes append ont un trigger de cinq secondes :
+
+| Sortie sous s3a://lake/ | Format et métrique | Checkpoint sous checkpoints/jalon2/ |
+|---|---|---|
+| silver/orders_clean/ | Parquet city/date, nettoyé et enrichi | part6_silver/ |
+| gold/kpi_city_10min/ | Delta, tumbling 10 min : CREATED, CA des DELIVERED | part6_tumbling_gold/ |
+| gold/cancellation_city_sliding/ | Parquet, 10 min / pas 5 min : annulations parmi terminaux | part6_sliding/ |
+| gold/courier_sessions/ | Parquet, gap 5 min : durée observée distincte des 300 s | part6_sessions/ |
+
+Chaque lecteur Silver réapplique schéma et watermark dix minutes. Append attend
+la finalisation événementielle : l'attente murale seule ne clôt pas le dernier groupe.
+
+```powershell
+# Table métier uniquement si elle a déjà été créée :
+docker compose exec -T -w /workspace/notebooks jupyter python part6_pipeline.py --inspect-gold
 docker compose run --rm mc ls --recursive local/lake/
+# Nouveau test ciblé facultatif : dossier/topic UUID neufs, aucun autre driver
+docker compose exec -T -w /workspace/notebooks jupyter python -u validate_part6.py
 ```
 
-After milestone 1 you should see:
+Les preuves de qualification sont sur des chemins **isolés**, distincts des
+tables métier ; leur consultation est décrite dans le
+[guide de soutenance](docs/soutenance-10-min.md).
 
-```
-bronze/history/orders_history.jsonl
-bronze/reference/restaurants.json
-silver/orders_history/city=<city>/part-*.snappy.parquet
-checkpoints/graphframes/...
-```
+### Reprise complète — optionnelle, déjà validée
 
-## Kafka producer (milestone 2)
-
-### Jalon 2 infrastructure (phases 0–1)
-
-The shared image includes the Spark 3.5.3 Kafka connector and Delta Lake 3.3.0.
-Kafka data and KRaft metadata persist in the `kafka-data` named volume; MinIO
-continues to use `minio-data`. Never remove these volumes to restart a query.
-Kafka uses its Compose service name `kafka:9092` internally; an unrelated host
-container named `kafka` can coexist with this project's broker.
-
-For Parts 5–6, use `common.streaming.get_streaming_spark()` in a fresh kernel.
-It enables Delta only for that session. `common.streaming` also supplies lake
-paths, distinct named checkpoints, a 10-minute watermark, a 5-second trigger,
-and explicit-schema Kafka parsing. The existing Jalon 1 session factory is unchanged.
-Only one driver should write a given Delta table on this S3-compatible storage.
-
-Build/start and run the isolated connector smoke probe:
+Environ cinq à six minutes, dont **120 secondes réelles** sans ingestion.
+Elle crée des objets isolés et les conserve. Ne pas relancer pour consulter
+le rapport. Pour un nouveau scénario, sans autre driver actif :
 
 ```powershell
-docker compose build spark-master
-docker compose up -d --no-build
-docker compose exec -w /workspace/notebooks jupyter python smoke_phase1.py
-# Optional persistence check; retains all named volumes and existing objects:
-docker compose up -d --no-deps --force-recreate kafka minio
-docker compose exec -w /workspace/notebooks jupyter python smoke_phase1.py --verify results/phase1-smoke.json
+$recoveryName = "phase4-" + [guid]::NewGuid().ToString("N")
+docker compose exec -T -w /workspace/notebooks jupyter python -u validate_phase4.py --output "results/phase4/$recoveryName"
+# Après terminaison du driver ; volumes conservés
+python scripts/collect_phase4_evidence.py "notebooks/results/phase4/$recoveryName" --restart
+docker compose exec -T -w /workspace/notebooks jupyter python -u validate_phase4.py --verify "results/phase4/$recoveryName"
+python scripts/collect_phase4_evidence.py "notebooks/results/phase4/$recoveryName"
 ```
 
-Wait for Kafka and MinIO to become healthy before the verification command.
-The probe retains its unique test topic and `lake/smoke/phase1/<run-id>/` objects,
-and records results in `notebooks/results/phase1-smoke.json`. It never populates
-or resets the assignment's Bronze/Silver/Gold tables. Part 5 is implemented below;
-Part 6 remains for the next contributor.
+Le script lance le producteur, arrête Silver, mesure la pause monotone, reprend
+le même checkpoint et réconcilie Kafka/Silver/fenêtres. Référentiel figé, quatre
+événements de référence et un marqueur futur sont explicites ; ils ne prouvent
+pas trente minutes de trafic réel. Deux processus de même seed ont des UUID
+différents. Le mode --verify reprend les quatre checkpoints dans un driver neuf.
 
-### Partie 5 — Structured Streaming (Phase 2)
-
-Run in two PowerShell terminals, with the cluster already running and no other
-Spark notebook occupying its executors:
+Le protocole de capture stdout/stderr et screenshots est dans
+[la validation Phase 4](docs/jalon2-validation.md#phase-4--interruption-réelle-réconciliation-et-persistance).
+Choisir de nouveaux noms de journaux/dossiers ; une autre exécution peut produire
+des comptes différents. Commande du sujet sur l'observateur du run conservé :
 
 ```powershell
-# Terminal 1: fresh Spark driver; Ctrl+C stops its three queries cleanly
-docker compose exec -w /workspace/notebooks jupyter python part5_streaming.py
-# Terminal 2: assignment producer at 20 events/s; Ctrl+C to stop
-docker compose exec jupyter python /workspace/producer/producer.py --mode kafka --rate 20
+docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --group phase4-observer-8ae839c066b04ed9a76b13c2f622c680 --describe
 ```
 
-The three independent queries write raw console output in append mode, JSON Lines
-to `s3a://lake/bronze/orders_raw/`, and city/status event counts in console complete
-mode. Bronze includes the exact Kafka payload in `raw_json`, its typed fields and
-Kafka provenance. No business duplicates or late raw records are removed. Each
-query owns a separate persistent checkpoint under `lake/checkpoints/jalon2/part5_*`.
-Keep both the Bronze destination and its checkpoint; run only one owner at a time.
-The console displays at most 20 raw rows per batch; Bronze persists every row.
+Cet **observateur séparé** reste committé à 394/368/404. Ce ne sont pas les
+offsets gérés par les checkpoints Spark ; son lag ne mesure pas celui de Spark.
 
-For a bounded demonstration, append `--seconds 45` to the first command. To run the
-actual integration validation, stop the live driver and all external producers first:
+## Résultats et preuves
 
-```powershell
-docker compose exec -T -w /workspace/notebooks jupyter python -u validate_part5.py
-docker compose run --rm mc ls --recursive local/lake/bronze/orders_raw/
-docker compose run --rm mc ls --recursive local/lake/checkpoints/jalon2/
-```
+| Scénario distinct | Résultat sauvegardé | Preuves |
+|---|---|---|
+| Jalon 1 historique | 50 000 événements, 15 511 livraisons uniques ; graphe 3 713/10 540 | [Partie 2](notebooks/results/part2.json), [Partie 3](notebooks/results/part3.json), [Partie 4](notebooks/results/part4.json) |
+| Partie 5 / Phase 2 | 480 cumulés réconciliés, 16 groupes ; un rejet de l'état, conservé en brut | [validation](notebooks/results/part5/validation.json), [runtime](notebooks/results/part5/runtime.txt) |
+| Partie 6 / Phase 3 | Silver initial 11, final 13 ; Gold 3 / 230 MAD, sliding 7, sessions 3 | [fixtures](notebooks/results/part6/attempt1/validation.json) |
+| Partie 6 / Phase 4 | 120,287 s, +2 400 messages ; 4 109 − 70 = 4 039 Silver ; Gold 6 / 248 147,81 MAD ; sliding 16, sessions 64 | [bilan](notebooks/results/phase4/recovery-a/phase4-summary.json), [persistance](notebooks/results/phase4/recovery-a/persistence.json) |
 
-The validation adds 240 events at 20/s to `orders` with accelerated life cycles
-(`--time-scale 1000`) to show several statuses within a short run. It compares Kafka
-offsets and exact payloads with Bronze, checks multiple data batches, and runs a
-separate timestamp-state probe proving a 15-minute-late rejection after a 10-minute
-watermark. The late record remains in raw JSON. It never resets data or checkpoints;
-reruns add events and retain a unique probe topic/prefix. Counts accumulate across
-runs and include producer duplicates. Saved evidence is under
-`notebooks/results/part5/`; capture the combined stdout/stderr to `runtime.txt` when
-refreshing evidence. The validator overwrites its local result files on rerun;
-archive them first if needed. The probe is not a Part 6 production window.
+Offsets finaux Kafka et Spark : **1369/1355/1385**. Après restart Kafka/MinIO,
+mêmes hashes des quatre tables, quatre checkpoints repris et zéro nouvelle entrée.
+Les fixtures Phase 3 ne sont pas additionnées aux messages Phase 4.
 
-See [Part 5 report](docs/partie5-structured-streaming.md),
-[validation](docs/jalon2-validation.md), and [handover](docs/jalon2-handover.md).
-Historical lake data is absent in this Docker context: the original Jalon 1
-notebooks, outputs and report are preserved, but full Jalon 1 regression was not run.
-Phases 3–5 and Part 6 are outside this contribution.
+[Captures Jalon 1](docs/screenshots/) · [Partie 5](docs/screenshots/part5/) ·
+[Phase 4](docs/screenshots/phase4/8ae839c066b04ed9a76b13c2f622c680/) ·
+[validation détaillée](docs/jalon2-validation.md) ·
+[conception Partie 6](docs/partie6-production-pipeline.md) ·
+[passation](docs/jalon2-handover.md).
 
-### Verify the saved Part 5 evidence
-
-From the repository root, with Python and Git available:
+Contrôles légers, sans Spark :
 
 ```powershell
 python -B scripts/verify_part5_evidence.py
-python -B -m unittest discover -s tests -p test_verify_part5_evidence.py -v
+python -B -m unittest discover -s tests -v
+python scripts/verify_final_deliverables.py
+git diff --check
 ```
 
-The normal verification reads the saved runtime evidence and checks the 25 protected
-Jalon 1 files against the Git revision recorded in `docs/jalon2-baseline.json`.
-Text comparisons normalize only CRLF/LF line endings; binary files must match byte
-for byte. The baseline Git objects must be available locally, including in a shallow
-checkout. This command needs no Docker, existing volumes or running cluster, and
-writes nothing by default. It verifies recorded results, not a new pipeline run.
+Le vérificateur contrôle 25 fichiers protégés contre la baseline Git (CRLF/LF
+normalisé pour le texte) et les preuves Partie 5. --check-project-volumes ajoute
+existence/labels des volumes Compose, pas une reprise. --audit-original-host
+reste un audit facultatif de la machine d'origine, pas un prérequis portable.
 
-Optional checks are separate:
+Le contrôle final couvre **140 entrées** : 64 contre les blobs de `ce22c36`,
+76 ajouts Phase 3–4 contre la référence figée `docs/final/preservation-reference.json`.
+Seul CRLF/LF est normalisé pour le texte UTF-8 ; PDF et images restent comparés
+octet par octet. Le manifeste original `preserved-inputs.json` est conservé.
+
+## Limites et dépannage
+
+- Historique lake Jalon 1 absent : conservation des résultats, pas de régression complète.
+- Reprise sur interruption contrôlée avec batch annulé, pas crash brutal/corruption/perte de volume.
+- La déduplication requise ID/statut ne purge pas ses clés par watermark : **état non borné**.
+- Kafka doit garder les segments rejouables ; conserver ensemble checkpoints, référentiel et sorties.
+- Exactly-once propre au sink : journaux fichiers et transactions Delta ; console non durable, aucune transaction globale entre tables.
+- Un seul driver écrivain par table Delta sur MinIO ; multi-driver, panne réseau durable et charge longue non qualifiés.
+- Certains temps de l'ancien PDF Jalon 1 diffèrent des JSON : le final cite explicitement la série JSON conservée, sans nouvelle mesure.
+
+Application WAITING : arrêter les autres sessions Spark/kernels. UI 4040
+occupée : vérifier 4041. Conserver logs/checkpoints face à une erreur ; ne pas
+réinitialiser les données pour obtenir un PASS.
+
+## Construire le rapport final
+
+Sur l'hôte : Python, Microsoft Edge, playwright et pypdf (déjà utilisés pour les
+captures). Si nécessaire : `python -m pip install playwright pypdf`.
 
 ```powershell
-# Current project: resolve actual volume names from Compose config and verify
-# com.docker.compose.project / com.docker.compose.volume ownership labels.
-python -B scripts/verify_part5_evidence.py --check-project-volumes
-# Original development host ONLY: exact legacy SHA-256 and old global inventory.
-python -B scripts/verify_part5_evidence.py --audit-original-host
+python scripts/build_final_report.py --previews
 ```
 
-Only the first optional check requires this project's Kafka/MinIO volumes. Its
-scope is existence and ownership labels, not stored contents or recovery. Other
-projects' volumes are ignored. The original-host audit retains the meaning of the
-old byte hashes and inventory; it is not required on another machine. The original
-`preservation.json` remains a historical snapshot. Add `--output <path.json>` to
-explicitly save a new result without replacing that snapshot.
-
-```bash
-# from the jupyter container (Kafka address inside the Docker network: kafka:9092)
-docker compose exec jupyter python /workspace/producer/producer.py --mode kafka --rate 20
-# from the host (pip install confluent-kafka): external listener localhost:9094
-python producer/producer.py --mode kafka --rate 20 --bootstrap localhost:9094
-```
-
-`--time-scale` (default 10) speeds up the order life cycle (creation → pickup → delivery) for demos.
-Lateness (up to 15 minutes) is never sped up.
-
-## Required screenshots (milestone 1)
-
-- [ ] Spark Master UI showing **2 alive workers** (Part 1)
-- [ ] MinIO console showing the `lake` bucket (Part 1)
-- [ ] DAG and stages in the Spark UI (Parts 2 and 3)
-- [ ] Output of `explain(True)` (Part 3)
-- [ ] `mc ls --recursive local/lake/`
-- [ ] PageRank top 10 and number of connected components (Part 4)
-
-## Building the report
-
-```bash
-cd docs
-latexmk -pdf rapport.tex      # or run "pdflatex rapport.tex" twice
-```
-
-Screenshots are read from `docs/screenshots/`. If a file is missing, the report shows a red
-"Capture à ajouter" box in its place, so it always compiles.
-
-## Troubleshooting
-
-- **Fewer than 2 workers / application stuck in `WAITING`**: another notebook still holds the cores.
-  Run `spark.stop()` in it, or restart its kernel.
-- **`Port 4040 already in use`**: the second SparkSession takes port 4041 (also exposed).
-- **Out of memory / container killed**: raise the memory allocated to Docker Desktop
-  (Settings → Resources).
-- **Driver `OutOfMemoryError` in `connectedComponents()`**: the driver already gets 2 GB
-  (`docker/spark/spark-defaults.conf`). If it still fails, restart the notebook kernel and run
-  notebook 04 on its own.
-- **Stop while preserving data**: `docker compose down` retains the named Kafka
-  and MinIO volumes. Do not use the volume-removal option when resuming this work.
+Source : docs/rapport-final.html ; PDF : docs/rapport-final.pdf ; contrôles et
+aperçus sous docs/final/. Le script vérifie images, liens, faits liés aux preuves,
+débordements et **10 pages couverture comprise**, sans lancer Spark.
+Voir [la vérification finale](docs/verification-finale.md) pour les résultats effectifs.

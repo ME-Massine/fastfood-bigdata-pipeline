@@ -1,0 +1,71 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/30 02:16:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/30 02:16:28 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/30 02:16:30 WARN AbstractS3ACommitterFactory: Using standard FileOutputCommitter to commit work. This is slow and potentially unsafe.
+26/12/30 02:16:39 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/30 02:16:39 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+DEMO_READY soutenance-73e03291e950419c991e6cafb7203e38 s3a://lake/demonstrations/soutenance/soutenance-73e03291e950419c991e6cafb7203e38
+26/12/30 02:16:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5462 milliseconds
+DEMO_PROGRESS {"id": "e014b395-de41-4e3f-a1f5-6ba4c840482b", "runId": "c8a29efe-c65c-4fc0-861b-921d6b6c44c5", "name": "part6_silver", "timestamp": "2026-12-30T02:16:50.001Z", "batchId": 1, "numInputRows": 48, "inputRowsPerSecond": 9.598080383923214, "processedRowsPerSecond": 8.792819197655248, "durationMs": {"addBatch": 5104, "commitOffsets": 131, "getBatch": 0, "latestOffset": 9, "queryPlanning": 94, "triggerExecution": 5459, "walCommit": 115}, "eventTime": {"avg": "2026-12-30T02:16:48.250Z", "max": "2026-12-30T02:16:49.000Z", "min": "2026-12-30T02:16:47.000Z", "watermark": "1970-01-01T00:00:00.000Z"}, "stateOperators": [{"operatorName": "dedupe", "numRowsTotal": 48, "numRowsUpdated": 48, "allUpdatesTimeMs": 1095, "numRowsRemoved": 0, "allRemovalsTimeMs": 1, "commitTimeMs": 1737, "memoryUsedBytes": 15112, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 8, "loadedMapCacheMissCount": 0, "numDroppedDuplicateRows": 0, "stateOnCurrentVersionSizeBytes": 12680}}], "sources": [{"description": "KafkaV2[Subscribe[soutenance-73e03291e950419c991e6cafb7203e38]]", "startOffset": {"soutenance-73e03291e950419c991e6cafb7203e38": {"2": 0, "1": 0, "0": 0}}, "endOffset": {"soutenance-73e03291e950419c991e6cafb7203e38": {"2": 6, "1": 16, "0": 26}}, "latestOffset": {"soutenance-73e03291e950419c991e6cafb7203e38": {"2": 6, "1": 16, "0": 26}}, "numInputRows": 48, "inputRowsPerSecond": 9.598080383923214, "processedRowsPerSecond": 8.792819197655248, "metrics": {"avgOffsetsBehindLatest": "0.0", "maxOffsetsBehindLatest": "0", "minOffsetsBehindLatest": "0"}}], "sink": {"description": "FileSink[s3a://lake/demonstrations/soutenance/soutenance-73e03291e950419c991e6cafb7203e38/silver/orders_clean]", "numOutputRows": -1}}
+DEMO_SILVER_ROWS 48
++--------------------------------------------+-------+----------+-------------------+
+|order_id                                    |status |city      |event_time         |
++--------------------------------------------+-------+----------+-------------------+
+|3e530f46263a47fea432aec60af2e67b-ORD-0000009|CREATED|Casablanca|2026-12-30 02:16:48|
+|3e530f46263a47fea432aec60af2e67b-ORD-0000050|CREATED|Marrakech |2026-12-30 02:16:49|
+|3e530f46263a47fea432aec60af2e67b-ORD-0000022|CREATED|Rabat     |2026-12-30 02:16:48|
+|3e530f46263a47fea432aec60af2e67b-ORD-0000028|CREATED|Casablanca|2026-12-30 02:16:48|
+|3e530f46263a47fea432aec60af2e67b-ORD-0000035|CREATED|Rabat     |2026-12-30 02:16:49|
++--------------------------------------------+-------+----------+-------------------+
+only showing top 5 rows
+
+26/12/30 02:16:59 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/30 02:17:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/30 02:17:01 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+DEMO_KPIS_STARTED
+26/12/30 02:17:07 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6688 milliseconds
+26/12/30 02:17:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11066 milliseconds
+26/12/30 02:17:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5555 milliseconds
+26/12/30 02:17:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 14999 milliseconds
+26/12/30 02:17:15 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+DEMO_KPIS_READY {"part6_tumbling_gold": {"id": "4ee5974e-3e0c-436c-b02f-6bffd4501388", "runId": "1284701e-58a5-4f36-932d-12eae3caeeb4", "name": "part6_tumbling_gold", "timestamp": "2026-12-30T02:17:00.209Z", "batchId": 0, "numInputRows": 120, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 8.001066808907854, "durationMs": {"addBatch": 12547, "commitOffsets": 110, "getBatch": 1502, "latestOffset": 332, "queryPlanning": 210, "triggerExecution": 14998, "walCommit": 237}, "eventTime": {"avg": "2026-12-30T02:16:50.100Z", "max": "2026-12-30T02:16:53.000Z", "min": "2026-12-30T02:16:47.000Z", "watermark": "1970-01-01T00:00:00.000Z"}, "stateOperators": [{"operatorName": "stateStoreSave", "numRowsTotal": 4, "numRowsUpdated": 4, "allUpdatesTimeMs": 293, "numRowsRemoved": 0, "allRemovalsTimeMs": 1403, "commitTimeMs": 1340, "memoryUsedBytes": 3232, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 0, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 2080}}], "sources": [{"description": "FileStreamSource[s3a://lake/demonstrations/soutenance/soutenance-73e03291e950419c991e6cafb7203e38/silver/orders_clean]", "startOffset": null, "endOffset": {"logOffset": 0}, "latestOffset": null, "numInputRows": 120, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 8.001066808907854}], "sink": {"description": "DeltaSink[s3a://lake/demonstrations/soutenance/soutenance-73e03291e950419c991e6cafb7203e38/gold/kpi_city_10min]", "numOutputRows": -1}}, "part6_sliding": {"id": "1e6920c3-40a1-42ad-a50f-8fe4c941ec42", "runId": "45002925-81e2-498d-86ff-30175e3ad55f", "name": "part6_sliding", "timestamp": "2026-12-30T02:17:01.207Z", "batchId": 0, "numInputRows": 120, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 17.969451931716083, "durationMs": {"addBatch": 4381, "commitOffsets": 166, "getBatch": 1321, "latestOffset": 392, "queryPlanning": 127, "triggerExecution": 6678, "walCommit": 190}, "eventTime": {"avg": "2026-12-30T02:16:50.100Z", "max": "2026-12-30T02:16:53.000Z", "min": "2026-12-30T02:16:47.000Z", "watermark": "1970-01-01T00:00:00.000Z"}, "stateOperators": [{"operatorName": "stateStoreSave", "numRowsTotal": 8, "numRowsUpdated": 8, "allUpdatesTimeMs": 336, "numRowsRemoved": 0, "allRemovalsTimeMs": 326, "commitTimeMs": 1022, "memoryUsedBytes": 4144, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 0, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 2992}}], "sources": [{"description": "FileStreamSource[s3a://lake/demonstrations/soutenance/soutenance-73e03291e950419c991e6cafb7203e38/silver/orders_clean]", "startOffset": null, "endOffset": {"logOffset": 0}, "latestOffset": null, "numInputRows": 120, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 17.969451931716083}], "sink": {"description": "FileSink[s3a://lake/demonstrations/soutenance/soutenance-73e03291e950419c991e6cafb7203e38/gold/cancellation_city_sliding]", "numOutputRows": -1}}, "part6_sessions": {"id": "e73c2c69-d711-457f-b200-efa40f533370", "runId": "c2451f75-b3d6-4338-bbfd-9df6e38c5e37", "name": "part6_sessions", "timestamp": "2026-12-30T02:17:02.260Z", "batchId": 0, "numInputRows": 120, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 10.8469673687065, "durationMs": {"addBatch": 8964, "commitOffsets": 140, "getBatch": 855, "latestOffset": 646, "queryPlanning": 121, "triggerExecution": 11063, "walCommit": 264}, "eventTime": {"avg": "2026-12-30T02:16:50.100Z", "max": "2026-12-30T02:16:53.000Z", "min": "2026-12-30T02:16:47.000Z", "watermark": "1970-01-01T00:00:00.000Z"}, "stateOperators": [{"operatorName": "defaultName", "numRowsTotal": 53, "numRowsUpdated": 53, "allUpdatesTimeMs": 335, "numRowsRemoved": 0, "allRemovalsTimeMs": 192, "commitTimeMs": 1087, "memoryUsedBytes": 36936, "numRowsDroppedByWatermark": 0, "numShufflePartitions": 8, "numStateStoreInstances": 8, "customMetrics": {"loadedMapCacheHitCount": 0, "loadedMapCacheMissCount": 0, "stateOnCurrentVersionSizeBytes": 35784}}], "sources": [{"description": "FileStreamSource[s3a://lake/demonstrations/soutenance/soutenance-73e03291e950419c991e6cafb7203e38/silver/orders_clean]", "startOffset": null, "endOffset": {"logOffset": 0}, "latestOffset": null, "numInputRows": 120, "inputRowsPerSecond": 0.0, "processedRowsPerSecond": 10.8469673687065}], "sink": {"description": "FileSink[s3a://lake/demonstrations/soutenance/soutenance-73e03291e950419c991e6cafb7203e38/gold/courier_sessions]", "numOutputRows": -1}}}
+26/12/30 02:17:20 WARN TaskSetManager: Lost task 42.0 in stage 38.0 (TID 267) (172.24.0.6 executor 1): TaskKilled (Stage cancelled: Job 27 cancelled part of cancelled job group 1284701e-58a5-4f36-932d-12eae3caeeb4)
+26/12/30 02:17:20 ERROR TransportRequestHandler: Error while invoking RpcHandler#receive() for one-way message.
+org.apache.spark.SparkException: Could not find CoarseGrainedScheduler.
+	at org.apache.spark.rpc.netty.Dispatcher.postMessage(Dispatcher.scala:178)
+	at org.apache.spark.rpc.netty.Dispatcher.postOneWayMessage(Dispatcher.scala:150)
+	at org.apache.spark.rpc.netty.NettyRpcHandler.receive(NettyRpcEnv.scala:690)
+	at org.apache.spark.network.server.TransportRequestHandler.processOneWayMessage(TransportRequestHandler.java:274)
+	at org.apache.spark.network.server.TransportRequestHandler.handle(TransportRequestHandler.java:111)
+	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:140)
+	at org.apache.spark.network.server.TransportChannelHandler.channelRead0(TransportChannelHandler.java:53)
+	at io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:286)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:103)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at org.apache.spark.network.util.TransportFrameDecoder.channelRead(TransportFrameDecoder.java:102)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1410)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:919)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
